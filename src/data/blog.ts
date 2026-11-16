@@ -651,6 +651,141 @@ export const blogPosts: BlogPost[] = [
     tag: "Finance & Technology",
     readingMinutes: 9,
   },
+  {
+    slug: "how-to-secure-ai-agents",
+    title: "How to Secure AI Agents That Can Access Your Files, Accounts, and Business Tools",
+    description:
+      "What permissions AI agents need, how prompt injection works, how to sandbox agents, and a practical security checklist for developers and business owners.",
+    publishedAt: "2026-11-16",
+    tag: "AI & Security",
+    readingMinutes: 10,
+  },
+  {
+    slug: "ai-agent-payment-security",
+    title: "AI Agent Payment Security: How to Stop Unauthorised Purchases",
+    description:
+      "How AI shopping agents make payments, what can go wrong, and how payment tokenisation, spending limits, and consent gates keep your money safe.",
+    publishedAt: "2026-11-16",
+    tag: "Finance & Technology",
+    readingMinutes: 9,
+  },
+  {
+    slug: "mcp-server-security-risks",
+    title: "MCP Server Security Explained: Risks of Connecting AI Agents to External Tools",
+    description:
+      "What MCP servers are, the 4 real security risks when connecting AI agents to external tools, and a practical hardening checklist for developers.",
+    publishedAt: "2026-11-16",
+    tag: "AI & Security",
+    readingMinutes: 9,
+  },
+  {
+    slug: "software-supply-chain-security",
+    title: "Software Supply Chain Security: How a Small Dependency Can Compromise an Entire Application",
+    description:
+      "How npm supply chain attacks work, what SBOMs are, and a practical dependency security checklist for JavaScript and Next.js developers.",
+    publishedAt: "2026-11-16",
+    tag: "Developer Tools",
+    readingMinutes: 8,
+  },
+  {
+    slug: "ai-data-leakage-prevention",
+    title: "What Is AI Data Leakage? How to Protect Sensitive Information When Using AI Tools",
+    description:
+      "How sensitive business data enters AI systems, what shadow AI means, and practical steps to protect your data when using ChatGPT, Copilot, and Gemini.",
+    publishedAt: "2026-11-16",
+    tag: "AI & Security",
+    readingMinutes: 8,
+  },
+  {
+    slug: "embedded-finance-explained",
+    title: "Embedded Finance Explained: How Apps Are Becoming Financial Platforms",
+    description:
+      "What embedded finance is, how banking-as-a-service works, real examples of platforms adding payments and lending, and what Indian SaaS founders need to know.",
+    publishedAt: "2026-11-16",
+    tag: "Finance & Technology",
+    readingMinutes: 9,
+  },
+  {
+    slug: "agentic-web-explained",
+    title: "What Is the Agentic Web? How AI Agents Are Changing Websites and Online Services",
+    description:
+      "What the agentic web means, how AI agents browse and interact with websites, how to prepare your site, and the shift from human to automated visitors.",
+    publishedAt: "2026-11-16",
+    tag: "AI & Technology",
+    readingMinutes: 9,
+  },
+  {
+    slug: "ai-agents-business-automation-limits",
+    title: "AI Agents vs Human Employees: Which Business Tasks Can Actually Be Automated?",
+    description:
+      "An honest breakdown of what AI agents can automate today, where human judgment is mandatory, the math behind compounding errors, and realistic costs.",
+    publishedAt: "2026-11-16",
+    tag: "AI & Technology",
+    readingMinutes: 9,
+  },
+  {
+    slug: "stablecoin-payments-vs-bank-transfers",
+    title: "Stablecoin Payments vs Traditional Bank Transfers: What Businesses Should Know",
+    description:
+      "How stablecoins compare to SWIFT wires and local bank transfers for business settlements, cross-border payments, fees, custody, and regulatory risks.",
+    publishedAt: "2026-11-16",
+    tag: "Finance & Technology",
+    readingMinutes: 9,
+  },
+  {
+    slug: "digital-identity-verification-explained",
+    title: "Digital Identity Verification Explained: How KYC, Biometrics and Passkeys Work",
+    description:
+      "How modern digital identity works: automated eKYC, passive biometric liveness detection against deepfakes, and phishing-resistant FIDO2 passkeys.",
+    publishedAt: "2026-11-16",
+    tag: "Finance & Technology",
+    readingMinutes: 8,
+  },
+  {
+    slug: "ai-credit-scoring-explained",
+    title: "AI Credit Scoring Explained: How Financial Technology Evaluates Borrowers",
+    description:
+      "How machine learning credit models evaluate thin-file borrowers, alternative data sources in India, algorithmic bias risks, and RBI regulation.",
+    publishedAt: "2026-11-16",
+    tag: "Finance & Technology",
+    readingMinutes: 8,
+  },
+  {
+    slug: "real-time-payment-systems-explained",
+    title: "How Real-Time Payment Systems Work: UPI, IMPS, NEFT and Global Payment Networks",
+    description:
+      "An architectural breakdown of how real-time payment systems work: settlement rails, UPI vs IMPS vs NEFT, failed transaction reconciliation, and global networks.",
+    publishedAt: "2026-11-16",
+    tag: "Finance & Technology",
+    readingMinutes: 8,
+  },
+  {
+    slug: "passkeys-vs-passwords-vs-otp",
+    title: "Passkeys vs Passwords vs OTP: Which Login Method Is More Secure?",
+    description:
+      "A comprehensive security comparison of Passwords, SMS/Authenticator OTPs, and FIDO2 Passkeys — phishing resistance, recovery, and implementation.",
+    publishedAt: "2026-11-16",
+    tag: "AI & Security",
+    readingMinutes: 8,
+  },
+  {
+    slug: "ai-bots-website-traffic-management",
+    title: "Why Websites Need to Prepare for AI Bots and Automated Traffic",
+    description:
+      "How automated AI bots and crawlers impact web server resources, analytics, and content monetization — and how to manage them with rate limiting and WAF rules.",
+    publishedAt: "2026-11-16",
+    tag: "Website Development",
+    readingMinutes: 8,
+  },
+  {
+    slug: "ai-software-testing-qa-agents",
+    title: "How AI Is Changing Software Testing: From Generated Tests to Autonomous QA Agents",
+    description:
+      "How autonomous QA agents, AI-generated test specs, self-healing Playwright tests, and automated regressions work in modern Next.js development.",
+    publishedAt: "2026-11-16",
+    tag: "Developer Tools",
+    readingMinutes: 8,
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
