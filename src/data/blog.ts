@@ -786,6 +786,60 @@ export const blogPosts: BlogPost[] = [
     tag: "Developer Tools",
     readingMinutes: 8,
   },
+  {
+    slug: "saas-user-onboarding-best-practices",
+    title: "SaaS User Onboarding: 10 Ways to Turn New Sign-Ups into Active Customers",
+    description:
+      "Learn 10 proven SaaS user onboarding strategies to cut time-to-value, eliminate drop-off points, and turn trial sign-ups into long-term active customers.",
+    publishedAt: "2026-11-25",
+    tag: "Digital Marketing",
+    readingMinutes: 10,
+  },
+  {
+    slug: "api-security-best-practices",
+    title: "API Security Best Practices: 12 Ways to Protect Your Web Application",
+    description:
+      "Discover 12 essential API security best practices to defend web applications against BOLA, token hijacking, DDoS, and unauthenticated endpoint exploits.",
+    publishedAt: "2026-11-25",
+    tag: "AI & Security",
+    readingMinutes: 11,
+  },
+  {
+    slug: "webhooks-vs-apis",
+    title: "Webhooks vs APIs: What's the Difference and When Should You Use Each?",
+    description:
+      "Understand the fundamental differences between Webhooks and REST APIs, when to use polling vs event-driven triggers, and how to build reliable webhook handlers.",
+    publishedAt: "2026-11-25",
+    tag: "Developer Tools",
+    readingMinutes: 9,
+  },
+  {
+    slug: "international-ecommerce-checkout-guide",
+    title: "International E-commerce Checkout: How to Sell to Customers in Different Countries",
+    description:
+      "A complete guide to international e-commerce checkout: localized currencies, domestic payment rails, DDP tax calculations, and country-specific compliance.",
+    publishedAt: "2026-11-25",
+    tag: "E-Commerce",
+    readingMinutes: 10,
+  },
+  {
+    slug: "saas-pricing-models-explained",
+    title: "SaaS Pricing Models Explained: Flat-Rate, Per-User and Usage-Based Pricing",
+    description:
+      "Compare flat-rate, per-user, usage-based, and tiered SaaS pricing models. Learn how to choose the right strategy, align value metrics, and maximize revenue.",
+    publishedAt: "2026-11-25",
+    tag: "Website Development",
+    readingMinutes: 10,
+  },
+  {
+    slug: "multi-tenant-saas-architecture",
+    title: "How to Build a Multi-Tenant SaaS Application: Architecture, Database Design and Security",
+    description:
+      "A technical guide to multi-tenant SaaS architecture: database isolation models, tenant routing, PostgreSQL Row-Level Security, and noisy neighbor mitigation.",
+    publishedAt: "2026-11-25",
+    tag: "Developer Tools",
+    readingMinutes: 11,
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
