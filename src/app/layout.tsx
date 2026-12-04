@@ -113,6 +113,9 @@ export const metadata: Metadata = {
   },
   verification: {
     google: "JIu2MpvRxAiRdu1E1krA7hfVBSFJRRr6pPt4G5mwwVc",
+    other: {
+      "msvalidate.01": "679188A66DE277D9A36BA5F5A33707B8",
+    },
   },
   icons: {
     // favicon.ico — Google Search & legacy browsers look for this first.
