@@ -86,9 +86,9 @@ export default function Article() {
     <ArticleLayout
       post={post}
       cta={{
-        heading: "Building a fintech or payment application?",
-        text: "Security and payment integration are areas where the architecture decisions matter enormously. If you are building a financial application or need to integrate a payment gateway securely, send me a message with your requirements.",
-        whatsappMessage: "Hi, I am building a fintech application and would like to discuss secure architecture.",
+        heading: "Planning a website or web application?",
+        text: "I build websites and web applications with React.js, Node.js, Express.js and MongoDB or PostgreSQL. Tell me what you're planning and I'll suggest a practical scope.",
+        whatsappMessage: "Hi, I'd like to discuss a website or web application.",
       }}
     >
       <ArticleToC items={toc} />

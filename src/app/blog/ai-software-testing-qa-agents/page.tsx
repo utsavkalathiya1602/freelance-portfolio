@@ -99,8 +99,8 @@ export default function Article() {
     <ArticleLayout
       post={post}
       cta={{
-        heading: "Building a full-stack Next.js or React application?",
-        text: "I build high-performance web applications with clean TypeScript architecture, comprehensive testing suites, and production-grade CI/CD pipelines. Let's discuss your software project.",
+        heading: "Building a React or Node.js web application?",
+        text: "I build full-stack web applications with React.js, Node.js, Express.js and MongoDB or PostgreSQL. Tell me what you're building and I'll suggest a practical scope.",
       }}
     >
       <ArticleToC items={toc} />

@@ -77,9 +77,9 @@ export default function Article() {
     <ArticleLayout
       post={post}
       cta={{
-        heading: "Need a payment integration or fintech web application?",
-        text: "If you are building a business website that needs to accept UPI or other online payments, I can help with the technical integration. Send me a message with your requirements.",
-        whatsappMessage: "Hi, I need help integrating UPI or online payment into my website.",
+        heading: "Need a website for your business?",
+        text: "I build business websites and web apps with React.js and Node.js. Tell me what your business does and what you need the website to do.",
+        whatsappMessage: "Hi, I'd like to discuss a website for my business.",
       }}
     >
       <ArticleToC items={toc} />

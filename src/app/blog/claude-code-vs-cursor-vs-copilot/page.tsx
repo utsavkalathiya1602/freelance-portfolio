@@ -100,8 +100,8 @@ export default function Article() {
     <ArticleLayout
       post={post}
       cta={{
-        heading: "Want a developer who uses AI tools to deliver faster without cutting corners?",
-        text: "I use Cursor, Claude Code, and GitHub Copilot on real projects — and know when to trust AI output and when to verify it. Let's talk about your project.",
+        heading: "Planning a website or web application?",
+        text: "I build websites and web applications with React.js, Node.js, Express.js and MongoDB or PostgreSQL. Tell me what you're planning and I'll suggest a practical scope.",
       }}
     >
       <ArticleToC items={toc} />

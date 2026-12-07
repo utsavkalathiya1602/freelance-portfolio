@@ -94,8 +94,8 @@ export default function Article() {
     <ArticleLayout
       post={post}
       cta={{
-        heading: "Is your website suffering from high server load or bot scraping?",
-        text: "I help businesses configure modern CDN caching, Cloudflare WAF rate limiting, and bot defense strategies that protect site performance. Let's optimize your website.",
+        heading: "Is your website set up properly for search engines and AI crawlers?",
+        text: "Send me your website link. I'll review how it handles search engines and AI crawlers — robots.txt, sitemap and page structure — and tell you what to fix first.",
       }}
     >
       <ArticleToC items={toc} />

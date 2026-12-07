@@ -114,8 +114,8 @@ export default function Article() {
     <ArticleLayout
       post={post}
       cta={{
-        heading: "Building a SaaS application or customer onboarding experience?",
-        text: "I help technical founders and digital businesses design high-converting web applications with intuitive UX, clean state management, and streamlined user activation funnels. Let's build a product your users love.",
+        heading: "Planning a SaaS product or web application?",
+        text: "I build full-stack web applications with React.js, Node.js, Express.js and MongoDB or PostgreSQL, and I work on a SaaS product as part of its development team. Tell me what you're planning.",
       }}
     >
       <ArticleToC items={toc} />

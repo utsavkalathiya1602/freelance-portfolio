@@ -113,8 +113,8 @@ export default function Article() {
     <ArticleLayout
       post={post}
       cta={{
-        heading: "Building real-time integrations or event-driven backends?",
-        text: "I help businesses architect robust API integrations, resilient webhook receivers, and event-driven microservices with clean error handling and security built in. Let's discuss your system requirements.",
+        heading: "Need an API or integration built?",
+        text: "I build REST APIs and integrations with Node.js and Express.js. Tell me which systems need to talk to each other.",
       }}
     >
       <ArticleToC items={toc} />

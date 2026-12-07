@@ -111,8 +111,8 @@ export default function Article() {
     <ArticleLayout
       post={post}
       cta={{
-        heading: "Want an expert audit of your online store?",
-        text: "I audit e-commerce websites for conversion bottlenecks and implement the fixes. If your store has traffic but no sales, there is almost always a specific, fixable reason — let's find it.",
+        heading: "Want a second opinion on your online store?",
+        text: "Send me your store link. I'll go through the checklist in this article and tell you which issues look most likely to be costing you sales.",
       }}
     >
       <ArticleToC items={toc} />

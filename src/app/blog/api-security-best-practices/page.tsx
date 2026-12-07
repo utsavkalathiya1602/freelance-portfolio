@@ -130,8 +130,8 @@ export default function Article() {
     <ArticleLayout
       post={post}
       cta={{
-        heading: "Need an architectural security audit for your web application?",
-        text: "I help engineering teams build secure Next.js, Node.js, and cloud applications with hardened API endpoints, tenant isolation, and modern authentication. Let's inspect your codebase.",
+        heading: "Need a Node.js backend or REST API built?",
+        text: "I build REST APIs with Node.js and Express.js, with JWT or Google OAuth login and input validation. Tell me what your application needs to do.",
       }}
     >
       <ArticleToC items={toc} />

@@ -40,8 +40,8 @@ export default function Article() {
     <ArticleLayout
       post={post}
       cta={{
-        heading: "Interested in AI tools integrated into your web project?",
-        text: "I evaluate and integrate AI tools that genuinely fit the use case — including open-source options where privacy or cost makes them the right choice. Let's talk.",
+        heading: "Planning a website or web application?",
+        text: "I build websites and web applications with React.js, Node.js, Express.js and MongoDB or PostgreSQL. Tell me what you're planning and I'll suggest a practical scope.",
       }}
     >
       <ArticleToC items={toc} />

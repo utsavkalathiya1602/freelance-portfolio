@@ -140,9 +140,9 @@ export default function Article() {
     <ArticleLayout
       post={post}
       cta={{
-        heading: "Building a personal finance or fintech application?",
-        text: "If you are developing a finance app that needs secure bank data integration, a clean user interface, or a reliable payment flow, I can help. Send me a message with your project requirements.",
-        whatsappMessage: "Hi, I am building a personal finance app and would like to discuss the development.",
+        heading: "Planning a website or web application?",
+        text: "I build websites and web applications with React.js, Node.js, Express.js and MongoDB or PostgreSQL. Tell me what you're planning and I'll suggest a practical scope.",
+        whatsappMessage: "Hi, I'd like to discuss a website or web application.",
       }}
     >
       <ArticleToC items={toc} />
@@ -377,8 +377,8 @@ export default function Article() {
 
       <p>
         Related reading: see the article on{" "}
-        <Link href="/blog/financial-data-privacy-ai-apps">financial data privacy in AI apps</Link> for a deeper
-        look at how AI applications handle financial data, and{" "}
+        <Link href="/blog/ai-data-leakage-prevention">AI data leakage</Link> for a deeper look at how to protect
+        sensitive information when you use AI tools, and{" "}
         <Link href="/blog/ai-financial-fraud-detection">AI financial fraud detection</Link> to understand how the
         banks protecting your accounts use similar AI technology on the other side of the same data.
       </p>

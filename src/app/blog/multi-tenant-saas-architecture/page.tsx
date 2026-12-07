@@ -107,8 +107,8 @@ export default function MultiTenantSaasArchitecturePage() {
     <ArticleLayout
       post={post}
       cta={{
-        heading: "Planning to build or refactor a multi-tenant SaaS architecture?",
-        text: "I help technical founders and engineering teams architect high-scale Next.js, Node.js, and PostgreSQL applications with secure tenant isolation, database RLS, and clean edge routing. Let's discuss your product roadmap.",
+        heading: "Planning a SaaS product or web application?",
+        text: "I build full-stack web applications with React.js, Node.js, Express.js and MongoDB or PostgreSQL, and I work on a SaaS product as part of its development team. Tell me what you're planning.",
       }}
     >
       <ArticleToC items={toc} />

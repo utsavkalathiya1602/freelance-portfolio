@@ -95,8 +95,8 @@ export default function Article() {
     <ArticleLayout
       post={post}
       cta={{
-        heading: "Building user onboarding or secure authentication flows?",
-        text: "I help web applications implement secure authentication, passkeys, and verified compliance workflows. Let's discuss how to protect your platform.",
+        heading: "Need secure sign-in for your web app?",
+        text: "I build sign-in for React and Node.js applications with JWT authentication and Google OAuth. Tell me what your users need to do.",
       }}
     >
       <ArticleToC items={toc} />

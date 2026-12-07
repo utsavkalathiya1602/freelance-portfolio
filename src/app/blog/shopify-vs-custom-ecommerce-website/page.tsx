@@ -96,7 +96,7 @@ export default function Article() {
       post={post}
       cta={{
         heading: "Not sure which e-commerce approach fits your business?",
-        text: "I build both Shopify stores and custom e-commerce websites. I'll recommend the right approach based on your products, budget, and growth plans — with no agenda either way.",
+        text: "I build custom websites and web apps with React.js and Node.js. I'll tell you honestly if a platform like Shopify would suit you better, based on your products, budget and plans.",
       }}
     >
       <ArticleToC items={toc} />

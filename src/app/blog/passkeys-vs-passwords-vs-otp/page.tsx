@@ -105,8 +105,8 @@ export default function Article() {
     <ArticleLayout
       post={post}
       cta={{
-        heading: "Upgrading your website's login and user security?",
-        text: "I help web applications implement modern, passwordless authentication with FIDO2 passkeys, secure sessions, and clean user onboarding. Let's discuss your setup.",
+        heading: "Need secure sign-in for your web app?",
+        text: "I build sign-in for React and Node.js applications with JWT authentication and Google OAuth. Tell me what your users need to do.",
       }}
     >
       <ArticleToC items={toc} />

@@ -39,8 +39,8 @@ export default function Article() {
     <ArticleLayout
       post={post}
       cta={{
-        heading: "Running an online store that needs updating for 2026?",
-        text: "I build, maintain, and improve Shopify stores and custom e-commerce websites — keeping them current with platform changes, performance improvements, and conversion best practices. Let's talk.",
+        heading: "Running an online store?",
+        text: "I build custom websites and web apps with React.js and Node.js. Tell me how you sell today and I'll suggest what to improve first.",
       }}
     >
       <ArticleToC items={toc} />

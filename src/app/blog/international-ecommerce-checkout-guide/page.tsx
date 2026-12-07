@@ -112,8 +112,8 @@ export default function Article() {
     <ArticleLayout
       post={post}
       cta={{
-        heading: "Planning to expand your e-commerce store to international buyers?",
-        text: "I build fast, high-converting e-commerce storefronts on Next.js, Shopify, and headless architectures with multi-currency checkout, localized payment rails, and global CDN delivery. Let's grow your cross-border sales.",
+        heading: "Planning to sell to customers abroad?",
+        text: "I build websites and web applications with React.js and Node.js. Tell me what you sell and where your customers are, and I'll suggest a practical setup.",
       }}
     >
       <ArticleToC items={toc} />

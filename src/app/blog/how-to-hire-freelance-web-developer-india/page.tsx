@@ -27,7 +27,7 @@ export default function Article() {
       post={post}
       cta={{
         heading: "Looking for a reliable freelance web developer?",
-        text: "I work with small businesses across India. Send me a message describing your project and I will send a written proposal with a fixed price and clear scope — no obligation.",
+        text: "I work with small businesses across India and abroad. Send me a message describing your project and I'll send a written proposal with a clear scope and price — no obligation.",
       }}
     >
 

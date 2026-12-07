@@ -42,8 +42,8 @@ export default function Article() {
     <ArticleLayout
       post={post}
       cta={{
-        heading: "Using AI in your business and want it done properly?",
-        text: "I help businesses integrate AI tools with appropriate verification and human oversight — so you get the productivity benefits without the accuracy risks. Let's talk.",
+        heading: "Need a website that explains your business clearly?",
+        text: "I build business websites with clear content and a simple way for customers to get in touch. Tell me about your business.",
       }}
     >
       <ArticleToC items={toc} />

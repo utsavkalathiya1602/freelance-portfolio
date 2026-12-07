@@ -110,8 +110,8 @@ export default function Article() {
     <ArticleLayout
       post={post}
       cta={{
-        heading: "Integrating payment gateways or real-time payment rails?",
-        text: "I build robust payment integrations with bulletproof webhook handling, idempotency, and automated reconciliation. Let's discuss your project.",
+        heading: "Planning a website or web application?",
+        text: "I build websites and web applications with React.js, Node.js, Express.js and MongoDB or PostgreSQL. Tell me what you're planning and I'll suggest a practical scope.",
       }}
     >
       <ArticleToC items={toc} />

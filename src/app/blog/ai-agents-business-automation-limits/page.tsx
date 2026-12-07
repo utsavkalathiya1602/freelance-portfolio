@@ -89,8 +89,8 @@ export default function Article() {
     <ArticleLayout
       post={post}
       cta={{
-        heading: "Thinking about automating workflows in your business?",
-        text: "I help businesses identify genuine automation opportunities, build reliable integrations, and implement human-in-the-loop safeguards. Let's discuss what is practical for your team.",
+        heading: "Want a website that saves your business time?",
+        text: "I build websites and web apps with React.js and Node.js — with enquiry forms and integrations that cut down repetitive work. Tell me which task takes up most of your time.",
       }}
     >
       <ArticleToC items={toc} />

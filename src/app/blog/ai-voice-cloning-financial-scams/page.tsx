@@ -119,8 +119,8 @@ export default function Article() {
     <ArticleLayout
       post={post}
       cta={{
-        heading: "Building a secure business website or customer portal?",
-        text: "Security-aware web development — including secure contact forms, authentication flows, and safe payment integrations — is part of every project I build. Send me a message to discuss your requirements.",
+        heading: "Building a business website?",
+        text: "I build business websites and web apps with React.js and Node.js. Send me a message about your project.",
         whatsappMessage: "Hi, I would like to discuss building a secure business website.",
       }}
     >

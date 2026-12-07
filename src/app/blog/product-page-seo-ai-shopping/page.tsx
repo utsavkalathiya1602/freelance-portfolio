@@ -96,8 +96,8 @@ export default function Article() {
     <ArticleLayout
       post={post}
       cta={{
-        heading: "Want your product pages optimized for Google and AI shopping tools?",
-        text: "I implement product schema, Merchant Center feeds, and SEO best practices for e-commerce stores. Better product pages mean more visibility and more sales.",
+        heading: "Want your product pages easier to find?",
+        text: "Send me a link to your store. I'll review your product pages — structure, structured data and product information — and tell you what to improve first.",
       }}
     >
       <ArticleToC items={toc} />

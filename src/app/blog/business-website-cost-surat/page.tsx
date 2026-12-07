@@ -27,7 +27,7 @@ export default function Article() {
       post={post}
       cta={{
         heading: "Ready to discuss your website?",
-        text: "Tell me what your business does and what you need the website to achieve. I'll send a written quote with a clear scope and a fixed price.",
+        text: "Tell me what your business does and what you need the website to achieve. I'll send a written quote with a clear scope and price.",
       }}
     >
 

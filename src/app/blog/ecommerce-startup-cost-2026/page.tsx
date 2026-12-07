@@ -43,7 +43,7 @@ export default function Article() {
       post={post}
       cta={{
         heading: "Want a realistic cost estimate for your e-commerce project?",
-        text: "I can tell you exactly what it will cost to build and run your online store — and which approach gives you the best return for your budget. Let's talk through your plans.",
+        text: "Tell me what you sell and how you plan to sell it. I'll explain the main costs and which approach fits your budget.",
       }}
     >
       <ArticleToC items={toc} />

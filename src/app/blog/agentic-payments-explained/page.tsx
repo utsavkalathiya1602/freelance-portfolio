@@ -77,9 +77,9 @@ export default function Article() {
     <ArticleLayout
       post={post}
       cta={{
-        heading: "Building a web application with payment or AI agent features?",
-        text: "Agentic commerce requires careful architecture — secure API design, authentication flows, and webhook verification. If you are planning an application that integrates payments or AI workflows, I can help with the technical planning and development.",
-        whatsappMessage: "Hi, I am building an application with AI and payment features and would like to discuss the architecture.",
+        heading: "Planning a website or web application?",
+        text: "I build websites and web applications with React.js, Node.js, Express.js and MongoDB or PostgreSQL. Tell me what you're planning and I'll suggest a practical scope.",
+        whatsappMessage: "Hi, I'd like to discuss a website or web application.",
       }}
     >
       <ArticleToC items={toc} />
@@ -360,8 +360,8 @@ export default function Article() {
         For related reading, see the article on{" "}
         <Link href="/blog/ai-financial-fraud-detection">AI financial fraud detection</Link> — which covers how
         payment networks detect fraud in real time, including the emerging challenge of AI-vs-AI fraud — and{" "}
-        <Link href="/blog/building-secure-payment-systems">building secure payment integrations</Link> for developers
-        working on the technical side of payment flows.
+        <Link href="/blog/real-time-payment-systems-explained">how real-time payment systems work</Link>, which
+        includes a reliability checklist for developers working on the technical side of payment flows.
       </p>
     </ArticleLayout>
   );

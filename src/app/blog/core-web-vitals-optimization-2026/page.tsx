@@ -130,7 +130,7 @@ export default function Article() {
       post={post}
       cta={{
         heading: "Is your website failing Core Web Vitals?",
-        text: "I audit and optimize Next.js and React websites for Core Web Vitals, PageSpeed scores, and real-world performance. Send me your URL and I'll identify the most impactful fixes.",
+        text: "Send me your website link. I'll check it in PageSpeed Insights and tell you what is slowing it down and what can be fixed.",
       }}
     >
       <ArticleToC items={toc} />
