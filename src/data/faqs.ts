@@ -37,12 +37,7 @@ export const generalServiceFaqs: FAQ[] = [
   {
     question: "Which technologies do you use?",
     answer:
-      "For websites and web apps I mainly use React.js, Next.js, Node.js and Express.js, with MongoDB, MySQL or PostgreSQL for data, and Tailwind CSS or Bootstrap for styling. For marketing I work in Google Ads, Meta Ads Manager, Google Business Profile and Google Search Console. The right stack depends on what your project needs to do.",
-  },
-  {
-    question: "What if the scope changes after work has started?",
-    answer:
-      "That's normal. We agree any change in writing first — including whether it affects the price or timeline — so there are no surprises on the final invoice.",
+      "For websites and web apps I mainly use HTML, CSS, JavaScript, React.js and Tailwind CSS on the front end, Node.js, Express.js and REST APIs on the back end, and MongoDB or PostgreSQL for data. I also have working knowledge of TypeScript and basic experience with Next.js. For marketing I work in Google Ads, Meta Ads Manager, Google Business Profile and Google Search Console. The right stack depends on what your project needs to do.",
   },
 ];
 
@@ -51,7 +46,7 @@ export const homeFaqs: FAQ[] = [
   {
     question: "What services do you offer?",
     answer:
-      "Two things: website development (business websites, landing pages and custom web applications built with React.js and Next.js) and digital marketing (Google Ads, Meta Ads on Facebook and Instagram, and SEO including local and technical SEO). You can use either one, or both together.",
+      "Two things: website development (business websites, landing pages and custom web applications, built mainly with React.js and Node.js) and digital marketing (Google Ads, Meta Ads on Facebook and Instagram, and SEO including local and technical SEO). You can use either one, or both together.",
   },
   {
     question: "How much does a website cost?",
@@ -64,14 +59,14 @@ export const homeFaqs: FAQ[] = [
       "A landing page is quicker than a multi-page website, and a web application with logins and data takes longest. Once we agree the scope, you get a realistic timeline in writing and regular progress updates.",
   },
   {
-    question: "Who owns the website and the ad accounts?",
+    question: "Who owns the ad accounts?",
     answer:
-      "You do. Ad campaigns run in your own Google Ads and Meta accounts with your billing, and your Google Business Profile stays in your name. For websites, I recommend registering the domain and hosting in your name, and you receive the access you need at handover.",
+      "You do. Ad campaigns run in your own Google Ads and Meta accounts with your billing, and your Google Business Profile stays in your name.",
   },
   {
     question: "What happens after my website goes live?",
     answer:
-      "I walk you through how the site works and what to do next. If you need changes or ongoing help later, we agree it separately, so you only pay for what you actually use.",
+      "I walk you through how the site works and what to do next. Any further changes or ongoing help are discussed and agreed separately, based on what you need.",
   },
   {
     question: "Do you work with clients outside Surat?",
@@ -85,7 +80,7 @@ export const aboutFaqs: FAQ[] = [
   {
     question: "Who is Utsav Kalathiya?",
     answer:
-      "Utsav Kalathiya is a freelance web developer and digital marketer based in Surat, Gujarat, India. He builds business websites, landing pages and web applications with React.js, Next.js and Node.js, and runs Google Ads, Meta Ads and SEO for small businesses.",
+      "Utsav Kalathiya is a freelance web developer and digital marketer based in Surat, Gujarat, India. He builds business websites, landing pages and web applications with React.js, Node.js and MongoDB, and offers Google Ads, Meta Ads and SEO for small businesses.",
   },
   {
     question: "Will I work with you directly or with a team?",
@@ -93,14 +88,14 @@ export const aboutFaqs: FAQ[] = [
       "Directly with me. I plan, build and support freelance projects myself, so there is no account manager passing messages along. Where a project I show was built as part of a team, it is clearly marked on the Work page.",
   },
   {
-    question: "Do you freelance alongside a full-time role?",
+    question: "How much experience do you have?",
     answer:
-      "Yes. I work as a full-stack developer and take on freelance projects alongside that role. I only accept work I can schedule properly, and I agree timelines in writing so you know what to expect.",
+      "A little over a year of hands-on experience across web development and digital advertising. That includes developer roles and an internship, freelance and personal projects, and managing Google Ads and Meta Ads campaigns for real businesses.",
   },
   {
     question: "Do you work remotely?",
     answer:
-      "Yes. I work with clients across India and abroad over email, video calls and WhatsApp. Businesses in Surat can also meet in person.",
+      "Yes. I work with clients across India and abroad over email, video calls and WhatsApp, and coordinate across time zones for international projects. Businesses in Surat can also meet in person.",
   },
   {
     question: "Where can I find you online?",
@@ -114,7 +109,7 @@ export const workFaqs: FAQ[] = [
   {
     question: "Are these real projects?",
     answer:
-      "Yes. Every website listed links to a live version you can open and try. ClinicQueue is a product I work on as one of the developers in its team, and it is marked as a team project. The digital marketing entries are real businesses whose advertising I manage.",
+      "Every project is real work I did, and each one is labelled so you know exactly what it is: ClinicQueue is a team product I work on as a developer, Devam Event Studio's website was built for a family business, EasyRentals is a personal project, and the dental clinic and hotel websites are demo projects built with Lovable for practice. In digital marketing, I currently manage Google Ads for Jio Store Ved Road and previously managed Meta Ads for Devam Event Studio.",
   },
   {
     question: "Why aren't ad results or client numbers shown?",
@@ -136,9 +131,9 @@ export const contactFaqs: FAQ[] = [
       "Your business and location, what you need (website, landing page, ads or SEO), what you want it to achieve, any existing website or accounts, and your timeline. A budget range is optional but helps me suggest the right option.",
   },
   {
-    question: "Is the first discussion free?",
+    question: "Do you work with international clients?",
     answer:
-      "Yes. Talking through your project and receiving a written quote costs nothing, and there's no obligation to go ahead.",
+      "Yes. I work remotely with clients outside India and coordinate across time zones using email, video calls and WhatsApp.",
   },
   {
     question: "How soon will you reply?",
@@ -157,7 +152,7 @@ export const webFaqs: FAQ[] = [
   {
     question: "How long does it take to build a business website?",
     answer:
-      "A simple landing page is usually faster than a multi-page site or a web application with logins and data. Once the scope is agreed, I'll give you a realistic timeline and keep you updated as the work progresses. Most landing pages complete within one to two weeks; larger projects typically take three to six weeks.",
+      "A simple landing page is usually faster than a multi-page site or a web application with logins and data. Once the scope is agreed, I'll give you a realistic timeline and keep you updated as the work progresses. Timelines are estimated individually for each project.",
   },
   {
     question: "React.js or WordPress — which is better for a small business website?",
@@ -167,12 +162,12 @@ export const webFaqs: FAQ[] = [
   {
     question: "Can you build a website for my type of business?",
     answer:
-      "Most likely, yes. I have built live websites for a dental clinic, a heritage hotel and an event planning studio, and the same approach works for photography studios, salons, shops, consultants and other service businesses: clearly present what you offer, show your work, and make it easy for customers to enquire or book. Tell me about your business and I'll suggest what your site needs.",
+      "Most likely, yes. My projects include a website for a family-run event studio, demo sites for a dental clinic and a hotel, and a full-stack property rental app. The same approach works for photography studios, salons, shops, consultants and other service businesses: clearly present what you offer, show your work, and make it easy for customers to enquire or book. Tell me about your business and I'll suggest what your site needs.",
   },
   {
     question: "Will my website work on mobile phones?",
     answer:
-      "Yes. Every site I build is responsive and tested on small phones, tablets and desktop screens.",
+      "Yes. Every site I build uses a responsive layout that adapts to phones, tablets and desktop screens.",
   },
   {
     question: "Do I need to provide the content?",

@@ -26,7 +26,7 @@ export function ClientVisual({ client, size = "card" }: ClientVisualProps) {
       <div className="flex items-center justify-between gap-3">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1 text-xs font-semibold text-white">
           <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-lime" />
-          Real client · {client.status}
+          Real business · {client.status === "Active" ? "Active" : "Past work"}
         </span>
         <span className="text-xs font-semibold uppercase tracking-[0.14em] text-ink/60">{client.campaignType}</span>
       </div>

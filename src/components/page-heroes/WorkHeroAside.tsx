@@ -45,12 +45,12 @@ export function WorkHeroAside() {
       <dl className="grid grid-cols-2 gap-4">
         <div className="rounded-[var(--radius-card)] border border-ink/10 bg-lime p-5">
           <Globe aria-hidden="true" className="h-5 w-5" />
-          <dt className="mt-4 text-sm font-medium text-ink/70">Live websites</dt>
+          <dt className="mt-4 text-sm font-medium text-ink/70">Website projects</dt>
           <dd className="font-display text-4xl font-bold tracking-[-0.03em] text-ink">{websiteProjects.length}</dd>
         </div>
         <div className="rounded-[var(--radius-card)] border border-ink/10 bg-lavender p-5">
           <Megaphone aria-hidden="true" className="h-5 w-5" />
-          <dt className="mt-4 text-sm font-medium text-ink/70">Marketing clients</dt>
+          <dt className="mt-4 text-sm font-medium text-ink/70">Ad accounts managed</dt>
           <dd className="font-display text-4xl font-bold tracking-[-0.03em] text-ink">{adsClients.length}</dd>
         </div>
       </dl>

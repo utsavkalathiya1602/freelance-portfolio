@@ -12,8 +12,8 @@ const principles = [
 ];
 
 const quickFacts = [
-  "Full-stack developer: React.js, Next.js, Node.js",
-  "Runs Google Ads and Meta Ads for real clients",
+  "Full-stack developer: React.js, Node.js, MongoDB",
+  "Currently manages Google Ads for a local business",
   "Works remotely across India and abroad",
   "Written scope and price before work starts",
 ];

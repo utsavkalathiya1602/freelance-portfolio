@@ -71,8 +71,8 @@ const comparison: { label: string; web: string; ads: string }[] = [
 const differentiators = [
   "You work directly with the person building your project — no account manager in between",
   "A written scope and price before any work starts",
-  "Every website tested on phones, tablets and desktops before launch",
-  "Your domain, ad accounts and Business Profile stay in your name",
+  "Responsive websites that adapt to phones, tablets and desktops",
+  "Ad campaigns run in your own Google Ads and Meta accounts",
 ];
 
 /** Costs that sit outside a project quote, so clients can budget for them upfront. */

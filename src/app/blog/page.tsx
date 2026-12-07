@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
-import { blogTopics, sortedBlogPosts } from "@/data/blog";
+import { blogTopics, listedBlogPosts } from "@/data/blog";
 import { BlogHeroAside } from "@/components/blog/BlogHeroAside";
 import { BlogList } from "@/components/blog/BlogList";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Container } from "@/components/ui/Container";
 import { ContactCTA } from "@/components/home/ContactCTA";
 
-const title = "Blog — Website, Marketing & Finance Technology Guides";
+const title = "Blog — Website, SEO & Digital Marketing Guides";
 const description =
-  "Practical guides to website development, SEO, Google Ads, AI finance tools, UPI, digital payments and fintech — for small businesses, developers, and entrepreneurs in India and internationally.";
+  "Practical guides to website development, SEO, Google Ads, Meta Ads, landing pages and AI search — for small business owners in India and around the world.";
 
 export const metadata: Metadata = pageMetadata({
   title,
@@ -23,10 +23,8 @@ export const metadata: Metadata = pageMetadata({
     "lead generation for small business",
     "website cost India",
     "local SEO India",
-    "AI finance tools",
-    "UPI merchant charges India",
-    "fintech blog India",
-    "digital payments explained",
+    "Meta Ads guides for small business",
+    "landing page guides",
   ],
 });
 
@@ -36,13 +34,13 @@ export default function BlogIndexPage() {
       <PageHeader
         eyebrow="Blog"
         title="Guides for small businesses."
-        description="Practical guides to website development, SEO, Google Ads, AI search, fintech, digital payments, and financial technology — for small businesses, developers, and entrepreneurs around the world. Includes India-specific pricing, UPI guides, and local market advice."
-        aside={<BlogHeroAside startHereSlug="why-website-not-getting-customers" />}
+        description="Practical guides to websites, SEO, Google Ads, Meta Ads, landing pages and AI search — written for business owners in India and around the world, with India-specific pricing where it matters. Developer and technology articles are listed after the business guides."
+        aside={<BlogHeroAside startHereSlug="website-traffic-no-leads" />}
       />
 
       <section id="articles" aria-label="Articles" className="py-14 sm:py-20">
         <Container>
-          <BlogList posts={sortedBlogPosts()} topics={blogTopics()} />
+          <BlogList posts={listedBlogPosts()} topics={blogTopics()} />
         </Container>
       </section>
 

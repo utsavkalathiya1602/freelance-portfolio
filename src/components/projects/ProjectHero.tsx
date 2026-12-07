@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, FolderGit2 } from "lucide-react";
 import type { WorkItem } from "@/types/project";
-import { formatLocation } from "@/data/work";
+import { formatLocation, natureLabels } from "@/data/work";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
@@ -14,7 +14,7 @@ export function ProjectHero({ item }: { item: WorkItem }) {
     ...(item.kind === "ads-client"
       ? [
             { label: "Campaign type", value: item.campaignType },
-            { label: "Status", value: `${item.status} client` },
+            { label: "Status", value: item.status === "Active" ? "Active — I manage it now" : "Past work" },
           ]
         : [
             { label: "My role", value: item.role },
@@ -40,7 +40,11 @@ export function ProjectHero({ item }: { item: WorkItem }) {
         <div className="mt-10 grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-start lg:gap-16">
           <div>
             <Eyebrow>
-              {item.kind === "website" ? (item.team ? "Team project · Developer" : "Website project") : "Digital marketing · Client work"}
+              {item.kind === "website"
+                ? item.team
+                  ? "Team project · Developer"
+                  : natureLabels[item.nature]
+                : `Digital marketing · ${item.status === "Active" ? "Active client" : "Past client work"}`}
             </Eyebrow>
             <h1 className="font-display text-[2.6rem] font-bold leading-[1.02] tracking-[-0.04em] text-ink text-balance sm:text-6xl lg:text-[4.2rem]">
               {item.title}

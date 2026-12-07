@@ -1,7 +1,8 @@
 import type { WebsiteProject } from "../types/project";
 
 /**
- * Real websites and web products I have built, or worked on as part of a team (`team: true`).
+ * Websites and web products I have built or worked on. Each entry's `nature` says how it came about
+ * (team, family business, personal or demo), and the UI labels it accordingly.
  *
  * Content here describes what is visible on each live site. Screenshots are real captures
  * of the live sites, stored in Cloudinary (see scripts/capture-screenshots.mts and
@@ -23,6 +24,7 @@ export const websiteProjects: WebsiteProject[] = [
       "A smart queue management product for Indian clinics — live tokens, slot booking, SMS and WhatsApp alerts, and dashboards for doctors and reception. I worked on it as a developer in the team.",
     services: ["Frontend development", "Backend & API development"],
     featured: true,
+    nature: "team",
     team: true,
     overview:
       "ClinicQueue is a SaaS product that helps clinics in India run calmer OPDs. Patients book a slot or walk in, get a live token and receive SMS or WhatsApp alerts when the doctor is ready, while reception and doctors manage one shared, real-time queue. It is offered on a free plan and a paid Pro plan. I worked on ClinicQueue as a developer in the product team — it is not a solo project.",
@@ -115,13 +117,14 @@ export const websiteProjects: WebsiteProject[] = [
     businessName: "Aarshdeep Dental Clinic",
     industry: "Healthcare · Dental clinic",
     location: { city: "Rajkot", country: "India" },
-    projectType: "Live business website",
+    projectType: "Demo project · Built with Lovable",
     summary:
-      "A website for a multi-specialty dental clinic in Rajkot, built around a quick appointment request with treatment, dentist, date and time-slot selection.",
+      "A demo website for a multi-specialty dental clinic, built as a practice project around a quick appointment request with treatment, dentist, date and time-slot selection.",
     services: ["UI design", "Frontend development", "Appointment booking flow", "Local SEO structure"],
-    featured: true,
+    featured: false,
+    nature: "demo",
     overview:
-      "Aarshdeep Dental Clinic is a multi-specialty dental clinic on Raiya Road, Rajkot. The website presents the clinic's treatments and dentists, and lets patients request an appointment in a few steps — or reach the clinic directly by phone or WhatsApp.",
+      "A demo project, not commissioned by the clinic. I built it with Lovable (an AI-assisted website builder) to practise designing a dental clinic website: it presents treatments and dentists, and lets patients request an appointment in a few steps — or reach the clinic directly by phone or WhatsApp.",
     goals: [
       "Let patients request an appointment without calling",
       "Explain each treatment in plain language",
@@ -159,7 +162,7 @@ export const websiteProjects: WebsiteProject[] = [
       { label: "Backend & data", items: ["Supabase"] },
       { label: "Build & hosting", items: ["Lovable"] },
     ],
-    role: "Design and development",
+    role: "Built with Lovable (AI-assisted) as a practice project",
     accent: "#DCEBFA",
     screenshots: [
       {
@@ -208,13 +211,14 @@ export const websiteProjects: WebsiteProject[] = [
     businessName: "Hotel Bhabha",
     industry: "Hospitality · Hotel",
     location: { city: "Rajkot", country: "India" },
-    projectType: "Live business website",
+    projectType: "Demo project · Built with Lovable",
     summary:
-      "A direct-booking website for a heritage hotel in Rajkot, with a room availability search, direct-booking offers, dining and nearby attractions.",
+      "A demo direct-booking website for a hotel, built as a practice project with a room availability search, direct-booking offers, dining and nearby attractions.",
     services: ["UI design", "Frontend development", "Booking search flow", "Local SEO structure"],
-    featured: true,
+    featured: false,
+    nature: "demo",
     overview:
-      "Hotel Bhabha is a hotel on Panchnath Road, Rajkot, close to the railway station. The website presents its rooms, dining and location, and encourages guests to check availability and book directly rather than through travel portals.",
+      "A demo project, not commissioned by the hotel. I built it with Lovable (an AI-assisted website builder) to practise designing a hotel website that presents rooms, dining and location, and encourages guests to check availability and book directly rather than through travel portals.",
     goals: [
       "Encourage direct bookings instead of travel-portal bookings",
       "Let guests check availability from the first screen",
@@ -252,7 +256,7 @@ export const websiteProjects: WebsiteProject[] = [
       { label: "Backend & data", items: ["Supabase"] },
       { label: "Build & hosting", items: ["Lovable"] },
     ],
-    role: "Design and development",
+    role: "Built with Lovable (AI-assisted) as a practice project",
     accent: "#E9DCC3",
     screenshots: [
       {
@@ -301,11 +305,12 @@ export const websiteProjects: WebsiteProject[] = [
     businessName: "Devam Event Studio",
     industry: "Events · Event planning",
     location: { country: "India" },
-    projectType: "Live business website",
+    projectType: "Website for a family business",
     summary:
-      "A website for an event planning studio, with 31 services organised into filterable categories and quick enquiries by phone and WhatsApp.",
+      "A website I built for a family-run event planning studio, with 31 services organised into filterable categories and quick enquiries by phone and WhatsApp.",
     services: ["UI design", "Frontend development", "Service catalogue", "Enquiry flow"],
     featured: true,
+    nature: "family",
     overview:
       "Devam Event Studio plans weddings, corporate events, birthdays, baby showers, anniversaries and festival celebrations. The website presents the studio's story and team, and organises its full range of services so visitors can find the right one and enquire.",
     goals: [
@@ -392,13 +397,14 @@ export const websiteProjects: WebsiteProject[] = [
     businessName: "EasyRentals",
     industry: "Real Estate · Property rental portal",
     location: { city: "Surat", country: "India" },
-    projectType: "Full-stack web application",
+    projectType: "Personal project · Full-stack web app",
     summary:
       "A full-stack property rental portal where landlords post residences, hotel rooms and business spaces, and tenants browse, filter and contact owners directly by phone or WhatsApp.",
     services: ["UI design", "Frontend development", "Backend & API development", "Authentication", "Database design"],
     featured: true,
+    nature: "personal",
     overview:
-      "EasyRentals is a property discovery platform for India that covers three categories of space: residential properties (apartments, villas, rooms), hotel stays and commercial or business premises. Registered users can post verified listings with photos, pricing and direct contact details. Visitors can browse without logging in, filter by property type, status and price, and reach an owner instantly by phone or WhatsApp.",
+      "EasyRentals is a personal project I designed and built end to end: a property discovery platform for India that covers three categories of space: residential properties (apartments, villas, rooms), hotel stays and commercial or business premises. Registered users can post verified listings with photos, pricing and direct contact details. Visitors can browse without logging in, filter by property type, status and price, and reach an owner instantly by phone or WhatsApp.",
     goals: [
       "Let landlords post and manage property listings without technical knowledge",
       "Let tenants find and filter properties by category, type, status and price",

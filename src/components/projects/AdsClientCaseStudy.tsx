@@ -61,8 +61,12 @@ export function AdsClientCaseStudy({ client }: { client: AdsClientProject }) {
           <SectionHeading
             eyebrow="My role"
             id="role-heading"
-            title="What I manage."
-            description={`I manage ${client.clientName}'s ${metaCampaign ? "Meta Ads (Facebook & Instagram) account" : "Google Ads account"} on an ongoing basis.`}
+            title={client.status === "Active" ? "What I manage." : "What I managed."}
+            description={
+              client.status === "Active"
+                ? `I manage ${client.clientName}'s ${metaCampaign ? "Meta Ads (Facebook & Instagram) account" : "Google Ads account"} on an ongoing basis.`
+                : `I previously managed ${client.clientName}'s ${metaCampaign ? "Meta Ads (Facebook & Instagram) account" : "Google Ads account"}. I no longer manage it.`
+            }
           />
           <FeatureList items={client.responsibilities} columns={1} />
         </div>

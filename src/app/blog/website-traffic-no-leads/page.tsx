@@ -65,6 +65,13 @@ export default function Article() {
         Fix: Replace vague headlines with specific ones. &ldquo;Emergency Plumbing in Leeds — Same-Day Call-Outs&rdquo;
         or &ldquo;Website Design for Small Businesses — Fixed Price, Fast Delivery&rdquo; is clear. &ldquo;Digital solutions for a changing world&rdquo; is not.
       </p>
+      <p>
+        Part of a clear offer is a sense of cost. When a site gives no price information at all, visitors who
+        can&rsquo;t tell whether you fit their budget often leave instead of asking. You don&rsquo;t have to publish
+        exact prices: a &ldquo;starting from&rdquo; figure, typical price ranges, or a pricing guide like this{" "}
+        <Link href="/blog/website-development-cost-india-2026">website development cost guide</Link> sets
+        expectations and brings in better-qualified enquiries.
+      </p>
 
       <h3>2. Weak or missing call to action</h3>
       <p>

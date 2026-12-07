@@ -36,17 +36,27 @@ const skills = [
   {
     label: "Frontend",
     tone: "bg-lime",
-    items: ["React.js", "Angular", "JavaScript", "Tailwind CSS", "Bootstrap", "React Native"],
+    items: ["HTML5", "CSS3", "JavaScript (ES6+)", "React.js", "Tailwind CSS", "Responsive web design"],
   },
   {
     label: "Backend",
     tone: "bg-peach",
-    items: ["Node.js", "Express.js", "REST APIs", "JWT & bcrypt", "Google OAuth"],
+    items: ["Node.js", "Express.js", "REST API development", "JWT authentication", "Google OAuth"],
   },
   {
     label: "Databases",
     tone: "bg-lavender",
-    items: ["MongoDB", "MySQL", "PostgreSQL"],
+    items: ["MongoDB", "PostgreSQL"],
+  },
+  {
+    label: "Tools",
+    tone: "bg-peach",
+    items: ["Git", "GitHub", "VS Code", "Postman"],
+  },
+  {
+    label: "Also familiar with",
+    tone: "bg-lime",
+    items: ["TypeScript", "Next.js (basic)", "Angular (basic)", "React Native (exposure)"],
   },
   {
     label: "Marketing",
@@ -84,10 +94,11 @@ const education = [
 
 const quickFacts = [
   { label: "Role", value: "Freelance web developer & digital marketer" },
-  { label: "Based in", value: `${siteConfig.location} — working remotely too` },
-  { label: "Developing since", value: "2025, now full-stack at a product startup" },
-  { label: "Builds with", value: "React.js, Next.js, Node.js, MongoDB" },
+  { label: "Based in", value: `${siteConfig.location} · works remotely` },
+  { label: "Experience", value: "1+ year in web development and digital advertising" },
+  { label: "Builds with", value: "React.js, Node.js, Express.js, MongoDB" },
   { label: "Marketing", value: "Google Ads, Meta Ads, SEO" },
+  { label: "Languages", value: "English, Gujarati, Hindi" },
   { label: "Studying", value: `${education[0].title}, ${education[0].place}` },
 ];
 
@@ -97,7 +108,7 @@ export default function AboutPage() {
       <PageHeader
         eyebrow={`About · ${siteConfig.shortLocation}`}
         title="Hi, I'm Utsav. I build websites that do a job."
-        description={`I'm an independent web developer based in ${siteConfig.location}. I help small businesses, startups and service providers with modern websites, web applications and digital marketing — Google Ads, Meta Ads and SEO.`}
+        description={`I'm an independent web developer and digital marketer based in ${siteConfig.location}, working with businesses across India and abroad. I help small businesses, startups and service providers with modern websites, web applications and digital marketing — Google Ads, Meta Ads and SEO.`}
         aside={
           <AboutHeroAside
             currentRole={experience[0]}
@@ -108,31 +119,38 @@ export default function AboutPage() {
       />
 
       <Section labelledBy="story-heading">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
-          <SectionHeading eyebrow="How I think about projects" id="story-heading" title="Useful first. Impressive second." />
-          <div className="space-y-5 text-lg leading-relaxed text-muted">
+        <SectionHeading eyebrow="How I think about projects" id="story-heading" title="Useful first. Impressive second." />
+        {/* Facts card and story start on the same line, so both columns align at the top. */}
+        <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:items-start lg:gap-20">
+          <div>
+            <dl className="divide-y divide-line rounded-[var(--radius-card)] border border-line bg-white px-6">
+              {quickFacts.map((fact) => (
+                <div key={fact.label} className="grid gap-1 py-4 sm:grid-cols-[9rem_1fr] sm:gap-4">
+                  <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-muted sm:pt-0.5">{fact.label}</dt>
+                  <dd className="font-medium text-ink">{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div className="space-y-5 text-lg leading-relaxed text-muted lg:pt-4">
             <p>
-              Alongside my freelance work, I work as a full-stack developer, building features with React.js,
-              Node.js, Express.js and MongoDB. That day-to-day work shapes how I approach client projects: understand
-              the requirement properly, write code that is easy to maintain, and test it before calling it done.
+              I&apos;ve spent a little over a year building for the web and running ad campaigns — through developer
+              roles, an internship, and my own freelance and personal projects.
             </p>
             <p>
-              For freelance clients, I focus on the things that matter to a business: a website that explains what you
-              do clearly, works on every screen size, and makes it easy for customers to contact you. Where it makes
-              sense, I also run Google Ads, Meta Ads and SEO so the right people can find you.
+              Most of my development work uses React.js, Node.js, Express.js and MongoDB. On the marketing side, I
+              currently manage Google Ads for a local business in Surat and have run Meta Ads campaigns on Facebook and
+              Instagram.
+            </p>
+            <p>
+              For a business, what matters is simple: a website that clearly explains what you do, works on every screen
+              size and makes it easy for customers to get in touch. Where it makes sense, I add Google Ads, Meta Ads or
+              SEO so the right people can find you.
             </p>
             <p>
               I keep communication simple and honest — a clear scope, realistic timelines, and no promises I can&apos;t
               keep.
             </p>
-            <dl className="grid gap-4 border-y border-line py-6 text-base sm:grid-cols-2">
-              {quickFacts.map((fact) => (
-                <div key={fact.label}>
-                  <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">{fact.label}</dt>
-                  <dd className="mt-1 font-medium text-ink">{fact.value}</dd>
-                </div>
-              ))}
-            </dl>
             <div className="pt-2">
               <Button href="/contact" variant="dark">
                 Start a conversation
@@ -150,7 +168,7 @@ export default function AboutPage() {
           title="Tools and technologies."
           description="The stack I use most often. The right tools for your project depend on what it needs to do."
         />
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {skills.map((group) => (
             <li key={group.label} className="rounded-[var(--radius-card)] border border-line bg-white p-6">
               <h3 className="inline-flex items-center gap-2 font-display text-xl font-bold tracking-[-0.02em] text-ink">

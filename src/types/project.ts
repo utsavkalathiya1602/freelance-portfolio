@@ -13,6 +13,8 @@ export type Location = {
 
 export type WorkCategory = "website" | "digital-marketing";
 
+export type ProjectNature = "client" | "team" | "family" | "personal" | "demo";
+
 type BaseWork = {
   slug: string;
   title: string;
@@ -53,6 +55,11 @@ export type WebsiteProject = BaseWork & {
   features: string[];
   stack: { label: string; items: string[] }[];
   role: string;
+  /**
+   * How the project came about. Shown as a label everywhere the project appears,
+   * so demo and personal work is never mistaken for paid client work.
+   */
+  nature: ProjectNature;
   /** True when the product belongs to someone else and I worked on it as part of a team. */
   team?: boolean;
   /** What I personally contributed — shown on team projects so the scope is clear. */

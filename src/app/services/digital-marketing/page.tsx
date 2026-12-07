@@ -165,8 +165,8 @@ export default function DigitalMarketingPage() {
           <SectionHeading
             eyebrow="Client work"
             id="clients-heading"
-            title="Accounts I manage."
-            description="Real businesses whose advertising I manage."
+            title="Advertising work."
+            description="Real businesses whose advertising I manage now, or have managed before."
           />
           <div className="mt-12">
             <ProjectGrid items={adsClients} />

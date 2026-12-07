@@ -12,7 +12,6 @@ type ServiceSchemaProps = {
  *
  * Uses the "Service" type because it accurately describes a specific service offering.
  * Does not use LocalBusiness as there is no verified physical business address.
- * Includes Surat neighbourhood areas to improve local SEO signals.
  */
 export function ServiceSchema({
   name,
@@ -36,7 +35,6 @@ export function ServiceSchema({
       { "@type": "Place", name: "Adajan, Surat" },
       { "@type": "Country", name: "India" },
     ],
-    availableLanguage: ["English", "Gujarati", "Hindi"],
   };
 
   return (

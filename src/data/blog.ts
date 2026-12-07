@@ -172,22 +172,12 @@ export const blogPosts: BlogPost[] = [
     readingMinutes: 3,
   },
   {
-    slug: "ai-search-optimization-small-business",
-    title: "How to Make Your Business Visible on ChatGPT, Gemini and Google AI Search",
-    description:
-      "AI-powered search is changing how customers discover businesses. A practical guide to helping your business appear in ChatGPT, Gemini and Google AI Overviews — and the myths to avoid.",
-    publishedAt: "2026-10-20",
-    updatedAt: "2026-10-23",
-    tag: "SEO",
-    readingMinutes: 6,
-  },
-  {
     slug: "website-traffic-no-leads",
     title: "Why Your Website Gets Traffic but No Leads: 9 Things to Fix",
     description:
       "Getting visitors but no enquiries is a conversion problem, not a traffic problem. Here are nine reasons your website isn't turning visitors into leads — and how to fix each one.",
     publishedAt: "2026-10-20",
-    updatedAt: "2026-10-23",
+    updatedAt: "2026-12-07",
     tag: "Website Development",
     readingMinutes: 8,
   },
@@ -234,7 +224,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "A practical guide for small business owners on AI SEO, AEO and GEO — how ChatGPT, Gemini and Google AI Overviews find businesses, and how to measure your visibility.",
     publishedAt: "2026-10-21",
-    updatedAt: "2026-10-23",
+    updatedAt: "2026-12-07",
     tag: "SEO",
     readingMinutes: 8,
   },
@@ -255,16 +245,6 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-10-21",
     tag: "Digital Marketing",
     readingMinutes: 5,
-  },
-  {
-    slug: "why-website-not-getting-customers",
-    title: "Why Is Your Website Not Getting Customers? 10 Common Problems and Fixes",
-    description:
-      "Traffic but no enquiries? A self-assessment checklist and practical fixes for the ten most common reasons small business websites fail to turn visitors into customers.",
-    publishedAt: "2026-10-21",
-    updatedAt: "2026-10-23",
-    tag: "Website Development",
-    readingMinutes: 8,
   },
   {
     slug: "local-seo-small-business-india-2026",
@@ -846,25 +826,45 @@ export function getBlogPost(slug: string): BlogPost | undefined {
   return blogPosts.find((p) => p.slug === slug);
 }
 
+/**
+ * Topics that match the services offered, in display order. Articles in other topics stay
+ * published, but are listed after these and are not offered as related reading from them.
+ */
+const coreTopics = ["Website Development", "Digital Marketing", "SEO", "Web Development", "E-Commerce"];
+
+function isCoreTopic(tag: string): boolean {
+  return coreTopics.includes(tag);
+}
+
 /** Newest first; articles published on the same day keep their listed order. */
 export function sortedBlogPosts(): BlogPost[] {
   return [...blogPosts].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 }
 
-/** Topics with the number of articles in each, most common first. */
+/** Blog index order: articles in core topics first, then the rest, each group newest first. */
+export function listedBlogPosts(): BlogPost[] {
+  const sorted = sortedBlogPosts();
+  return [...sorted.filter((p) => isCoreTopic(p.tag)), ...sorted.filter((p) => !isCoreTopic(p.tag))];
+}
+
+/** Topics with the number of articles in each: core topics in their set order, then the rest by size. */
 export function blogTopics(): { tag: string; count: number }[] {
   const counts = new Map<string, number>();
   for (const post of blogPosts) counts.set(post.tag, (counts.get(post.tag) ?? 0) + 1);
-  return [...counts.entries()].map(([tag, count]) => ({ tag, count })).sort((a, b) => b.count - a.count);
+  const topics = [...counts.entries()].map(([tag, count]) => ({ tag, count }));
+  const core = coreTopics.flatMap((tag) => topics.filter((t) => t.tag === tag));
+  const rest = topics.filter((t) => !isCoreTopic(t.tag)).sort((a, b) => b.count - a.count);
+  return [...core, ...rest];
 }
 
-/** Up to `limit` other articles, preferring the same topic. */
+/** Up to `limit` other articles: same topic first, then articles in core topics. */
 export function getRelatedPosts(slug: string, limit = 3): BlogPost[] {
   const current = getBlogPost(slug);
   const others = sortedBlogPosts().filter((p) => p.slug !== slug);
   const sameTopic = others.filter((p) => p.tag === current?.tag);
-  const rest = others.filter((p) => p.tag !== current?.tag);
-  return [...sameTopic, ...rest].slice(0, limit);
+  const coreRest = others.filter((p) => p.tag !== current?.tag && isCoreTopic(p.tag));
+  // Articles outside the core topics are only suggested from their own topic.
+  return [...sameTopic, ...coreRest].slice(0, limit);
 }
 
 export function topicId(tag: string): string {

@@ -31,6 +31,7 @@ export function SiteSchema() {
     },
     email: `mailto:${siteConfig.contact.email}`,
     telephone: siteConfig.contact.phone,
+    knowsLanguage: ["en", "gu", "hi"],
     sameAs: [
       siteConfig.social.linkedin,
       siteConfig.social.github,

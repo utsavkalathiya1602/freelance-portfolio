@@ -1,6 +1,7 @@
 import { siteConfig } from "@/config/site";
 import { personRef, websiteRef } from "@/lib/schema-ids";
 import type { WorkItem } from "@/types/project";
+import { natureLabels } from "@/data/work";
 
 /**
  * JSON-LD WebPage schema for individual work/case study pages.
@@ -13,14 +14,14 @@ export function CaseStudySchema({ item }: { item: WorkItem }) {
   const name =
     item.kind === "website"
       ? `${item.title} — Website Project by Utsav Kalathiya`
-      : `${item.title} — Google Ads by Utsav Kalathiya`;
+      : `${item.title} — ${item.campaignType.startsWith("Meta") ? "Meta Ads" : "Google Ads"} by Utsav Kalathiya`;
 
   const description =
     item.kind === "website"
       ? item.team
         ? `${item.summary} Utsav Kalathiya worked on it as a developer in the product team.`
-        : `${item.summary} Designed and built by Utsav Kalathiya, freelance web developer in Surat, India.`
-      : `${item.summary} Google Ads managed by Utsav Kalathiya, based in Surat, India.`;
+        : `${item.summary} ${natureLabels[item.nature]} by Utsav Kalathiya, freelance web developer in Surat, India.`
+      : `${item.summary} ${item.campaignType.startsWith("Meta") ? "Meta Ads" : "Google Ads"} ${item.status === "Active" ? "managed" : "previously managed"} by Utsav Kalathiya, based in Surat, India.`;
 
   const schema = {
     "@context": "https://schema.org",

@@ -118,7 +118,7 @@ export default function WebDevelopmentPage() {
             eyebrow="Related work"
             id="projects-heading"
             title="Websites I've built."
-            description="Live websites for a dental clinic, a hotel and an event planning studio."
+            description="A team SaaS product, a family business website, a personal full-stack app and demo sites — each labelled so you know what it is."
           />
           <div className="mt-12">
             <ProjectShowcaseList projects={projects} />

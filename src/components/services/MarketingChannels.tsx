@@ -92,7 +92,7 @@ export function MarketingChannelsAside({
         >
           <span>
             <span className="mr-2 inline-flex items-center gap-1.5 rounded-full bg-lime px-2.5 py-0.5 text-xs font-semibold text-ink">
-              Real client
+              Active client
             </span>
             {clientLink.label}
           </span>

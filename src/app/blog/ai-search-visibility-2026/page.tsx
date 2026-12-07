@@ -363,11 +363,11 @@ export default function Article() {
         structured data — see the{" "}
         <Link href="/services/web-development">Website Development service page</Link>. For content
         strategy and ongoing SEO, visit the{" "}
-        <Link href="/services/digital-marketing">Digital Marketing service page</Link>. The earlier{" "}
-        <Link href="/blog/ai-search-optimization-small-business">
-          AI search optimization guide
-        </Link>{" "}
-        covers the fundamentals in more detail.
+        <Link href="/services/digital-marketing">Digital Marketing service page</Link>. For the technical side, see{" "}
+        <Link href="/blog/website-ai-search-engine-visibility">
+          how to make your website easier for AI search engines to understand
+        </Link>
+        .
       </p>
       <p>
         AI features can only use pages Google has indexed. If some of yours are missing, see{" "}

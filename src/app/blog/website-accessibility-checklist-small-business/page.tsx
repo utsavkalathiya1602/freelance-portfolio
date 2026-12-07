@@ -248,7 +248,7 @@ export default function Article() {
       </ol>
       <p>
         Many of these fixes also improve conversions — see{" "}
-        <Link href="/blog/why-website-not-getting-customers">why a website isn’t getting customers</Link> — and the
+        <Link href="/blog/website-traffic-no-leads">why a website gets traffic but no leads</Link> — and the
         homepage basics in the{" "}
         <Link href="/blog/business-website-homepage-checklist">homepage checklist</Link>.
       </p>

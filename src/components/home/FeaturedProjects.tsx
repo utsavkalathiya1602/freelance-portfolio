@@ -18,7 +18,7 @@ export function FeaturedProjects() {
           eyebrow="Selected work"
           id="work-heading"
           title="Work worth exploring."
-          description="Live websites and web products I've built or worked on — try them yourself."
+          description="Websites and web apps I've built or worked on, each labelled as team, family business or personal work — open them and try them yourself."
         />
         <Button href="/work" variant="outline" className="self-start lg:self-auto">
           View all projects

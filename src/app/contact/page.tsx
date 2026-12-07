@@ -11,7 +11,7 @@ import { whatsappMessages } from "@/lib/whatsapp";
 
 const title = "Contact — Hire a Web Developer in Surat";
 const description =
-  "Contact Utsav Kalathiya, freelance web developer and digital marketer in Surat, about a website, web app, Google Ads, Meta Ads or SEO. Quick, honest replies.";
+  "Contact Utsav Kalathiya, freelance web developer and digital marketer in Surat, about a website, web app, Google Ads, Meta Ads or SEO. Honest, personal replies.";
 
 export const metadata: Metadata = pageMetadata({
   title,

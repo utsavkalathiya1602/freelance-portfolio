@@ -1,4 +1,4 @@
-import type { WebsiteProject, WorkCategory, WorkItem } from "../types/project";
+import type { ProjectNature, WebsiteProject, WorkCategory, WorkItem } from "../types/project";
 import { websiteProjects } from "./projects";
 import { adsClients } from "./clients";
 
@@ -6,16 +6,25 @@ export const workCategories: { id: WorkCategory; label: string; description: str
   {
     id: "website",
     label: "Website Development",
-    description: "Live websites and web products I've built or worked on.",
+    description: "Websites and web apps I've built or worked on — each labelled as team, family business, personal or demo work.",
   },
   {
     id: "digital-marketing",
     label: "Digital Marketing",
-    description: "Advertising and marketing I manage for real businesses.",
+    description: "Advertising I manage now, or have managed before, for real businesses.",
   },
 ];
 
 export const allWork: WorkItem[] = [...websiteProjects, ...adsClients];
+
+/** Short labels for how a website project came about. */
+export const natureLabels: Record<ProjectNature, string> = {
+  client: "Client project",
+  team: "Team project",
+  family: "Family business",
+  personal: "Personal project",
+  demo: "Demo project",
+};
 
 /** Which Work page category an item belongs to. */
 export function categoryOf(item: WorkItem): WorkCategory {
