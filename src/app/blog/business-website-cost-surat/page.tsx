@@ -100,7 +100,7 @@ export default function Article() {
 
               <h2>Getting a quote from me</h2>
               <p>
-                I work with small businesses in Surat and across India. After a short conversation about your business and what you need the website to do, I will send a written proposal with a fixed price, a clear scope, and a realistic timeline — before any work starts. There is no obligation.
+                I work with small businesses in Surat and across India. After a short conversation about your business and what you need the website to do, I will send a written proposal with a clear scope, price and realistic timeline — before any work starts. There is no obligation.
               </p>
               <p>
                 See some examples of websites I have built on the{" "}

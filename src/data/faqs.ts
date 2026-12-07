@@ -147,7 +147,7 @@ export const webFaqs: FAQ[] = [
   {
     question: "How much does a business website cost in Surat?",
     answer:
-      "Website cost depends on what the site needs to do — the number of pages, features, integrations and whether content is ready. A straightforward business landing page costs less than a multi-page site with a booking system or product catalogue. I give a written quote with a fixed price after a short discussion, so you know the cost before any work starts.",
+      "Website cost depends on what the site needs to do — the number of pages, features, integrations and whether content is ready. A straightforward business landing page costs less than a multi-page site with a booking system or product catalogue. I give a written quote with a clear scope and price after a short discussion, so you know the cost before any work starts.",
   },
   {
     question: "How long does it take to build a business website?",

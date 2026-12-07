@@ -131,7 +131,7 @@ export default function Article() {
 
               <h2>My own proposal process</h2>
               <p>
-                Every project I take on starts with a conversation about your business and your goals. After that, I send a written proposal with a fixed price, a clear scope, and a realistic timeline — before any work starts. You can see examples of what I have built on the{" "}
+                Every project I take on starts with a conversation about your business and your goals. After that, I send a written proposal with a clear scope, price and realistic timeline — before any work starts. You can see examples of what I have built on the{" "}
                 <Link href="/work">
                   Work page
                 </Link>
