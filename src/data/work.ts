@@ -6,7 +6,7 @@ export const workCategories: { id: WorkCategory; label: string; description: str
   {
     id: "website",
     label: "Website Development",
-    description: "Websites and web apps I've built or worked on — each labelled as team, family business, personal or demo work.",
+    description: "Modern websites, full-stack applications and SaaS products I've built or worked on.",
   },
   {
     id: "digital-marketing",

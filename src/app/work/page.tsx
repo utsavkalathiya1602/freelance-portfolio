@@ -55,8 +55,8 @@ export default function WorkPage() {
       <WorkPageSchema />
       <PageHeader
         eyebrow="Work"
-        title="Real work, clearly labelled."
-        description="ClinicQueue, a clinic queue SaaS I work on as a developer in the team; a website for a family-run event studio; EasyRentals, a personal full-stack project; and demo sites for a dental clinic and a hotel. Every project is live, with real screenshots and a link to try it — and labelled so you know exactly what it is."
+        title="Built to work. Ready to try."
+        description="Explore a collection of web development projects showcasing my experience in building modern websites, full-stack applications, and business-focused digital solutions. From SaaS platforms and custom web applications to responsive business websites, each project demonstrates my approach to functionality, user experience, and clean development. Explore live projects, view real screenshots, and try available demos."
         aside={<WorkHeroAside />}
       >
       </PageHeader>

@@ -109,7 +109,7 @@ export const workFaqs: FAQ[] = [
   {
     question: "Are these real projects?",
     answer:
-      "Every project is real work I did, and each one is labelled so you know exactly what it is: ClinicQueue is a team product I work on as a developer, Devam Event Studio's website was built for a family business, EasyRentals is a personal project, and the dental clinic and hotel websites are demo projects built with Lovable for practice. In digital marketing, I currently manage Google Ads for Jio Store Ved Road and previously managed Meta Ads for Devam Event Studio.",
+      "Yes — every project is real work I did, and each case study explains my exact role. ClinicQueue is a product I work on as part of its development team, Devam Event Studio's website was built for a family business, EasyRentals is my own full-stack project, and the dental clinic and hotel sites are demos built with Lovable. In digital marketing, I currently manage Google Ads for Jio Store Ved Road and previously managed Meta Ads for Devam Event Studio.",
   },
   {
     question: "Why aren't ad results or client numbers shown?",

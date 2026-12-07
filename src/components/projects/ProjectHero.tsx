@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, FolderGit2 } from "lucide-react";
 import type { WorkItem } from "@/types/project";
-import { formatLocation, natureLabels } from "@/data/work";
+import { formatLocation } from "@/data/work";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
@@ -41,9 +41,7 @@ export function ProjectHero({ item }: { item: WorkItem }) {
           <div>
             <Eyebrow>
               {item.kind === "website"
-                ? item.team
-                  ? "Team project · Developer"
-                  : natureLabels[item.nature]
+                ? "Website project"
                 : `Digital marketing · ${item.status === "Active" ? "Active client" : "Past client work"}`}
             </Eyebrow>
             <h1 className="font-display text-[2.6rem] font-bold leading-[1.02] tracking-[-0.04em] text-ink text-balance sm:text-6xl lg:text-[4.2rem]">
