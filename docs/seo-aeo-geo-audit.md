@@ -159,6 +159,8 @@ The sitemap line is unchanged.
 - Content they've already collected isn't affected.
 - robots.txt is a request, not enforcement. Some user-initiated fetchers say they may ignore it.
 
+**Deployed and checked live (commit `1264c47`):** the same check run against https://utsavkalathiya-freelance.vercel.app/robots.txt shows 3 groups, all 24 tokens correct, 0 failures, and the sitemap line present. Pages still return 200 to every user agent tested, which is expected: robots.txt asks crawlers not to fetch, it doesn't block requests.
+
 ## G. Keyword mapping (no search volumes claimed)
 
 | Page | Primary intent | Supporting phrases |
