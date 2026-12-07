@@ -93,6 +93,45 @@ Every result below is labelled ✅ **Tested** (I ran it and saw the result) or �
 
 `npm audit` also flags development-only packages: `cross-spawn` (critical, Windows command injection in build tooling), `minimatch`, typescript-eslint and `@tailwindcss/typography`. They don't ship to the website, but they're worth updating in the same maintenance pass.
 
-## PageSpeed Insights
+## Deployed and checked live (commit `5b50c80`)
 
-See the section below (added once the measurement finishes).
+| Check on https://utsavkalathiya-freelance.vercel.app | Result |
+|---|---|
+| Vercel deployment | ✅ Success |
+| Breadcrumbs, ProfilePage, homepage schema, canonicals, H1s (same 12 pages as the local check) | ✅ All match the local results |
+| 404 page canonical | ✅ None |
+| Author box on articles | ✅ Live |
+| /work meta description | ✅ New text live |
+| Security headers | ✅ All 5 present, plus Vercel's HSTS |
+| CSP report-only violations on home, work, case study, contact and article | ✅ None. The console is completely empty. |
+| Vercel Analytics | ✅ Script and page-view beacon both 200 (same-origin path) |
+| Cloudinary images | ✅ Load and render |
+
+**Next step for the CSP:** after a few days with no reported problems, switch `Content-Security-Policy-Report-Only` to `Content-Security-Policy`. That's a one-line change.
+
+## Performance and accessibility measurements (tested)
+
+- **Tool:** PageSpeed Insights' public API returned HTTP 429 (shared daily quota exceeded), so I ran **Lighthouse 13.7.0** locally instead. That's the engine PageSpeed Insights uses, with headless Chrome, against the **live** site after the Stage 1 deploy.
+- **Mobile:** uses Lighthouse's default simulated mobile throttling. **Desktop:** uses `--preset=desktop`.
+- **Caveat:** these are lab results from this machine and network. They vary between runs and aren't Google's field data (Core Web Vitals from real users, shown in Search Console).
+
+| Page | Device | Perf | A11y | Best practices | SEO | FCP | LCP | TBT | CLS |
+|---|---|---|---|---|---|---|---|---|---|
+| `/` | Mobile | 76 | 96 | 100 | 100 | 3.7 s | 3.7 s | 170 ms | 0 |
+| `/` | Desktop | 81 | 96 | 100 | 100 | 1.8 s | 1.8 s | 0 ms | 0.002 |
+| `/work` | Mobile | 86 | 96 | 100 | 100 | 2.6 s | 2.6 s | 270 ms | 0 |
+| `/work` | Desktop | 90 | 96 | 100 | 100 | 1.3 s | 1.3 s | 10 ms | 0 |
+| `/services/web-development` | Mobile | 84 | 100 | 100 | 100 | 2.2 s | 2.2 s | 400 ms | 0 |
+| `/services/web-development` | Desktop | 75 | 100 | 100 | 100 | 2.2 s | 2.2 s | 30 ms | 0 |
+| `/blog/website-traffic-no-leads` | Mobile | 94 | 100 | 100 | 100 | 1.5 s | 1.5 s | 230 ms | 0 |
+| `/blog/website-traffic-no-leads` | Desktop | 97 | 100 | 100 | 100 | 0.5 s | 0.5 s | 20 ms | 0 |
+
+**What the numbers show:**
+- **SEO 100 and Best Practices 100** on every page. **CLS is effectively 0** everywhere, so layouts don't jump.
+- **The main performance limit is server response time** (~700–800 ms, flagged on every page). I measured time to first byte separately: **0.79–0.98 s even on Vercel cache HITs**. That points to network latency between this machine and Vercel's edge, not slow page generation.
+  - It can't be fixed in code. Real-user data in Search Console → Core Web Vitals is the reliable measure.
+  - The desktop scores for `/services/web-development` (75) and `/` (81) are dominated by this, which is why desktop can score below mobile on one run.
+- **Accessibility 96 on `/` and `/work`:** one issue, `color-contrast`.
+  - Small labels styled `text-ink/60` on the coloured cards (lime, lavender, pink) reach contrast ratios of 4.08–4.4, against the WCAG AA requirement of 4.5.
+  - **Proposed fix (not applied, it changes the design slightly):** use `text-ink/70` for those labels. That would pass with a barely visible difference.
+- **No PageSpeed Insights field data** was retrieved because of the quota error. Retry it from https://pagespeed.web.dev, or check Search Console → Core Web Vitals.
