@@ -2,48 +2,69 @@ import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
 
 /**
- * Search engines and AI crawlers explicitly permitted to index public pages.
- * Only /api/ is disallowed — /_next/ must stay crawlable so bots can fetch
- * the CSS, JavaScript and fonts needed to render pages properly.
+ * Crawler policy: search engines, AI search and user-requested fetches are allowed;
+ * crawlers (and control tokens) used for AI model training are disallowed where the
+ * provider offers a separate token for training.
+ *
+ * Every token below was checked against the vendor's own documentation on 7 December 2026:
+ * OpenAI (developers.openai.com/api/docs/bots), Anthropic (support.claude.com),
+ * Perplexity (docs.perplexity.ai/guides/bots), Google (developers.google.com crawlers and
+ * Google-Extended), Apple (support.apple.com/en-us/119829), Meta (developers.facebook.com
+ * web crawlers), Mistral (docs.mistral.ai/robots), Amazon (developer.amazon.com/amazonbot),
+ * Common Crawl (commoncrawl.org/ccbot).
+ *
+ * robots.txt is a request, not access control: some user-initiated fetchers
+ * (Perplexity-User, ChatGPT-User, Meta-ExternalFetcher, Amzn-User) say they may not follow it.
+ * Only /api/ is disallowed for allowed bots — /_next/ must stay crawlable so pages render.
  */
-const CRAWLER_USER_AGENTS = [
-  // OpenAI - ChatGPT
+
+/** Search indexing and user-requested fetches. */
+const SEARCH_AND_USER_AGENTS = [
+  // Search engines
+  "Googlebot",
+  "bingbot",
+  // OpenAI: ChatGPT search, and fetches a user asks for
   "OAI-SearchBot",
-  "GPTBot",
   "ChatGPT-User",
-  // Anthropic - Claude
-  "ClaudeBot",
+  // Anthropic: Claude search, and fetches a user asks for
   "Claude-SearchBot",
   "Claude-User",
-  // Perplexity AI
+  // Perplexity: search index, and fetches a user asks for
   "PerplexityBot",
-  // Google AI
-  "Googlebot",
-  "Google-Extended",
-  // Microsoft / Bing
-  "bingbot",
-  // Apple
+  "Perplexity-User",
+  // Apple: Siri, Spotlight and Safari search (training is opted out via Applebot-Extended below)
   "Applebot",
-  "Applebot-Extended",
-  // Meta AI
-  "meta-externalagent",
-  // Amazon AI
-  "Amazonbot",
-  // Common Crawl
-  "CCBot",
-  // Mistral AI
-  "MistralAI-Training",
-  // All other crawlers
-  "*",
-] as const;
+  // Meta: Meta AI search citations, and fetches a user asks for
+  "Meta-WebIndexer",
+  "Meta-ExternalFetcher",
+  // Amazon: search, and fetches a user asks for
+  "Amzn-SearchBot",
+  "Amzn-User",
+  // Mistral: search index, and actions a user asks for
+  "MistralAI-Index",
+  "MistralAI-User",
+];
+
+/** Crawlers and control tokens used for training AI models. */
+const TRAINING_AGENTS = [
+  "GPTBot", // OpenAI model training
+  "ClaudeBot", // Anthropic model training
+  "Google-Extended", // control token: Gemini training and grounding; doesn't affect Google Search
+  "Applebot-Extended", // control token: Apple model training; doesn't affect Apple search
+  "Meta-ExternalAgent", // Meta model training (Meta-WebIndexer handles AI search)
+  "Amazonbot", // may be used to train Amazon models (Amzn-SearchBot handles search)
+  "MistralAI-Training", // Mistral training datasets
+  "CCBot", // Common Crawl open dataset, widely used for model training
+];
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: CRAWLER_USER_AGENTS.map((userAgent) => ({
-      userAgent,
-      allow: "/",
-      disallow: ["/api/"],
-    })),
+    rules: [
+      { userAgent: SEARCH_AND_USER_AGENTS, allow: "/", disallow: ["/api/"] },
+      { userAgent: TRAINING_AGENTS, disallow: "/" },
+      // All other crawlers
+      { userAgent: "*", allow: "/", disallow: ["/api/"] },
+    ],
     sitemap: `${siteConfig.url}/sitemap.xml`,
   };
 }

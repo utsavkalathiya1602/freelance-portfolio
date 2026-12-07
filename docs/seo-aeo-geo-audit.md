@@ -138,6 +138,27 @@ Every group in robots.ts has the same rules (`Allow: /`, `Disallow: /api/`). A c
 
 Disallowing Amazonbot and Meta-ExternalAgent also stops whatever non-training indexing they do. Amazon and Meta offer separate search crawlers (Amzn-SearchBot and Meta-WebIndexer), which stay allowed.
 
+### Stage 2: implemented (approved 7 December 2026)
+
+`src/app/robots.ts` now outputs 3 groups:
+1. **Allowed:** the 15 search and user tokens above, with `Allow: /` and `Disallow: /api/`
+2. **Blocked:** the 8 training tokens, with `Disallow: /`
+3. **Everyone else (`*`):** `Allow: /` and `Disallow: /api/`
+
+The sitemap line is unchanged.
+
+**Validated on a local production build:**
+- I parsed the generated robots.txt with an RFC 9309 matcher (exact token match, case-insensitive; longest matching rule wins).
+- All 24 tokens resolve to their own group with the intended result.
+- An unknown bot falls back to `*` and is allowed.
+- `/api/` is blocked for everyone.
+
+**Expected effects:**
+- Google Search, Bing, ChatGPT search, Claude search, Perplexity, Apple, Meta AI search, Amazon search and Mistral search can all still crawl and cite the site.
+- Future model-training crawls by OpenAI, Anthropic, Google (Gemini), Apple, Meta, Amazon, Mistral and Common Crawl are asked not to use the site.
+- Content they've already collected isn't affected.
+- robots.txt is a request, not enforcement. Some user-initiated fetchers say they may ignore it.
+
 ## G. Keyword mapping (no search volumes claimed)
 
 | Page | Primary intent | Supporting phrases |
