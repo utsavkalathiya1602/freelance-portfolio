@@ -8,6 +8,7 @@ import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/SectionHeading";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { whatsappMessages } from "@/lib/whatsapp";
+import { BreadcrumbSchema } from "@/components/schema/BreadcrumbSchema";
 
 const title = "Contact — Hire a Web Developer in Surat";
 const description =
@@ -59,6 +60,7 @@ export default function ContactPage() {
 
   return (
     <>
+      <BreadcrumbSchema items={[{ name: "Contact", path: "/contact" }]} />
       <section aria-labelledby="page-heading">
         <Container className="py-14 sm:py-20">
           <div className="grid gap-12 lg:grid-cols-[1fr_1.35fr] lg:gap-16">

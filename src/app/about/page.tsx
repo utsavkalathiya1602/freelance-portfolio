@@ -12,6 +12,8 @@ import { ContactCTA } from "@/components/home/ContactCTA";
 import { AboutHeroAside } from "@/components/page-heroes/AboutHeroAside";
 import { FAQSection } from "@/components/services/FAQSection";
 import { aboutFaqs } from "@/data/faqs";
+import { BreadcrumbSchema } from "@/components/schema/BreadcrumbSchema";
+import { ProfilePageSchema } from "@/components/schema/ProfilePageSchema";
 
 const title = "About — Freelance Web Developer in Surat";
 const description =
@@ -105,6 +107,8 @@ const quickFacts = [
 export default function AboutPage() {
   return (
     <>
+      <ProfilePageSchema description={description} />
+      <BreadcrumbSchema items={[{ name: "About", path: "/about" }]} />
       <PageHeader
         eyebrow={`About · ${siteConfig.shortLocation}`}
         title="Hi, I'm Utsav. I build websites that do a job."

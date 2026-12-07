@@ -5,7 +5,8 @@ import { personRef, websiteRef } from "@/lib/schema-ids";
  * JSON-LD WebPage schema for the homepage.
  *
  * Describes the homepage as a professional service listing page.
- * Only includes verifiable, real information.
+ * Only includes verifiable, real information. No BreadcrumbList here: a trail with only
+ * "Home" adds nothing, and Google doesn't show breadcrumbs for a homepage.
  */
 export function HomePageSchema() {
   const url = siteConfig.url;
@@ -24,36 +25,12 @@ export function HomePageSchema() {
     isPartOf: websiteRef,
     about: personRef,
     mainEntityOfPage: url,
-    speakable: {
-      "@type": "SpeakableSpecification",
-      cssSelector: ["h1", "h2"],
-    },
-  };
-
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: url,
-      },
-    ],
   };
 
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-    </>
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
+    />
   );
 }
-

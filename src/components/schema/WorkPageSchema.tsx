@@ -6,7 +6,7 @@ import { allWork } from "@/data/work";
  * JSON-LD CollectionPage schema for the /work portfolio listing page.
  *
  * Uses CollectionPage + ItemList so Google understands this page as a
- * curated list of real completed projects — not a generated or generic page.
+ * curated list of website projects and digital marketing work.
  * Only includes publicly verifiable project names and URLs.
  */
 export function WorkPageSchema() {
@@ -19,7 +19,7 @@ export function WorkPageSchema() {
     url,
     name: "Portfolio — Websites & Digital Marketing Projects | Utsav Kalathiya",
     description:
-      "Portfolio of real websites and digital marketing campaigns by Utsav Kalathiya, freelance web developer and digital marketer in Surat, Gujarat, India.",
+      "Websites, web applications and digital marketing work by Utsav Kalathiya, freelance web developer and digital marketer in Surat, Gujarat, India.",
     inLanguage: "en-IN",
     isPartOf: websiteRef,
     author: personRef,

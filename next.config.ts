@@ -1,9 +1,38 @@
 import type { NextConfig } from "next";
 
+// Report-only for now: browsers log violations to the console without blocking anything.
+// Switch the header name to "Content-Security-Policy" once the live site shows no violations.
+// 'unsafe-inline' is needed for Next.js's inline scripts and the JSON-LD blocks; a nonce-based
+// policy would force every page to render dynamically and lose static generation.
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https://res.cloudinary.com",
+  "font-src 'self'",
+  "connect-src 'self' https://api.web3forms.com https://vitals.vercel-insights.com",
+  "form-action 'self' https://api.web3forms.com",
+  "frame-ancestors 'none'",
+  "base-uri 'self'",
+  "object-src 'none'",
+].join("; ");
+
+// HSTS isn't set here: Vercel already sends Strict-Transport-Security on its domains.
+const securityHeaders = [
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), browsing-topics=()" },
+  { key: "Content-Security-Policy-Report-Only", value: contentSecurityPolicy },
+];
+
 const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  async headers() {
+    return [{ source: "/:path*", headers: securityHeaders }];
+  },
   async redirects() {
     return [
       // The Google Ads page became the broader Digital Marketing page.

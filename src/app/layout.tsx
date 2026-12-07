@@ -88,7 +88,8 @@ export const metadata: Metadata = {
     "Google Ads freelancer India",
     "local SEO Google Business Profile Surat",
   ],
-  alternates: { canonical: "/" },
+  // No root canonical: every page sets its own through pageMetadata(), and a fallback of "/"
+  // would wrongly point any page without one (such as the 404 page) at the homepage.
   openGraph: {
     type: "website",
     locale: "en_IN",

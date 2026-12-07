@@ -12,6 +12,7 @@ import { ServiceCard } from "@/components/services/ServiceCard";
 import { FAQSection } from "@/components/services/FAQSection";
 import { ContactCTA } from "@/components/home/ContactCTA";
 import { ServicesHeroAside } from "@/components/page-heroes/ServicesHeroAside";
+import { BreadcrumbSchema } from "@/components/schema/BreadcrumbSchema";
 
 const title = "Web Development & Digital Marketing Services";
 const description =
@@ -101,6 +102,7 @@ const startSteps = [
 export default function ServicesPage() {
   return (
     <>
+      <BreadcrumbSchema items={[{ name: "Services", path: "/services" }]} />
       <PageHeader
         eyebrow="Services"
         title="Websites and digital marketing, explained clearly."

@@ -9,6 +9,7 @@ import { AdsClientCaseStudy } from "@/components/projects/AdsClientCaseStudy";
 import { ContactCTA } from "@/components/home/ContactCTA";
 import { whatsappMessageFor } from "@/lib/whatsapp";
 import { CaseStudySchema } from "@/components/schema/CaseStudySchema";
+import { BreadcrumbSchema } from "@/components/schema/BreadcrumbSchema";
 
 export function generateStaticParams() {
   return allWork.map((item) => ({ slug: item.slug }));
@@ -84,6 +85,12 @@ export default async function WorkItemPage({ params }: PageProps<"/work/[slug]">
 
   return (
     <>
+      <BreadcrumbSchema
+        items={[
+          { name: "Work", path: "/work" },
+          { name: item.title, path: `/work/${item.slug}` },
+        ]}
+      />
       <CaseStudySchema item={item} />
       {item.kind === "website" ? <WebsiteCaseStudy project={item} /> : <AdsClientCaseStudy client={item} />}
 

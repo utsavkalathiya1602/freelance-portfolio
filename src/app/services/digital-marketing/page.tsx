@@ -22,6 +22,7 @@ import { ProjectGrid } from "@/components/projects/ProjectGrid";
 import { ContactCTA } from "@/components/home/ContactCTA";
 import { ServiceSchema } from "@/components/schema/ServiceSchema";
 import { whatsappMessages } from "@/lib/whatsapp";
+import { BreadcrumbSchema } from "@/components/schema/BreadcrumbSchema";
 
 const title = "Google Ads, Meta Ads & SEO in Surat";
 const description =
@@ -55,6 +56,12 @@ export default function DigitalMarketingPage() {
 
   return (
     <>
+      <BreadcrumbSchema
+        items={[
+          { name: "Services", path: "/services" },
+          { name: "Digital Marketing", path: "/services/digital-marketing" },
+        ]}
+      />
       <ServiceSchema
         name="Digital Marketing"
         description="Google Ads, Meta Ads on Facebook and Instagram, and local SEO with Google Business Profile optimisation for small and local businesses in Surat and across India."

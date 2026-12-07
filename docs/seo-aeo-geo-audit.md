@@ -101,17 +101,42 @@ Every group in robots.ts has the same rules (`Allow: /`, `Disallow: /api/`). A c
 | meta-externalagent | Meta | AI training and indexing | Yes |
 | Amazonbot | Amazon | Alexa and AI | Yes |
 | CCBot | Common Crawl | Open dataset, used by many AI labs for training | Yes |
-| **MistralAI-Training** | Mistral | — | **Not found in Mistral's docs as I know them. Treat as invalid.** |
-| *(missing)* Perplexity-User | Perplexity | User fetches. Perplexity says it may ignore robots.txt for these. | Yes |
-| *(missing)* MistralAI-User | Mistral | User fetches for Le Chat | Yes |
-| *(missing)* meta-externalfetcher | Meta | User fetches | Yes |
+| MistralAI-Training | Mistral | Training datasets | **Yes**: documented by Mistral. My earlier "invalid" note was wrong. |
+| *(missing)* MistralAI-Index | Mistral | Search indexing ("not used for generative AI training") | Yes |
+| *(missing)* MistralAI-User | Mistral | User actions ("not used for crawling the web in any automatic fashion") | Yes |
+| *(missing)* Perplexity-User | Perplexity | User fetches. Perplexity says it "generally ignores robots.txt rules". | Yes |
+| *(missing)* Meta-WebIndexer | Meta | AI search (citing and linking content in Meta AI) | Yes |
+| *(missing)* Meta-ExternalFetcher | Meta | User fetches ("may bypass robots.txt") | Yes |
+| *(missing)* Amzn-SearchBot | Amazon | Search ("does not crawl content for generative AI model training") | Yes |
+| *(missing)* Amzn-User | Amazon | User fetches | Yes |
 
-Names are from vendor documentation as I know it (mid-2026). I'll re-check each vendor's page live before editing robots.ts.
+**Verified on 7 December 2026 against each vendor's official page:**
+- developers.openai.com/api/docs/bots
+- support.claude.com (Anthropic crawler article)
+- docs.perplexity.ai/guides/bots
+- developers.google.com (common crawlers and Google-Extended)
+- support.apple.com/en-us/119829
+- developers.facebook.com (web crawlers)
+- docs.mistral.ai/robots
+- developer.amazon.com/amazonbot
+- commoncrawl.org/ccbot
 
-**Your choice is needed** (one of these):
-1. **Allow everything (current behaviour):** maximum visibility, including training. Clean-up only: remove the unverified Mistral name and collapse the redundant groups.
-2. **Search and user fetches yes, training no:** allow search and user agents, and disallow GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot and meta-externalagent. Visibility in ChatGPT, Claude and Perplexity search stays. Content is less likely to be used in future model training.
-3. **Custom:** you name which ones to block.
+**What the docs say:**
+- **Control tokens, not crawlers:**
+  - Google-Extended: doesn't affect Search inclusion or ranking. AI Overviews and AI Mode are controlled separately in Search Console.
+  - Applebot-Extended: "does not crawl webpages".
+- **Mixed purpose:**
+  - Amazonbot "may be used to train Amazon AI models", and Amzn-SearchBot is Amazon's separate search crawler.
+  - Meta-ExternalAgent covers training "or indexing content directly", and Meta-WebIndexer is Meta's separate AI-search crawler.
+  - Applebot feeds search and may help train Apple's models. Training is opted out through Applebot-Extended, without blocking Applebot.
+
+**Your stated preference** is to allow search and user-requested fetching, and disallow training where the provider separates the two. Applied to the verified tokens, that gives this **Stage 2 proposal (not applied)**:
+
+| Allow (search and user fetches) | Disallow (training) |
+|---|---|
+| Googlebot, bingbot, OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User, Applebot, Meta-WebIndexer, Meta-ExternalFetcher, Amzn-SearchBot, Amzn-User, MistralAI-Index, MistralAI-User, `*` | GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, Meta-ExternalAgent, Amazonbot, MistralAI-Training, CCBot |
+
+Disallowing Amazonbot and Meta-ExternalAgent also stops whatever non-training indexing they do. Amazon and Meta offer separate search crawlers (Amzn-SearchBot and Meta-WebIndexer), which stay allowed.
 
 ## G. Keyword mapping (no search volumes claimed)
 

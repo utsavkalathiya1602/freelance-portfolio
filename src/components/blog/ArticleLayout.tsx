@@ -86,6 +86,44 @@ export function ArticleLayout({ post, children, cta }: ArticleLayoutProps) {
         <div className="py-14 sm:py-20">
           <Container size="narrow">
             <ArticleBody>{children}</ArticleBody>
+
+            {/* Author box: links every article to the About page (who wrote it and why to trust it). */}
+            <aside
+              aria-labelledby="author-heading"
+              className="mt-14 flex flex-col gap-5 rounded-[var(--radius-card)] border border-line bg-white p-6 sm:flex-row sm:items-start sm:p-8"
+            >
+              <span
+                aria-hidden="true"
+                className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-ink font-display text-xl font-extrabold tracking-[-0.04em] text-lime"
+              >
+                {siteConfig.brandMark}
+              </span>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">Written by</p>
+                <h2 id="author-heading" className="mt-1 font-display text-xl font-bold tracking-[-0.02em] text-ink">
+                  {siteConfig.name}
+                </h2>
+                <p className="mt-2 leading-relaxed text-muted">
+                  Freelance web developer and digital marketer based in {siteConfig.location}, with 1+ year of hands-on
+                  experience. I build websites and web apps with React.js and Node.js, and currently manage Google Ads
+                  for a local business.
+                </p>
+                <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-ink">
+                  <Link
+                    href="/about"
+                    className="underline decoration-lime decoration-[3px] underline-offset-[6px] hover:decoration-ink"
+                  >
+                    More about me
+                  </Link>
+                  <Link
+                    href="/contact"
+                    className="underline decoration-lime decoration-[3px] underline-offset-[6px] hover:decoration-ink"
+                  >
+                    Get in touch
+                  </Link>
+                </div>
+              </div>
+            </aside>
           </Container>
         </div>
       </article>

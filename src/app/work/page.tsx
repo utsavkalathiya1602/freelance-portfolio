@@ -12,10 +12,11 @@ import { WorkHeroAside } from "@/components/page-heroes/WorkHeroAside";
 import { WorkPageSchema } from "@/components/schema/WorkPageSchema";
 import { FAQSection } from "@/components/services/FAQSection";
 import { workFaqs } from "@/data/faqs";
+import { BreadcrumbSchema } from "@/components/schema/BreadcrumbSchema";
 
 const title = "Portfolio — Websites & Marketing Work";
 const description =
-  "Web projects and ad campaigns, each clearly labelled: the ClinicQueue team product, a family business website, a personal web app, demo sites, and Google Ads for a store in Surat.";
+  "Websites, web apps and a SaaS product I've built or worked on, plus Google Ads I manage for a store in Surat. Open the live projects and try them yourself.";
 
 export const metadata: Metadata = pageMetadata({
   title,
@@ -52,6 +53,7 @@ export default function WorkPage() {
 
   return (
     <>
+      <BreadcrumbSchema items={[{ name: "Work", path: "/work" }]} />
       <WorkPageSchema />
       <PageHeader
         eyebrow="Work"

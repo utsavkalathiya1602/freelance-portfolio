@@ -16,6 +16,7 @@ import { ProjectShowcaseList } from "@/components/projects/ProjectShowcaseList";
 import { ContactCTA } from "@/components/home/ContactCTA";
 import { whatsappMessages } from "@/lib/whatsapp";
 import { ServiceSchema } from "@/components/schema/ServiceSchema";
+import { BreadcrumbSchema } from "@/components/schema/BreadcrumbSchema";
 
 const title = "Website Development in Surat — React.js & MERN";
 const description =
@@ -50,6 +51,12 @@ export default function WebDevelopmentPage() {
 
   return (
     <>
+      <BreadcrumbSchema
+        items={[
+          { name: "Services", path: "/services" },
+          { name: "Website Development", path: "/services/web-development" },
+        ]}
+      />
       <ServiceSchema
         name="Website Development"
         description="Custom business websites, landing pages, and web applications for small businesses and service providers. Built with React.js, Node.js and the MERN stack."

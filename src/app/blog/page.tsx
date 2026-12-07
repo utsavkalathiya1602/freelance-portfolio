@@ -6,6 +6,7 @@ import { BlogList } from "@/components/blog/BlogList";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Container } from "@/components/ui/Container";
 import { ContactCTA } from "@/components/home/ContactCTA";
+import { BreadcrumbSchema } from "@/components/schema/BreadcrumbSchema";
 
 const title = "Blog — Website, SEO & Digital Marketing Guides";
 const description =
@@ -31,6 +32,7 @@ export const metadata: Metadata = pageMetadata({
 export default function BlogIndexPage() {
   return (
     <>
+      <BreadcrumbSchema items={[{ name: "Blog", path: "/blog" }]} />
       <PageHeader
         eyebrow="Blog"
         title="Guides for small businesses."
