@@ -10,6 +10,8 @@ import { ProcessSteps } from "@/components/ui/ProcessSteps";
 import { Button } from "@/components/ui/Button";
 import { ContactCTA } from "@/components/home/ContactCTA";
 import { AboutHeroAside } from "@/components/page-heroes/AboutHeroAside";
+import { FAQSection } from "@/components/services/FAQSection";
+import { aboutFaqs } from "@/data/faqs";
 
 const title = "About — Freelance Web Developer in Surat";
 const description =
@@ -80,6 +82,15 @@ const education = [
   { title: "BCA", place: "Sutex Bank College of Computer Application", period: "2022 – 2025" },
 ];
 
+const quickFacts = [
+  { label: "Role", value: "Freelance web developer & digital marketer" },
+  { label: "Based in", value: `${siteConfig.location} — working remotely too` },
+  { label: "Developing since", value: "2025, now full-stack at a product startup" },
+  { label: "Builds with", value: "React.js, Next.js, Node.js, MongoDB" },
+  { label: "Marketing", value: "Google Ads, Meta Ads, SEO" },
+  { label: "Studying", value: `${education[0].title}, ${education[0].place}` },
+];
+
 export default function AboutPage() {
   return (
     <>
@@ -114,6 +125,14 @@ export default function AboutPage() {
               I keep communication simple and honest — a clear scope, realistic timelines, and no promises I can&apos;t
               keep.
             </p>
+            <dl className="grid gap-4 border-y border-line py-6 text-base sm:grid-cols-2">
+              {quickFacts.map((fact) => (
+                <div key={fact.label}>
+                  <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">{fact.label}</dt>
+                  <dd className="mt-1 font-medium text-ink">{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
             <div className="pt-2">
               <Button href="/contact" variant="dark">
                 Start a conversation
@@ -198,6 +217,7 @@ export default function AboutPage() {
         </div>
       </Section>
 
+      <FAQSection faqs={aboutFaqs} description="About who you'll be working with." />
       <ContactCTA />
     </>
   );

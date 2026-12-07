@@ -10,6 +10,8 @@ import { ProjectFilters } from "@/components/projects/ProjectFilters";
 import { ContactCTA } from "@/components/home/ContactCTA";
 import { WorkHeroAside } from "@/components/page-heroes/WorkHeroAside";
 import { WorkPageSchema } from "@/components/schema/WorkPageSchema";
+import { FAQSection } from "@/components/services/FAQSection";
+import { workFaqs } from "@/data/faqs";
 
 const title = "Portfolio — Websites & Marketing Work";
 const description =
@@ -65,6 +67,7 @@ export default function WorkPage() {
         </Container>
       </section>
 
+      <FAQSection faqs={workFaqs} description="About the projects shown here." />
       <ContactCTA />
     </>
   );

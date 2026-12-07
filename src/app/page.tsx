@@ -7,6 +7,8 @@ import { ProcessSection } from "@/components/home/ProcessSection";
 import { AboutPreview } from "@/components/home/AboutPreview";
 import { ContactCTA } from "@/components/home/ContactCTA";
 import { HomePageSchema } from "@/components/schema/HomePageSchema";
+import { FAQSection } from "@/components/services/FAQSection";
+import { homeFaqs } from "@/data/faqs";
 
 export const metadata: Metadata = pageMetadata({
   title: "Freelance Web Developer in Surat | Utsav Kalathiya",
@@ -36,6 +38,7 @@ export default function HomePage() {
       <FeaturedProjects />
       <ProcessSection />
       <AboutPreview />
+      <FAQSection faqs={homeFaqs} description="Quick answers before you get in touch." />
       <ContactCTA />
     </>
   );

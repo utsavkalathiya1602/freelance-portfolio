@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Code2, Megaphone, Plus } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Code2, Megaphone, Minus, Plus } from "lucide-react";
 import { pageMetadata } from "@/lib/metadata";
 import { services } from "@/data/services";
 import { generalServiceFaqs } from "@/data/faqs";
@@ -66,6 +66,21 @@ const comparison: { label: string; web: string; ads: string }[] = [
     web: "Quoted per project after the scope is agreed",
     ads: "Management fee agreed in writing; ad spend is paid directly to Google or Meta",
   },
+];
+
+const differentiators = [
+  "You work directly with the person building your project — no account manager in between",
+  "A written scope and price before any work starts",
+  "Every website tested on phones, tablets and desktops before launch",
+  "Your domain, ad accounts and Business Profile stay in your name",
+];
+
+/** Costs that sit outside a project quote, so clients can budget for them upfront. */
+const notIncluded = [
+  "Domain registration and hosting fees",
+  "Paid third-party services, such as premium plugins, APIs or email tools",
+  "Ad spend — paid directly to Google or Meta from your own account",
+  "Stock images, professional photography or copywriting, unless agreed",
 ];
 
 const startSteps = [
@@ -205,6 +220,41 @@ export default function ServicesPage() {
                 Discuss a combined project
                 <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
               </Button>
+            </div>
+          </div>
+        </div>
+      </Section>
+
+      <Section tone="white" labelledBy="why-heading">
+        <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
+          <SectionHeading
+            eyebrow="Why work with me"
+            id="why-heading"
+            title="Clear terms, from the first message."
+            description="What you can expect on every project, and the costs that sit outside a quote — so you can budget properly from the start."
+          />
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="rounded-[var(--radius-card)] border border-ink/10 bg-lime p-6 sm:p-7">
+              <h3 className="font-display text-xl font-bold tracking-[-0.02em] text-ink">What you get</h3>
+              <ul className="mt-5 space-y-3">
+                {differentiators.map((item) => (
+                  <li key={item} className="flex items-start gap-3 text-[0.95rem] leading-relaxed text-ink">
+                    <Check aria-hidden="true" className="mt-1 h-4 w-4 shrink-0" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-[var(--radius-card)] border border-line bg-ivory p-6 sm:p-7">
+              <h3 className="font-display text-xl font-bold tracking-[-0.02em] text-ink">Not included in a quote</h3>
+              <ul className="mt-5 space-y-3">
+                {notIncluded.map((item) => (
+                  <li key={item} className="flex items-start gap-3 text-[0.95rem] leading-relaxed text-muted">
+                    <Minus aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-ink" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>

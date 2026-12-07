@@ -1,4 +1,4 @@
-import { ArrowRight, MapPin } from "lucide-react";
+import { ArrowRight, Check, MapPin } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -9,6 +9,13 @@ const principles = [
   { title: "Build to last", text: "Responsive, maintainable code that is easy to update as your business grows." },
   { title: "Talk clearly", text: "Plain-language updates, no jargon, and quick answers to your questions." },
   { title: "Be honest about scope", text: "Realistic timelines and a clear list of what is and isn't included." },
+];
+
+const quickFacts = [
+  "Full-stack developer: React.js, Next.js, Node.js",
+  "Runs Google Ads and Meta Ads for real clients",
+  "Works remotely across India and abroad",
+  "Written scope and price before work starts",
 ];
 
 export function AboutPreview() {
@@ -31,6 +38,14 @@ export function AboutPreview() {
             <MapPin aria-hidden="true" className="h-4 w-4" />
             {siteConfig.location}
           </p>
+          <ul className="mt-6 grid gap-2 text-[0.95rem] text-ink sm:grid-cols-2">
+            {quickFacts.map((fact) => (
+              <li key={fact} className="flex items-start gap-2">
+                <Check aria-hidden="true" className="mt-1 h-4 w-4 shrink-0" />
+                {fact}
+              </li>
+            ))}
+          </ul>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button href="/about" variant="dark">
               More about me
