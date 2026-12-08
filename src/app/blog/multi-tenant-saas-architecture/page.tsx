@@ -537,7 +537,7 @@ export default function middleware(req: NextRequest) {
         <Link href="/blog/saas-user-onboarding-best-practices">
           SaaS user onboarding best practices
         </Link>
-        .
+        . To see the web apps and SaaS product I have built, visit my <Link href="/work">work page</Link>.
       </p>
     </ArticleLayout>
   );

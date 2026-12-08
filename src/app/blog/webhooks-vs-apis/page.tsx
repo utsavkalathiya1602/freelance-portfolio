@@ -434,7 +434,8 @@ export async function POST(req: NextRequest) {
         <Link href="/blog/real-time-payment-systems-explained">
           how real-time payment systems and switches operate
         </Link>
-        .
+        . If your business needs a website or web app connected to payment, CRM or messaging tools, see
+        my <Link href="/services/web-development">web development service</Link>.
       </p>
     </ArticleLayout>
   );

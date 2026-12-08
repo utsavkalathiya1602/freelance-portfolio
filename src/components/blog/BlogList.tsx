@@ -33,7 +33,7 @@ function getClientNow() {
 
 /**
  * Article cards with topic filters. The selected topic is kept in the URL hash
- * (e.g. /blog#topic-seo) so it can be linked to and survives reloads.
+ * (e.g. /blog#topic-seo-ai-search) so it can be linked to and survives reloads.
  * Without JavaScript, every article is shown.
  */
 export function BlogList({ posts, topics }: BlogListProps) {

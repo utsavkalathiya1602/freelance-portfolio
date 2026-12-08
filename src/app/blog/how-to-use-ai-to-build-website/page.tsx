@@ -302,6 +302,10 @@ The page should have:
         <Link href="/blog/ai-coding-tools-developers-2026">best AI coding tools for developers</Link>.
         For deploying a Next.js site specifically, see the{" "}
         <Link href="/blog/nextjs-vs-react-2026">Next.js vs React guide</Link>.
+        If you are still deciding between building it yourself and hiring someone, read{" "}
+        <Link href="/blog/ai-website-builder-vs-custom-website">AI website builder vs custom website</Link>.
+        If you would rather have it built for you, see my{" "}
+        <Link href="/services/web-development">website development service</Link>.
       </p>
     </ArticleLayout>
   );

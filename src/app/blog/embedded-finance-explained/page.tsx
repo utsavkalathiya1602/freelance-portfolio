@@ -37,43 +37,6 @@ const toc = [
   { id: "faqs", label: "Frequently asked questions" },
 ];
 
-const embeddedVsTraditionalRows = [
-  {
-    label: "Where payment processing lives",
-    a: "Separate payment gateway (redirect or iframe)",
-    b: "Native checkout experience, never leaving the app",
-  },
-  {
-    label: "Where working capital comes from",
-    a: "External bank — separate application, separate interface",
-    b: "In-app lending offer, pre-approved based on platform data",
-  },
-  {
-    label: "Where insurance is purchased",
-    a: "Separate insurer — separate journey",
-    b: "Offered at point of need within the product workflow",
-  },
-  {
-    label: "Revenue model",
-    a: "Software subscription only",
-    b: "Software + interchange fees + lending yield + insurance referral fees",
-  },
-  {
-    label: "User experience",
-    a: "Multiple accounts, logins, and dashboards",
-    b: "Single platform handles all financial needs",
-  },
-  {
-    label: "Data advantage",
-    a: "Limited — platform sees only platform activity",
-    b: "Full operational + financial picture — better underwriting and product decisions",
-  },
-  {
-    label: "Time to implement",
-    a: "N/A — no financial features",
-    b: "Days to weeks via API — no bank charter required",
-  },
-];
 
 export default function Article() {
   return (

@@ -2,6 +2,34 @@
 
 Date: 7 December 2026. **Strategy and decisions only.** No article has been deleted, noindexed, merged, redirected, retagged or rewritten. Every action below waits for your explicit approval. This replaces the recommendations in `off-topic-articles-report.md`.
 
+## Applied 8 December 2026: steps 2 and 3
+
+- **Retag (step 2):** all 87 articles are now in the 6 categories from section 5. Website Development has 16, Web Development 20, Digital Marketing 13, SEO & AI Search 9, E-Commerce 8, and Business & Technology 21.
+  - 48 tags changed, following the "New category" column in section 6.
+  - The two merge sources are tagged like their destinations.
+  - `coreTopics` is now the first five categories, so Business & Technology articles are listed last and aren't suggested as related reading from core articles.
+  - No URLs changed. The old `/blog#topic-seo` filter link now shows all articles.
+- **Internal links (step 3):** 10 new links added to the closing "further reading" paragraph of 7 articles. The article body text is unchanged.
+
+  | Article | New links |
+  |---|---|
+  | how-to-use-ai-to-build-website | ai-website-builder-vs-custom-website, `/services/web-development` |
+  | agentic-web-explained | website-ai-search-engine-visibility, `/services/web-development` |
+  | ai-automations-for-small-business | ai-agents-business-automation-limits, `/contact` ("for help with your website or Google Ads") |
+  | api-security-best-practices | `/services/web-development` |
+  | webhooks-vs-apis | `/services/web-development` (API integration is a listed service) |
+  | multi-tenant-saas-architecture | `/work`. It doesn't claim ClinicQueue uses this design. |
+  | ai-code-review-testing-guide | ai-software-testing-qa-agents |
+
+  - 4 proposed links already existed (limits → automations, chatbots → automations, mcp → secure-ai-agents, ai-coding-agents → claude-code comparison).
+  - The scan found 300 internal links and 0 broken.
+- **Lint fixes in 12 articles:**
+  - Quote marks escaped as HTML entities.
+  - `//` text wrapped in strings.
+  - 3 unused imports and 1 unused data array removed.
+  - The rendered text is identical.
+- **Still waiting:** step 4 (merges) and step 5 (noindex). Both need your input.
+
 ## Applied so far (approved 7 December 2026: step 1)
 
 - **2 broken internal links fixed:**

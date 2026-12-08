@@ -297,9 +297,9 @@ export default function Article() {
       <h3>Write better prompts by providing context</h3>
       <p>
         The single biggest improvement: always tell the tool what already exists. Instead of{" "}
-        <em>"write a login form,"</em> say{" "}
-        <em>"write a login form using the existing <code>FormField</code> component in components/ui/FormField.tsx,
-        following the pattern in the registration form at app/register/page.tsx, validated with Zod."</em>{" "}
+        <em>&quot;write a login form,&quot;</em> say{" "}
+        <em>&quot;write a login form using the existing <code>FormField</code> component in components/ui/FormField.tsx,
+        following the pattern in the registration form at app/register/page.tsx, validated with Zod.&quot;</em>{" "}
         Specificity dramatically improves output quality.
       </p>
 

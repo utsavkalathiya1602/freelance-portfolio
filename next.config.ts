@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
-// Report-only for now: browsers log violations to the console without blocking anything.
-// Switch the header name to "Content-Security-Policy" once the live site shows no violations.
+// Enforced since 8 December 2026, after running report-only on the live site with no violations.
+// Anything a new feature loads from another origin (scripts, images, iframes, API calls) must be
+// added here first, or the browser will block it.
 // 'unsafe-inline' is needed for Next.js's inline scripts and the JSON-LD blocks; a nonce-based
 // policy would force every page to render dynamically and lose static generation.
 const contentSecurityPolicy = [
@@ -23,7 +24,7 @@ const securityHeaders = [
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "X-Frame-Options", value: "DENY" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), browsing-topics=()" },
-  { key: "Content-Security-Policy-Report-Only", value: contentSecurityPolicy },
+  { key: "Content-Security-Policy", value: contentSecurityPolicy },
 ];
 
 const nextConfig: NextConfig = {

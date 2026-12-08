@@ -91,6 +91,22 @@ Every result below is labelled ✅ **Tested** (I ran it and saw the result) or �
 4. Deploy, then re-run the live checks.
 5. **16.5.0** (minor version) is a separate later step, after reading its upgrade notes.
 
+### Upgrade applied: next@16.4.6 (8 December 2026, local build)
+
+- **Changes:** `next` and `eslint-config-next` moved from 16.4.1 to 16.4.6 (pinned exactly). No source code changes.
+- **Release notes 16.4.2–16.4.6:** I read all of them. They contain only bug fixes and backports, plus the 7 security fixes in 16.4.5. There are no API changes or deprecations.
+
+| Check | Result |
+|---|---|
+| `npm audit --omit=dev` | ✅ No Next.js advisories left. The remaining 2 moderate warnings are `postcss-selector-parser` via `@tailwindcss/typography`, which runs at build time only. |
+| `npm run typecheck` | ✅ Passes |
+| `npm run build` | ✅ All 111 pages generated, and it now **exits 0**. The security-advisory failure is gone. |
+| Schema, breadcrumbs, canonicals, H1s on 12 pages | ✅ Same as before the upgrade |
+| Author box, /work description, security headers, robots.txt (24 tokens), sitemap, 404 page | ✅ Unchanged |
+| Console on home, case study, contact and article | ✅ No errors except the Vercel Analytics script, which always 404s locally |
+| ESLint on `src` | ⚠️ 29 errors and 4 warnings, all inside 12 older blog article bodies: unescaped quote marks in code examples, unused variables, and `//` text in JSX. They're unrelated to the upgrade, and they don't affect the build or the pages. I left them alone because the blog articles are frozen for now. |
+| Contact form submission | ⚠️ Not tested, because it would send a real email |
+
 `npm audit` also flags development-only packages: `cross-spawn` (critical, Windows command injection in build tooling), `minimatch`, typescript-eslint and `@tailwindcss/typography`. They don't ship to the website, but they're worth updating in the same maintenance pass.
 
 ## Deployed and checked live (commit `5b50c80`)
@@ -107,7 +123,20 @@ Every result below is labelled ✅ **Tested** (I ran it and saw the result) or �
 | Vercel Analytics | ✅ Script and page-view beacon both 200 (same-origin path) |
 | Cloudinary images | ✅ Load and render |
 
-**Next step for the CSP:** after a few days with no reported problems, switch `Content-Security-Policy-Report-Only` to `Content-Security-Policy`. That's a one-line change.
+**CSP enforced (8 December 2026):** the header is now `Content-Security-Policy`, with the policy unchanged.
+
+Tested on a local production build:
+- **Console:** no CSP violations on home, work, case study, about, web development service, contact and the blog with a topic filter.
+- **Scripts:** the topic filter works, which shows scripts run.
+- **Images:** Cloudinary images load, and none are broken.
+- **Contact form:** a bare request (no form data) to `api.web3forms.com` is allowed. A request to an unlisted origin was blocked with a `connect-src` violation, which shows the policy is enforced.
+- ⚠️ **Not tested:** a real contact form submission.
+
+**Development dependencies (8 December 2026):**
+- `npm audit fix` updated cross-spawn and minimatch.
+- An npm `overrides` entry moves `postcss-selector-parser` to 6.1.x. It was pinned to 6.0.10 by `@tailwindcss/typography` 0.5.20, which is already the latest version.
+- `npm audit` now reports **0 vulnerabilities**.
+- ESLint on `src` now reports **0 problems**.
 
 ## Performance and accessibility measurements (tested)
 

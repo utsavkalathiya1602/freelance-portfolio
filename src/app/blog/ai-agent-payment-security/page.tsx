@@ -4,7 +4,6 @@ import { pageMetadata } from "@/lib/metadata";
 import { getBlogPost } from "@/data/blog";
 import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import { ArticleToC } from "@/components/blog/ArticleToC";
-import { ComparisonTable } from "@/components/blog/ArticleWidgets";
 import { ArticleChecklist } from "@/components/blog/ArticleChecklist";
 
 const slug = "ai-agent-payment-security";

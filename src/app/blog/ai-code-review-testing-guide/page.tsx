@@ -380,6 +380,8 @@ res.status(500).json({ error: 'An error occurred processing your order' });`}</c
         <Link href="/blog/claude-code-vs-cursor-vs-copilot">Claude Code vs Cursor vs Copilot comparison</Link>.
         For debugging the issues this review process finds, read{" "}
         <Link href="/blog/debug-javascript-errors-with-ai">how to debug JavaScript errors faster using AI</Link>.
+        For AI that writes and runs tests itself, read{" "}
+        <Link href="/blog/ai-software-testing-qa-agents">how AI is changing software testing</Link>.
       </p>
     </ArticleLayout>
   );

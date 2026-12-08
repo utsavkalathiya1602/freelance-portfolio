@@ -378,6 +378,11 @@ export default function Article() {
         <Link href="/blog/ai-agents-vs-chatbots-explained">AI agents vs AI chatbots explained</Link>.
         For understanding AI errors to watch for in automated outputs, see{" "}
         <Link href="/blog/ai-hallucinations-fact-checking">why AI gives wrong answers</Link>.
+        To decide which tasks are worth automating at all, read{" "}
+        <Link href="/blog/ai-agents-business-automation-limits">
+          which business tasks AI agents can actually automate
+        </Link>
+        . For help with your website or Google Ads, <Link href="/contact">get in touch</Link>.
       </p>
     </ArticleLayout>
   );

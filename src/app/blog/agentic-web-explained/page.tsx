@@ -319,6 +319,14 @@ export default function Article() {
         </Link>
         .
       </p>
+
+      <p>
+        To make your website easier for AI search tools to find and cite, read{" "}
+        <Link href="/blog/website-ai-search-engine-visibility">
+          how to make your website easier for AI search engines to understand
+        </Link>
+        , or see my <Link href="/services/web-development">website development service</Link>.
+      </p>
     </ArticleLayout>
   );
 }

@@ -208,8 +208,8 @@ export default function Article() {
           additional savings — for example, flagging that food delivery costs have increased significantly
         </li>
         <li>
-          <strong>Conversational queries:</strong> Answering natural language questions like "How much did I spend on
-          travel last quarter?" without requiring the user to filter a spreadsheet
+          <strong>Conversational queries:</strong> Answering natural language questions like &quot;How much did I spend on
+          travel last quarter?&quot; without requiring the user to filter a spreadsheet
         </li>
       </ul>
 
@@ -300,7 +300,7 @@ export default function Article() {
       <ul>
         <li>
           <strong>Miscategorisation:</strong> AI categorisation is not perfect. A business dinner at a restaurant
-          will appear as "dining" rather than "business expense." Cash transactions are invisible to tools that only
+          will appear as &quot;dining&quot; rather than &quot;business expense.&quot; Cash transactions are invisible to tools that only
           see bank data. Manual corrections are still sometimes required.
         </li>
         <li>

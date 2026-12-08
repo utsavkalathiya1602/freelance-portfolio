@@ -114,9 +114,9 @@ export default function Article() {
         <li><code>strictPropertyInitialization</code> — class properties must be initialized in the constructor</li>
       </ul>
       <p>
-        If you are enabling strict mode on an existing codebase, use <code>// @ts-expect-error</code> or{" "}
+        If you are enabling strict mode on an existing codebase, use <code>{"// @ts-expect-error"}</code> or{" "}
         <code>skipLibCheck: true</code> as temporary scaffolding — then address errors file by file. Do not
-        leave <code>// @ts-ignore</code> comments permanently; they suppress errors silently.
+        leave <code>{"// @ts-ignore"}</code> comments permanently; they suppress errors silently.
       </p>
 
       <h2 id="utility-types">Master the built-in utility types</h2>

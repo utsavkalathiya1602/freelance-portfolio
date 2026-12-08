@@ -183,7 +183,7 @@ export default function Article() {
       <p>
         This is an illustrative scenario. Real fraud systems use many more signals and the thresholds vary by bank,
         customer segment, and risk appetite. The example is designed to explain the logic, not to represent how any
-        specific bank's system actually scores transactions.
+        specific bank&apos;s system actually scores transactions.
       </p>
 
       <h2 id="ai-vs-traditional">AI versus traditional rule-based fraud detection</h2>

@@ -247,7 +247,7 @@ export default function Article() {
 
       <h2 id="common-misunderstandings">Common merchant misunderstandings</h2>
 
-      <h3>Misunderstanding 1: "UPI is always completely free for merchants"</h3>
+      <h3>Misunderstanding 1: &quot;UPI is always completely free for merchants&quot;</h3>
       <p>
         This was broadly true under the zero-MDR policy. However, the framework now distinguishes between transaction
         types and merchant sizes. Once the P2M MDR above ₹2,000 is implemented (date to be confirmed), medium and
@@ -255,21 +255,21 @@ export default function Article() {
         transactions remain free.
       </p>
 
-      <h3>Misunderstanding 2: "MDR means customers pay extra"</h3>
+      <h3>Misunderstanding 2: &quot;MDR means customers pay extra&quot;</h3>
       <p>
         MDR is a merchant-side cost, not a consumer surcharge. Customers are not supposed to be charged a separate
         &quot;UPI fee&quot; on top of the transaction amount. If a merchant attempts to add a surcharge, this is not
         compliant with standard UPI operating guidelines.
       </p>
 
-      <h3>Misunderstanding 3: "All payment providers will charge exactly 0.4%"</h3>
+      <h3>Misunderstanding 3: &quot;All payment providers will charge exactly 0.4%&quot;</h3>
       <p>
         The 0.4% MDR in the NPCI framework is the wholesale cost shared between banks and NPCI. Payment aggregators
         or gateways that you contract with may charge their own fees on top of this, which can be higher or structured
         differently. Always read your payment provider&#39;s fee schedule carefully.
       </p>
 
-      <h3>Misunderstanding 4: "The MDR implementation started on 15 October 2026"</h3>
+      <h3>Misunderstanding 4: &quot;The MDR implementation started on 15 October 2026&quot;</h3>
       <p>
         The originally proposed date of 15 October 2026 was superseded by NPCI&#39;s deferral announcement. As of
         28 October 2026, MDR on P2M transactions above ₹2,000 has not been implemented. The final implementation

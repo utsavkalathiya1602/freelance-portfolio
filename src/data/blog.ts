@@ -67,7 +67,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "A step-by-step guide to creating and optimising your Google Business Profile so your business appears in Google Maps and local search results across India.",
     publishedAt: "2026-10-17",
-    tag: "SEO",
+    tag: "SEO & AI Search",
     readingMinutes: 4,
   },
   {
@@ -96,7 +96,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "How to make your business show up when local customers search for your service on Google — without paying for ads. A practical Local SEO guide for small business owners.",
     publishedAt: "2026-10-17",
-    tag: "SEO",
+    tag: "SEO & AI Search",
     readingMinutes: 4,
   },
   {
@@ -205,7 +205,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "Practical steps to optimise your Google Business Profile, improve local relevance and track enquiries — so more people in your area find and contact your business for free.",
     publishedAt: "2026-10-20",
-    tag: "SEO",
+    tag: "SEO & AI Search",
     readingMinutes: 7,
   },
   {
@@ -225,7 +225,7 @@ export const blogPosts: BlogPost[] = [
       "A practical guide for small business owners on AI SEO, AEO and GEO — how ChatGPT, Gemini and Google AI Overviews find businesses, and how to measure your visibility.",
     publishedAt: "2026-10-21",
     updatedAt: "2026-12-07",
-    tag: "SEO",
+    tag: "SEO & AI Search",
     readingMinutes: 8,
   },
   {
@@ -252,7 +252,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "How local search and Google Maps work, how to set up and optimize your Google Business Profile, and how to track calls and enquiries from local SEO in India.",
     publishedAt: "2026-10-21",
-    tag: "SEO",
+    tag: "SEO & AI Search",
     readingMinutes: 9,
   },
   {
@@ -307,7 +307,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "What “Crawled – currently not indexed” and “Discovered – currently not indexed” mean in Search Console, and a practical checklist to get a small business site indexed.",
     publishedAt: "2026-10-22",
-    tag: "SEO",
+    tag: "SEO & AI Search",
     readingMinutes: 4,
   },
   {
@@ -380,7 +380,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "An honest comparison of the top AI coding assistants in 2026 — GitHub Copilot, Cursor, Claude Code, Gemini Code Assist and others — with real workflow tips and what each tool actually does well.",
     publishedAt: "2026-10-24",
-    tag: "AI & Developer Tools",
+    tag: "Web Development",
     readingMinutes: 8,
   },
   {
@@ -398,7 +398,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "The biggest tech stories from October 2026 — new AI model releases, major framework updates, browser announcements, and what they mean for developers and businesses building on the web.",
     publishedAt: "2026-10-25",
-    tag: "Tech News",
+    tag: "Business & Technology",
     readingMinutes: 7,
   },
   // ── E-Commerce Series ────────────────────────────────────────────
@@ -454,7 +454,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "A clear explanation of the difference between AI chatbots (which answer questions) and AI agents (which execute multi-step tasks with tools) — with real workflow examples and security considerations.",
     publishedAt: "2026-10-25",
-    tag: "AI & Technology",
+    tag: "Business & Technology",
     readingMinutes: 7,
   },
   {
@@ -463,7 +463,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "A step-by-step guide to building a website using AI tools — from requirements and prompting to component generation, debugging, testing, and deployment — with a working example.",
     publishedAt: "2026-10-25",
-    tag: "AI & Technology",
+    tag: "Website Development",
     readingMinutes: 10,
   },
   {
@@ -472,7 +472,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "Ten AI automations small businesses can actually implement — lead qualification, support triage, meeting summaries, document processing, and more — with cost, setup effort, and privacy notes for each.",
     publishedAt: "2026-10-25",
-    tag: "AI & Technology",
+    tag: "Business & Technology",
     readingMinutes: 9,
   },
   {
@@ -481,7 +481,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "How AI hallucinations happen, why plausible-sounding errors are the most dangerous kind, and practical methods for verifying AI-generated claims, citations, code, and calculations.",
     publishedAt: "2026-10-25",
-    tag: "AI & Technology",
+    tag: "Business & Technology",
     readingMinutes: 8,
   },
   {
@@ -490,7 +490,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "Practical steps to improve how AI search engines read and reference your website — crawlability, clear page structure, useful answers, structured data, internal links, and source credibility.",
     publishedAt: "2026-10-25",
-    tag: "SEO",
+    tag: "SEO & AI Search",
     readingMinutes: 7,
   },
   // ── Developer Tools Series ───────────────────────────────────────
@@ -500,7 +500,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "A hands-on comparison of Claude Code, Cursor, and GitHub Copilot across workflow integration, codebase context, debugging, testing support, privacy controls, and pricing — with real task results.",
     publishedAt: "2026-10-25",
-    tag: "Developer Tools",
+    tag: "Web Development",
     readingMinutes: 11,
   },
   {
@@ -509,7 +509,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "A hands-on tutorial for using AI tools to debug JavaScript errors — with a reproducible example, step-by-step diagnosis, test verification, and what to do when the AI's first answer is wrong.",
     publishedAt: "2026-10-25",
-    tag: "Developer Tools",
+    tag: "Web Development",
     readingMinutes: 8,
   },
   {
@@ -518,7 +518,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "An engineering guide to reviewing and testing AI-generated code — unit tests, edge cases, security checks, maintainability, and regression testing, with a real pull request walkthrough.",
     publishedAt: "2026-10-25",
-    tag: "Developer Tools",
+    tag: "Web Development",
     readingMinutes: 9,
   },
   {
@@ -527,7 +527,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "A practical comparison of autonomous AI coding agents and traditional IDE-based development — multi-step changes, permissions, human oversight, cost, and when a standard editor is the better choice.",
     publishedAt: "2026-10-25",
-    tag: "Developer Tools",
+    tag: "Web Development",
     readingMinutes: 8,
   },
   {
@@ -536,7 +536,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "A curated list of genuinely free or free-tier tools for debugging, accessibility, performance, API testing, version control, and deployment — with free tier limits clearly stated for each tool.",
     publishedAt: "2026-10-25",
-    tag: "Developer Tools",
+    tag: "Web Development",
     readingMinutes: 8,
   },
   // ── Tech News Series (event-driven) ─────────────────────────────
@@ -546,7 +546,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "Verified AI model and developer tool releases from October 2026 — what shipped, what changed, official pricing, availability, and who should care about each update.",
     publishedAt: "2026-10-25",
-    tag: "Tech News",
+    tag: "Business & Technology",
     readingMinutes: 7,
   },
   {
@@ -555,7 +555,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "A curated selection of genuinely useful open-source AI tool releases from October 2026 — license, hardware requirements, privacy stance, and honest assessment of practical limitations.",
     publishedAt: "2026-10-25",
-    tag: "Tech News",
+    tag: "Web Development",
     readingMinutes: 6,
   },
   {
@@ -564,7 +564,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "Confirmed AI security advisories from October 2026 — affected versions, links to official advisories, severity assessment, and practical remediation steps for developers.",
     publishedAt: "2026-10-25",
-    tag: "Tech News",
+    tag: "Business & Technology",
     readingMinutes: 6,
   },
   {
@@ -573,7 +573,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "Verified platform releases, checkout changes, and payment feature updates from October 2026 — with merchant implications, affected regions, and what store owners should prioritize.",
     publishedAt: "2026-10-25",
-    tag: "Tech News",
+    tag: "E-Commerce",
     readingMinutes: 6,
   },
   {
@@ -582,7 +582,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "Key releases across JavaScript frameworks, browsers, developer tooling, and web standards in October 2026 — with practical migration advice for the changes that matter most.",
     publishedAt: "2026-10-25",
-    tag: "Tech News",
+    tag: "Web Development",
     readingMinutes: 7,
   },
   // ── Finance & Technology Series ──────────────────────────────────
@@ -592,7 +592,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "How banks and payment providers use AI and machine learning to detect suspicious transactions in real time — anomaly detection, risk scoring, false positives, privacy, and what consumers and businesses can do to protect themselves.",
     publishedAt: "2026-10-28",
-    tag: "Finance & Technology",
+    tag: "Business & Technology",
     readingMinutes: 10,
   },
   {
@@ -601,7 +601,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "A clear guide to UPI Merchant Discount Rate rules for 2026 — which transactions are free, which attract charges, what the deferred rollout means for merchants, and the questions to ask your payment provider.",
     publishedAt: "2026-10-28",
-    tag: "Finance & Technology",
+    tag: "Business & Technology",
     readingMinutes: 8,
   },
   {
@@ -610,7 +610,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "An honest guide to AI personal finance tools — what they can do, where they fall short, the privacy risks of connecting banking data, and a practical checklist for evaluating any finance app.",
     publishedAt: "2026-10-28",
-    tag: "Finance & Technology",
+    tag: "Business & Technology",
     readingMinutes: 9,
   },
   {
@@ -619,7 +619,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "What agentic payments are, how AI agents interact with payment systems, which implementations exist today versus which are pilot programmes, and what security controls matter most.",
     publishedAt: "2026-10-28",
-    tag: "Finance & Technology",
+    tag: "Business & Technology",
     readingMinutes: 9,
   },
   {
@@ -628,7 +628,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "How scammers use AI voice cloning to impersonate executives, family members, and bank staff — warning signs, verification procedures, what to do if targeted, and how to report in India and internationally.",
     publishedAt: "2026-10-28",
-    tag: "Finance & Technology",
+    tag: "Business & Technology",
     readingMinutes: 9,
   },
   {
@@ -637,7 +637,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "What permissions AI agents need, how prompt injection works, how to sandbox agents, and a practical security checklist for developers and business owners.",
     publishedAt: "2026-11-16",
-    tag: "AI & Security",
+    tag: "Business & Technology",
     readingMinutes: 10,
   },
   {
@@ -646,7 +646,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "How AI shopping agents make payments, what can go wrong, and how payment tokenisation, spending limits, and consent gates keep your money safe.",
     publishedAt: "2026-11-16",
-    tag: "Finance & Technology",
+    tag: "Business & Technology",
     readingMinutes: 9,
   },
   {
@@ -655,7 +655,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "What MCP servers are, the 4 real security risks when connecting AI agents to external tools, and a practical hardening checklist for developers.",
     publishedAt: "2026-11-16",
-    tag: "AI & Security",
+    tag: "Web Development",
     readingMinutes: 9,
   },
   {
@@ -664,7 +664,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "How npm supply chain attacks work, what SBOMs are, and a practical dependency security checklist for JavaScript and Next.js developers.",
     publishedAt: "2026-11-16",
-    tag: "Developer Tools",
+    tag: "Web Development",
     readingMinutes: 8,
   },
   {
@@ -673,7 +673,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "How sensitive business data enters AI systems, what shadow AI means, and practical steps to protect your data when using ChatGPT, Copilot, and Gemini.",
     publishedAt: "2026-11-16",
-    tag: "AI & Security",
+    tag: "Business & Technology",
     readingMinutes: 8,
   },
   {
@@ -682,7 +682,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "What embedded finance is, how banking-as-a-service works, real examples of platforms adding payments and lending, and what Indian SaaS founders need to know.",
     publishedAt: "2026-11-16",
-    tag: "Finance & Technology",
+    tag: "Business & Technology",
     readingMinutes: 9,
   },
   {
@@ -691,7 +691,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "What the agentic web means, how AI agents browse and interact with websites, how to prepare your site, and the shift from human to automated visitors.",
     publishedAt: "2026-11-16",
-    tag: "AI & Technology",
+    tag: "SEO & AI Search",
     readingMinutes: 9,
   },
   {
@@ -700,7 +700,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "An honest breakdown of what AI agents can automate today, where human judgment is mandatory, the math behind compounding errors, and realistic costs.",
     publishedAt: "2026-11-16",
-    tag: "AI & Technology",
+    tag: "Business & Technology",
     readingMinutes: 9,
   },
   {
@@ -709,7 +709,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "How stablecoins compare to SWIFT wires and local bank transfers for business settlements, cross-border payments, fees, custody, and regulatory risks.",
     publishedAt: "2026-11-16",
-    tag: "Finance & Technology",
+    tag: "Business & Technology",
     readingMinutes: 9,
   },
   {
@@ -718,7 +718,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "How modern digital identity works: automated eKYC, passive biometric liveness detection against deepfakes, and phishing-resistant FIDO2 passkeys.",
     publishedAt: "2026-11-16",
-    tag: "Finance & Technology",
+    tag: "Business & Technology",
     readingMinutes: 8,
   },
   {
@@ -727,7 +727,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "How machine learning credit models evaluate thin-file borrowers, alternative data sources in India, algorithmic bias risks, and RBI regulation.",
     publishedAt: "2026-11-16",
-    tag: "Finance & Technology",
+    tag: "Business & Technology",
     readingMinutes: 8,
   },
   {
@@ -736,7 +736,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "An architectural breakdown of how real-time payment systems work: settlement rails, UPI vs IMPS vs NEFT, failed transaction reconciliation, and global networks.",
     publishedAt: "2026-11-16",
-    tag: "Finance & Technology",
+    tag: "Web Development",
     readingMinutes: 8,
   },
   {
@@ -745,7 +745,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "A comprehensive security comparison of Passwords, SMS/Authenticator OTPs, and FIDO2 Passkeys — phishing resistance, recovery, and implementation.",
     publishedAt: "2026-11-16",
-    tag: "AI & Security",
+    tag: "Web Development",
     readingMinutes: 8,
   },
   {
@@ -754,7 +754,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "How automated AI bots and crawlers impact web server resources, analytics, and content monetization — and how to manage them with rate limiting and WAF rules.",
     publishedAt: "2026-11-16",
-    tag: "Website Development",
+    tag: "SEO & AI Search",
     readingMinutes: 8,
   },
   {
@@ -763,7 +763,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "How autonomous QA agents, AI-generated test specs, self-healing Playwright tests, and automated regressions work in modern Next.js development.",
     publishedAt: "2026-11-16",
-    tag: "Developer Tools",
+    tag: "Web Development",
     readingMinutes: 8,
   },
   {
@@ -772,7 +772,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "Learn 10 proven SaaS user onboarding strategies to cut time-to-value, eliminate drop-off points, and turn trial sign-ups into long-term active customers.",
     publishedAt: "2026-11-25",
-    tag: "Digital Marketing",
+    tag: "Business & Technology",
     readingMinutes: 10,
   },
   {
@@ -781,7 +781,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "Discover 12 essential API security best practices to defend web applications against BOLA, token hijacking, DDoS, and unauthenticated endpoint exploits.",
     publishedAt: "2026-11-25",
-    tag: "AI & Security",
+    tag: "Web Development",
     readingMinutes: 11,
   },
   {
@@ -790,7 +790,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "Understand the fundamental differences between Webhooks and REST APIs, when to use polling vs event-driven triggers, and how to build reliable webhook handlers.",
     publishedAt: "2026-11-25",
-    tag: "Developer Tools",
+    tag: "Web Development",
     readingMinutes: 9,
   },
   {
@@ -808,7 +808,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "Compare flat-rate, per-user, usage-based, and tiered SaaS pricing models. Learn how to choose the right strategy, align value metrics, and maximize revenue.",
     publishedAt: "2026-11-25",
-    tag: "Website Development",
+    tag: "Business & Technology",
     readingMinutes: 10,
   },
   {
@@ -817,7 +817,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "A technical guide to multi-tenant SaaS architecture: database isolation models, tenant routing, PostgreSQL Row-Level Security, and noisy neighbor mitigation.",
     publishedAt: "2026-11-25",
-    tag: "Developer Tools",
+    tag: "Web Development",
     readingMinutes: 11,
   },
 ];
@@ -830,7 +830,7 @@ export function getBlogPost(slug: string): BlogPost | undefined {
  * Topics that match the services offered, in display order. Articles in other topics stay
  * published, but are listed after these and are not offered as related reading from them.
  */
-const coreTopics = ["Website Development", "Digital Marketing", "SEO", "Web Development", "E-Commerce"];
+const coreTopics = ["Website Development", "Web Development", "Digital Marketing", "SEO & AI Search", "E-Commerce"];
 
 function isCoreTopic(tag: string): boolean {
   return coreTopics.includes(tag);

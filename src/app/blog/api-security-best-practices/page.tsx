@@ -312,8 +312,7 @@ export default function Article() {
         methods:
       </p>
       <pre className="my-4 rounded-xl border border-line bg-stone/50 p-4 font-mono text-sm text-ink overflow-x-auto">
-        // VULNERABLE PATTERN:
-        await User.update(userId, req.body);
+        {"// VULNERABLE PATTERN: await User.update(userId, req.body);"}
       </pre>
       <p>
         If an attacker adds <code>&#123;&quot;role&quot;: &quot;admin&quot;, &quot;isVerified&quot;: true&#125;</code>{" "}
@@ -542,7 +541,8 @@ export async function GET(
         <Link href="/blog/passkeys-vs-passwords-vs-otp">
           passkeys vs passwords vs OTP: modern authentication compared
         </Link>
-        .
+        . If you need a web application built with these protections from the start, see my{" "}
+        <Link href="/services/web-development">web development service</Link>.
       </p>
     </ArticleLayout>
   );

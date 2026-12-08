@@ -191,11 +191,11 @@ export default function Article() {
       <p>Bun 1.2 reached stable release with two headline additions:</p>
       <ul>
         <li>
-          <strong>Built-in SQL client</strong> — <code>import {'{'} SQL {'}'} from "bun"</code> provides
+          <strong>Built-in SQL client</strong> — <code>import {'{'} SQL {'}'} from &quot;bun&quot;</code> provides
           a native SQLite, PostgreSQL, and MySQL client with no additional npm package required.
         </li>
         <li>
-          <strong>Built-in S3 client</strong> — <code>import {'{'} S3Client {'}'} from "bun"</code> provides
+          <strong>Built-in S3 client</strong> — <code>import {'{'} S3Client {'}'} from &quot;bun&quot;</code> provides
           native S3-compatible object storage operations without the AWS SDK.
         </li>
         <li>

@@ -116,7 +116,7 @@ export default function Article() {
         does not include routing, data fetching conventions, server rendering, or a backend.
       </p>
       <p>
-        When developers talk about "a React app," they typically mean a client-side single-page application (SPA)
+        When developers talk about &quot;a React app,&quot; they typically mean a client-side single-page application (SPA)
         where all JavaScript is sent to the browser and rendering happens there. This is fast to develop but has
         real drawbacks:
       </p>
@@ -176,7 +176,7 @@ export default function Article() {
 
       <h2 id="rendering">Rendering strategies explained</h2>
       <p>
-        One of Next.js's biggest advantages is letting you choose a rendering strategy for each route. In the
+        One of Next.js&apos;s biggest advantages is letting you choose a rendering strategy for each route. In the
         App Router, a component is a <strong>Server Component by default</strong>. Add{" "}
         <code>&apos;use client&apos;</code> at the top to make it a Client Component.
       </p>
