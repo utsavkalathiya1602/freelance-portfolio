@@ -820,6 +820,42 @@ export const blogPosts: BlogPost[] = [
     tag: "Web Development",
     readingMinutes: 11,
   },
+  {
+    slug: "hire-web-developer-from-india",
+    title: "How to Hire a Web Developer from India: A Guide for US, UK and Australian Businesses",
+    description:
+      "How to find, check and work with a web developer in India: live work, time zones, payments, contracts and red flags, with a hiring checklist.",
+    publishedAt: "2026-12-08",
+    tag: "Website Development",
+    readingMinutes: 9,
+  },
+  {
+    slug: "google-ads-no-impressions",
+    title: "Google Ads Not Getting Impressions or Clicks? 12 Causes and Fixes",
+    description:
+      "Why your Google Ads get no impressions or clicks: ad status, review, billing, low search volume, targeting, budget and bids, with fixes from Google’s guidance.",
+    publishedAt: "2026-12-08",
+    tag: "Digital Marketing",
+    readingMinutes: 8,
+  },
+  {
+    slug: "website-launch-checklist",
+    title: "Website Launch Checklist: 40 Things to Check Before Your Site Goes Live",
+    description:
+      "A 40-point website launch checklist covering content, forms, mobile, SEO, speed, security and tracking, so nothing breaks or gets missed on launch day.",
+    publishedAt: "2026-12-08",
+    tag: "Website Development",
+    readingMinutes: 7,
+  },
+  {
+    slug: "how-to-write-website-brief",
+    title: "How to Write a Website Brief for a Web Developer (with a Free Template)",
+    description:
+      "What to put in a website brief so developers can quote accurately: goals, audience, pages, features, content, budget and timeline, plus a free template.",
+    publishedAt: "2026-12-08",
+    tag: "Website Development",
+    readingMinutes: 6,
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
