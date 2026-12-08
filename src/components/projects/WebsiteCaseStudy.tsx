@@ -50,8 +50,12 @@ export function WebsiteCaseStudy({ project }: { project: WebsiteProject }) {
             <SectionHeading
               eyebrow="My role"
               id="contribution-heading"
-              title="My contribution."
-              description={`${project.title} is a team product. These are the parts I worked on as a developer.`}
+              title={project.team ? "My contribution." : "What I built."}
+              description={
+                project.team
+                  ? `${project.title} is a team product. These are the parts I worked on as a developer.`
+                  : `I designed and built ${project.title} myself. These are the main parts of the build.`
+              }
             />
             <FeatureList items={project.contributions} columns={1} />
           </div>
@@ -132,6 +136,15 @@ export function WebsiteCaseStudy({ project }: { project: WebsiteProject }) {
           <TechnologyStack stack={project.stack} />
         </div>
       </Section>
+
+      {project.outcome?.length ? (
+        <Section tone="stone" labelledBy="outcome-heading">
+          <div className="grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
+            <SectionHeading eyebrow="Outcome" id="outcome-heading" title="Where it stands." />
+            <FeatureList items={project.outcome} columns={1} />
+          </div>
+        </Section>
+      ) : null}
 
       <Section tone="ink" labelledBy="live-heading">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">

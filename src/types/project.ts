@@ -62,8 +62,16 @@ export type WebsiteProject = BaseWork & {
   nature: ProjectNature;
   /** True when the product belongs to someone else and I worked on it as part of a team. */
   team?: boolean;
-  /** What I personally contributed — shown on team projects so the scope is clear. */
+  /**
+   * What I personally built. On team projects this keeps my scope clear; on solo projects it lists
+   * the parts of the build. Only list work that is visible in the code or on the live site.
+   */
   contributions?: string[];
+  /**
+   * Where the project stands today: verifiable facts only (live status, when it was built, who uses it).
+   * No traffic, revenue or lead figures unless they are real and approved for publishing.
+   */
+  outcome?: string[];
   /** Background colour behind screenshots on cards (any CSS colour). */
   accent: string;
   /** First desktop screenshot is used as the cover image. */
