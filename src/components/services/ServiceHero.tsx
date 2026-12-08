@@ -70,7 +70,8 @@ export function ServiceHero({
                       active ? "bg-ink text-white" : "text-ink hover:bg-stone"
                     }`}
                   >
-                    {service.title}
+                    <span className="lg:hidden">{service.shortTitle}</span>
+                    <span className="hidden lg:inline">{service.title}</span>
                   </Link>
                 </li>
               );

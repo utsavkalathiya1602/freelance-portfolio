@@ -31,6 +31,8 @@ export const metadata: Metadata = pageMetadata({
     "hire web developer India",
     "freelance full stack developer India",
     "web developer and digital marketer Surat",
+    "React Native app developer Surat",
+    "freelance mobile app developer India",
   ],
 });
 
@@ -112,12 +114,12 @@ export default function AboutPage() {
       <PageHeader
         eyebrow={`About · ${siteConfig.shortLocation}`}
         title="Hi, I'm Utsav. I build websites that do a job."
-        description={`I'm an independent web developer and digital marketer based in ${siteConfig.location}, working with businesses across India and abroad. I help small businesses, startups and service providers with modern websites, web applications and digital marketing — Google Ads, Meta Ads and SEO.`}
+        description={`I'm an independent web developer and digital marketer based in ${siteConfig.location}, working with businesses across India and abroad. I help small businesses, startups and service providers with modern websites, web applications, iOS and Android apps, and digital marketing — Google Ads, Meta Ads and SEO.`}
         aside={
           <AboutHeroAside
             currentRole={experience[0]}
             currentStudy={education[0]}
-            stack={["React.js", "Node.js", "Express.js", "MongoDB", "Google Ads", "Meta Ads", "SEO"]}
+            stack={["React.js", "React Native", "Node.js", "Express.js", "MongoDB", "Google Ads", "Meta Ads", "SEO"]}
           />
         }
       />

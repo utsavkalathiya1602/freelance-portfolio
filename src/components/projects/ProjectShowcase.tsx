@@ -16,6 +16,7 @@ export function ProjectShowcase({ project, reverse = false, priority = false }: 
   const href = `/work/${project.slug}`;
   const category = project.industry.split(" · ")[0];
   const stack = project.stack.flatMap((group) => group.items).slice(0, 5);
+  const isApp = project.platform === "app";
 
   return (
     <article className="grid overflow-hidden rounded-[var(--radius-panel)] border border-line bg-white lg:grid-cols-[1.15fr_1fr]">
@@ -32,7 +33,7 @@ export function ProjectShowcase({ project, reverse = false, priority = false }: 
           </span>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1 text-xs font-semibold text-ink">
             <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#2f9e5b]" />
-            Live
+            {isApp ? "Live on Google Play" : "Live"}
           </span>
         </div>
 
@@ -55,7 +56,7 @@ export function ProjectShowcase({ project, reverse = false, priority = false }: 
         </ul>
 
         <div className="mt-6">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">Built with</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">{isApp ? "Platform" : "Built with"}</p>
           <ul className="mt-2 flex flex-wrap gap-2">
             {stack.map((item) => (
               <li key={item} className="rounded-full bg-ivory px-3 py-1 text-sm text-ink">
@@ -80,9 +81,9 @@ export function ProjectShowcase({ project, reverse = false, priority = false }: 
             rel="noopener noreferrer"
             className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-ink/25 px-5 text-sm font-semibold text-ink transition-colors duration-150 hover:border-ink hover:bg-ivory"
           >
-            Visit live site
+            {isApp ? "View on Google Play" : "Visit live site"}
             <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
-            <span className="sr-only">(opens {project.title} in a new tab)</span>
+            <span className="sr-only">(opens {project.title} {isApp ? "on Google Play " : ""}in a new tab)</span>
           </a>
         </div>
       </div>

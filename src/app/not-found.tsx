@@ -10,6 +10,7 @@ export const metadata: Metadata = {
 
 const suggestions = [
   { label: "Website Development", href: "/services/web-development" },
+  { label: "App Development", href: "/services/app-development" },
   { label: "Digital Marketing", href: "/services/digital-marketing" },
   { label: "Work", href: "/work" },
   { label: "Contact", href: "/contact" },

@@ -33,6 +33,9 @@ export default function OpengraphImage() {
             <div style={{ background: "#C8F169", borderRadius: 999, padding: "14px 28px", fontSize: 28, fontWeight: 700 }}>
               Website Development
             </div>
+            <div style={{ background: "#FFD5BE", borderRadius: 999, padding: "14px 28px", fontSize: 28, fontWeight: 700 }}>
+              App Development
+            </div>
             <div style={{ background: "#D8CCFF", borderRadius: 999, padding: "14px 28px", fontSize: 28, fontWeight: 700 }}>
               Digital Marketing
             </div>

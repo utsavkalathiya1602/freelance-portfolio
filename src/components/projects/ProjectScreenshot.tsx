@@ -34,6 +34,17 @@ export function ProjectScreenshot({
     />
   );
 
+  // Store listing graphics already include a phone mockup, so they get no extra frame.
+  if (screenshot.device === "app") {
+    return (
+      <div
+        className={`overflow-hidden rounded-[1.25rem] border border-ink/10 bg-white shadow-[0_24px_48px_-28px_rgba(23,23,23,0.55)] ${className}`}
+      >
+        {content}
+      </div>
+    );
+  }
+
   if (isMobile) {
     return (
       <div

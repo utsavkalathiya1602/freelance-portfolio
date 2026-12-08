@@ -6,6 +6,7 @@ import { Container } from "@/components/ui/Container";
 import { ProjectGrid } from "@/components/projects/ProjectGrid";
 import { ProjectShowcaseList } from "@/components/projects/ProjectShowcaseList";
 import { websiteProjects } from "@/data/projects";
+import { appProjects } from "@/data/apps";
 import { ProjectFilters } from "@/components/projects/ProjectFilters";
 import { ContactCTA } from "@/components/home/ContactCTA";
 import { WorkHeroAside } from "@/components/page-heroes/WorkHeroAside";
@@ -14,9 +15,9 @@ import { FAQSection } from "@/components/services/FAQSection";
 import { workFaqs } from "@/data/faqs";
 import { BreadcrumbSchema } from "@/components/schema/BreadcrumbSchema";
 
-const title = "Portfolio — Websites & Marketing Work";
+const title = "Portfolio — Websites, Apps & Marketing Work";
 const description =
-  "Websites, web apps and a SaaS product I've built or worked on, plus Google Ads I manage for a store in Surat. Open the live projects and try them yourself.";
+  "Websites, a SaaS product and Android apps live on Google Play that I've built or worked on, plus Google Ads I manage in Surat. Try them yourself.";
 
 export const metadata: Metadata = pageMetadata({
   title,
@@ -31,6 +32,8 @@ export const metadata: Metadata = pageMetadata({
     "photography studio website developer",
     "MERN stack portfolio projects",
     "React.js website examples",
+    "Android app developer portfolio",
+    "mobile app portfolio India",
   ],
 });
 
@@ -45,6 +48,8 @@ export default function WorkPage() {
       content:
         category.id === "website" ? (
           <ProjectShowcaseList projects={websiteProjects} />
+        ) : category.id === "app" ? (
+          <ProjectShowcaseList projects={appProjects} />
         ) : (
           <ProjectGrid items={items} />
         ),
@@ -58,7 +63,7 @@ export default function WorkPage() {
       <PageHeader
         eyebrow="Work"
         title="Built to work. Ready to try."
-        description="Explore a collection of web development projects showcasing my experience in building modern websites, full-stack applications, and business-focused digital solutions. From SaaS platforms and custom web applications to responsive business websites, each project demonstrates my approach to functionality, user experience, and clean development. Explore live projects, view real screenshots, and try available demos."
+        description="Explore a collection of web development projects showcasing my experience in building modern websites, full-stack applications, mobile apps and business-focused digital solutions. From SaaS platforms and Android apps live on Google Play to responsive business websites, each project demonstrates my approach to functionality, user experience, and clean development. Explore live projects, view real screenshots, and try available demos."
         aside={<WorkHeroAside />}
       >
       </PageHeader>

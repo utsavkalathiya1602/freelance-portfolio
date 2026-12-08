@@ -18,6 +18,28 @@ export function WebsiteVisual({ project, size = "card", priority = false, classN
   const mobile = project.screenshots.find((shot) => shot.device === "mobile");
   const showcase = size === "showcase";
 
+  if (project.platform === "app") {
+    const shots = project.screenshots.filter((shot) => shot.device === "app").slice(0, 3);
+    return (
+      <div
+        className={`flex h-full items-center justify-center ${showcase ? "p-6 sm:p-10 lg:p-12" : "p-5 sm:p-7"} ${className}`}
+        style={{ background: project.accent }}
+      >
+        <div className="grid w-full grid-cols-3 items-center gap-3 sm:gap-4">
+          {shots.map((shot, index) => (
+            <ProjectScreenshot
+              key={shot.publicId}
+              screenshot={shot}
+              priority={priority && index === 0}
+              sizes={showcase ? "(min-width: 1024px) 190px, 30vw" : "(min-width: 1280px) 130px, (min-width: 768px) 15vw, 30vw"}
+              className={index === 1 ? "" : "scale-[0.9] opacity-95"}
+            />
+          ))}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div
       className={`relative flex h-full items-center ${showcase ? "p-6 sm:p-10 lg:p-12" : "p-5 sm:p-7"} ${className}`}

@@ -29,6 +29,31 @@
     "height": 1688,
     "version": 1792137955
   },
+  "portfolio/projects/clinicq-app/icon": {
+    "width": 256,
+    "height": 256,
+    "version": 1796740822
+  },
+  "portfolio/projects/clinicq-app/mobile-1": {
+    "width": 780,
+    "height": 1387,
+    "version": 1796740823
+  },
+  "portfolio/projects/clinicq-app/mobile-2": {
+    "width": 780,
+    "height": 1387,
+    "version": 1796740824
+  },
+  "portfolio/projects/clinicq-app/mobile-3": {
+    "width": 780,
+    "height": 1387,
+    "version": 1796740824
+  },
+  "portfolio/projects/clinicq-app/mobile-4": {
+    "width": 780,
+    "height": 1387,
+    "version": 1796740825
+  },
   "portfolio/projects/clinicqueue/desktop-features": {
     "width": 1440,
     "height": 900,
@@ -148,5 +173,35 @@
     "width": 780,
     "height": 1688,
     "version": 1792137966
+  },
+  "portfolio/projects/prompt-trend-app/icon": {
+    "width": 256,
+    "height": 256,
+    "version": 1796740816
+  },
+  "portfolio/projects/prompt-trend-app/mobile-1": {
+    "width": 768,
+    "height": 1376,
+    "version": 1796740817
+  },
+  "portfolio/projects/prompt-trend-app/mobile-2": {
+    "width": 780,
+    "height": 1398,
+    "version": 1796740818
+  },
+  "portfolio/projects/prompt-trend-app/mobile-3": {
+    "width": 780,
+    "height": 1398,
+    "version": 1796740818
+  },
+  "portfolio/projects/prompt-trend-app/mobile-4": {
+    "width": 780,
+    "height": 1398,
+    "version": 1796740819
+  },
+  "portfolio/projects/prompt-trend-app/mobile-5": {
+    "width": 780,
+    "height": 1398,
+    "version": 1796740820
   }
 }

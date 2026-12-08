@@ -60,7 +60,7 @@ export default function Article() {
       post={post}
       cta={{
         heading: "Looking for a web developer in India?",
-        text: "I’m a freelance web developer in Surat, India. I build business websites and web apps with React.js and Node.js, and I work remotely with clients in other countries. Tell me what you need and I’ll send a written proposal with a clear scope and price.",
+        text: "I’m a freelance web developer in Surat, India. I build business websites and web apps with React.js and Node.js, and iOS and Android apps with React Native, and I work remotely with clients in other countries. Tell me what you need and I’ll send a written proposal with a clear scope and price.",
         whatsappMessage: whatsappMessages.webDevelopment,
       }}
     >

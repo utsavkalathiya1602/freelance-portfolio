@@ -17,9 +17,9 @@ export function WorkPageSchema() {
     "@type": "CollectionPage",
     "@id": `${url}/#webpage`,
     url,
-    name: "Portfolio — Websites & Digital Marketing Projects | Utsav Kalathiya",
+    name: "Portfolio — Websites, Apps & Digital Marketing Projects | Utsav Kalathiya",
     description:
-      "Websites, web applications and digital marketing work by Utsav Kalathiya, freelance web developer and digital marketer in Surat, Gujarat, India.",
+      "Websites, web applications, Android apps and digital marketing work by Utsav Kalathiya, freelance web developer and digital marketer in Surat, Gujarat, India.",
     inLanguage: "en-IN",
     isPartOf: websiteRef,
     author: personRef,

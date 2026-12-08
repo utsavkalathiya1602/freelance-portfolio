@@ -2,7 +2,8 @@
  * Data model for the Work section.
  *
  * Two kinds of entries, both real work:
- *  - "website":    websites and web products I have built or worked on (live links and real screenshots)
+ *  - "website":    websites, web products and mobile apps I have built or worked on (live links and real
+ *                  screenshots). Mobile apps set `platform: "app"` and link to their store listing.
  *  - "ads-client": digital marketing clients I manage (facts only — no figures unless verified and approved)
  */
 
@@ -11,7 +12,7 @@ export type Location = {
   country: string;
 };
 
-export type WorkCategory = "website" | "digital-marketing";
+export type WorkCategory = "website" | "app" | "digital-marketing";
 
 export type ProjectNature = "client" | "team" | "family" | "personal" | "demo";
 
@@ -31,7 +32,8 @@ type BaseWork = {
 export type ProjectScreenshot = {
   /** Cloudinary public ID, e.g. "portfolio/projects/hotel-bhabha/desktop-home". */
   publicId: string;
-  device: "desktop" | "mobile";
+  /** "app" is a store listing graphic that already includes its own phone mockup, so it is shown unframed. */
+  device: "desktop" | "mobile" | "app";
   alt: string;
   caption: string;
 };
@@ -43,6 +45,8 @@ export type WebsiteSection = {
 
 export type WebsiteProject = BaseWork & {
   kind: "website";
+  /** "app" for mobile apps: `liveUrl` is then the store listing and screenshots use device "app". Defaults to "web". */
+  platform?: "web" | "app";
   /** Business the website was built for. */
   businessName: string;
   overview: string;

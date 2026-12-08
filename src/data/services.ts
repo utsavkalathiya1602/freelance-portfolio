@@ -12,12 +12,16 @@ import {
   Plug,
   RefreshCw,
   Search,
+  ShieldCheck,
+  Smartphone,
+  Store,
+  Wrench,
   Target,
   UserRound,
   Users,
 } from "lucide-react";
 
-export type ServiceSlug = "web-development" | "digital-marketing";
+export type ServiceSlug = "web-development" | "app-development" | "digital-marketing";
 
 export type Service = {
   slug: ServiceSlug;
@@ -27,7 +31,7 @@ export type Service = {
   description: string;
   includes: string[];
   cta: string;
-  tone: "lime" | "lavender";
+  tone: "lime" | "lavender" | "peach";
   icon: LucideIcon;
 };
 
@@ -49,6 +53,24 @@ export const services: Service[] = [
     cta: "Explore Web Development",
     tone: "lime",
     icon: Code2,
+  },
+  {
+    slug: "app-development",
+    title: "App Development",
+    shortTitle: "Apps",
+    href: "/services/app-development",
+    description:
+      "Cross-platform mobile apps for iOS and Android, built with React Native and Expo from one codebase, and taken through Google Play and App Store submission.",
+    includes: [
+      "iOS and Android apps",
+      "React Native & Expo",
+      "App backend & APIs with Node.js",
+      "Google Play and App Store submission",
+      "Updates and fixes after launch",
+    ],
+    cta: "Explore App Development",
+    tone: "peach",
+    icon: Smartphone,
   },
   {
     slug: "digital-marketing",
@@ -283,4 +305,64 @@ export const marketingNotGuaranteed = [
   "A fixed cost per click or cost per lead",
   "A guaranteed top position on Google or Maps",
   "Results that do not depend on your market, budget or offer",
+];
+
+export const appOfferings: Offering[] = [
+  {
+    title: "iOS and Android apps",
+    description: "One React Native codebase that runs as a native app on both iPhones and Android phones, so you don't pay for two separate builds.",
+    icon: Smartphone,
+  },
+  {
+    title: "Apps for your web product",
+    description: "A mobile companion to an existing website or web app, sharing the same backend, accounts and data.",
+    icon: AppWindow,
+  },
+  {
+    title: "Backend and APIs",
+    description: "The server side your app needs: user accounts, data storage and APIs built with Node.js, Express.js and a suitable database.",
+    icon: Plug,
+  },
+  {
+    title: "Logins and security",
+    description: "Sign-up and login, protected screens, and handling personal data carefully on the device and the server.",
+    icon: ShieldCheck,
+  },
+  {
+    title: "Store submission",
+    description: "Preparing builds, screenshots, descriptions and privacy details, and taking the app through Google Play and App Store review.",
+    icon: Store,
+  },
+  {
+    title: "Updates and maintenance",
+    description: "Bug fixes, new features and updates for new iOS and Android versions after the app is live.",
+    icon: Wrench,
+  },
+];
+
+export const appAudiences = [
+  "Businesses that want customers to book, order or manage their account from a phone",
+  "Startups that need a first version of a mobile product on both iOS and Android",
+  "Clinics, service providers and shops that want an app alongside their website",
+  "Teams with an existing web app that need a mobile app using the same backend",
+  "Founders who have an app idea and want honest advice on scope before building",
+];
+
+export const appProcess: ProcessStep[] = [
+  {
+    title: "Discover",
+    description: "We talk about who will use the app, what they need to do in it and whether an app is the right choice at all.",
+  },
+  {
+    title: "Plan",
+    description: "I propose the screens, features, backend, timeline and a written quote based on the agreed scope.",
+  },
+  {
+    title: "Build & test",
+    description: "I build the app, share test builds you can install on your own phone, and fix issues as we go.",
+  },
+  {
+    title: "Publish",
+    description: "I prepare the store listings and take the app through Google Play and App Store review, then explain what comes next.",
+  },
 ];

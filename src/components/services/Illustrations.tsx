@@ -33,3 +33,47 @@ export function WebsiteIllustration() {
     </figure>
   );
 }
+
+/** Static wireframe of two phone screens — an illustration, not a real app. */
+export function AppIllustration() {
+  return (
+    <figure className="relative">
+      <div aria-hidden="true" className="flex items-end justify-center gap-5 rounded-[var(--radius-panel)] bg-peach p-6 sm:gap-8 sm:p-10">
+        {[0, 1].map((phone) => (
+          <div
+            key={phone}
+            className={`w-[44%] max-w-[190px] rounded-[2rem] border-[6px] border-ink bg-white p-3 ${phone === 1 ? "mb-8" : ""}`}
+          >
+            <span className="mx-auto mb-4 block h-1.5 w-12 rounded-full bg-ink" />
+            {phone === 0 ? (
+              <div className="space-y-3">
+                <span className="block h-3 w-3/4 rounded-full bg-ink" />
+                <span className="block h-2 w-1/2 rounded-full bg-stone" />
+                <span className="block aspect-[4/3] rounded-xl bg-lavender" />
+                <span className="block h-2 w-full rounded-full bg-stone" />
+                <span className="block h-2 w-5/6 rounded-full bg-stone" />
+                <span className="block h-8 rounded-full bg-lime" />
+              </div>
+            ) : (
+              <div className="space-y-2.5">
+                <span className="block h-3 w-2/3 rounded-full bg-ink" />
+                {[0, 1, 2, 3].map((row) => (
+                  <span key={row} className="flex items-center gap-2 rounded-lg bg-ivory p-2">
+                    <span className="h-6 w-6 shrink-0 rounded-full bg-lime" />
+                    <span className="h-2 flex-1 rounded-full bg-stone" />
+                  </span>
+                ))}
+                <span className="flex justify-around border-t border-line pt-2">
+                  <span className="h-3 w-3 rounded-full bg-ink" />
+                  <span className="h-3 w-3 rounded-full bg-stone" />
+                  <span className="h-3 w-3 rounded-full bg-stone" />
+                </span>
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+      <figcaption className="mt-3 text-center text-xs text-muted">Illustration of a typical mobile app layout</figcaption>
+    </figure>
+  );
+}

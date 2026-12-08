@@ -68,9 +68,11 @@ export function ProjectCard({ item, headingLevel: Heading = "h3" }: ProjectCardP
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 text-sm font-medium text-muted transition-colors duration-150 hover:text-ink"
               >
-                Live site
+                {item.platform === "app" ? "Google Play" : "Live site"}
                 <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
-                <span className="sr-only">(opens {item.title} in a new tab)</span>
+                <span className="sr-only">
+                  (opens {item.title} {item.platform === "app" ? "on Google Play " : ""}in a new tab)
+                </span>
               </a>
             ) : item.kind === "ads-client" && item.profileUrl ? (
               <a

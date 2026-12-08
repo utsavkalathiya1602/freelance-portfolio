@@ -9,6 +9,7 @@ const projectTypes = [
   "Landing page",
   "Web application",
   "Website redesign",
+  "Mobile app (iOS / Android)",
   "Google Ads",
   "Meta Ads (Facebook / Instagram)",
   "SEO / Google Business Profile",

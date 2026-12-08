@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { ArrowUpRight, Globe, Megaphone } from "lucide-react";
+import { ArrowUpRight, Globe, Megaphone, Smartphone } from "lucide-react";
 import { websiteProjects } from "@/data/projects";
 import { adsClients } from "@/data/clients";
+import { appProjects } from "@/data/apps";
 import { ProjectScreenshot } from "@/components/projects/ProjectScreenshot";
 
 /** Real screenshots of a featured live project, plus counts derived from the project data. */
@@ -42,15 +43,20 @@ export function WorkHeroAside() {
         </span>
       </Link>
 
-      <dl className="grid grid-cols-2 gap-4">
+      <dl className="grid grid-cols-3 gap-3 sm:gap-4">
         <div className="rounded-[var(--radius-card)] border border-ink/10 bg-lime p-5">
           <Globe aria-hidden="true" className="h-5 w-5" />
-          <dt className="mt-4 text-sm font-medium text-ink/70">Website projects</dt>
+          <dt className="mt-4 text-sm font-medium text-ink/70">Websites</dt>
           <dd className="font-display text-4xl font-bold tracking-[-0.03em] text-ink">{websiteProjects.length}</dd>
+        </div>
+        <div className="rounded-[var(--radius-card)] border border-ink/10 bg-peach p-5">
+          <Smartphone aria-hidden="true" className="h-5 w-5" />
+          <dt className="mt-4 text-sm font-medium text-ink/70">Apps</dt>
+          <dd className="font-display text-4xl font-bold tracking-[-0.03em] text-ink">{appProjects.length}</dd>
         </div>
         <div className="rounded-[var(--radius-card)] border border-ink/10 bg-lavender p-5">
           <Megaphone aria-hidden="true" className="h-5 w-5" />
-          <dt className="mt-4 text-sm font-medium text-ink/70">Ad accounts managed</dt>
+          <dt className="mt-4 text-sm font-medium text-ink/70">Ad accounts</dt>
           <dd className="font-display text-4xl font-bold tracking-[-0.03em] text-ink">{adsClients.length}</dd>
         </div>
       </dl>

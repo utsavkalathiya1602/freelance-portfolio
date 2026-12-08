@@ -7,12 +7,12 @@ export const generalServiceFaqs: FAQ[] = [
   {
     question: "Who can build a professional website in Surat?",
     answer:
-      "Utsav Kalathiya is a freelance web developer based in Surat, Gujarat. He builds business websites, landing pages, and web applications for small businesses and service providers, and also offers digital marketing — Google Ads, Meta Ads (Facebook & Instagram) and SEO / Google Business Profile. You can contact him through the website, by email, or via WhatsApp.",
+      "Utsav Kalathiya is a freelance web developer based in Surat, Gujarat. He builds business websites, landing pages and web applications, and iOS and Android apps with React Native, for small businesses and service providers, and also offers digital marketing — Google Ads, Meta Ads (Facebook & Instagram) and SEO / Google Business Profile. You can contact him through the website, by email, or via WhatsApp.",
   },
   {
-    question: "Do I need both services?",
+    question: "Do I need all three services?",
     answer:
-      "No. Many businesses only need a website. Digital marketing makes sense when you want more of the right people to find you — and some local businesses start with Google Ads or a Google Business Profile before they have a website.",
+      "No. Many businesses only need a website. An app makes sense when customers will use it regularly, for example to book, order or manage an account. Digital marketing makes sense when you want more of the right people to find you — and some local businesses start with Google Ads or a Google Business Profile before they have a website.",
   },
   {
     question: "I'm not sure what I need. Can you advise?",
@@ -32,12 +32,12 @@ export const generalServiceFaqs: FAQ[] = [
   {
     question: "How is pricing decided?",
     answer:
-      "Website projects are quoted per project once the scope is clear. Digital marketing is agreed based on the channels, the setup work and how often campaigns need to be reviewed. You get the price in writing before any work starts.",
+      "Website and app projects are quoted per project once the scope is clear. Digital marketing is agreed based on the channels, the setup work and how often campaigns need to be reviewed. You get the price in writing before any work starts.",
   },
   {
     question: "Which technologies do you use?",
     answer:
-      "For websites and web apps I mainly use HTML, CSS, JavaScript, React.js and Tailwind CSS on the front end, Node.js, Express.js and REST APIs on the back end, and MongoDB or PostgreSQL for data. I also have working knowledge of TypeScript and basic experience with Next.js. For marketing I work in Google Ads, Meta Ads Manager, Google Business Profile and Google Search Console. The right stack depends on what your project needs to do.",
+      "For websites and web apps I mainly use HTML, CSS, JavaScript, React.js and Tailwind CSS on the front end, Node.js, Express.js and REST APIs on the back end, and MongoDB or PostgreSQL for data. I also have working knowledge of TypeScript and basic experience with Next.js. For iOS and Android apps I use React Native with Expo. For marketing I work in Google Ads, Meta Ads Manager, Google Business Profile and Google Search Console. The right stack depends on what your project needs to do.",
   },
 ];
 
@@ -46,7 +46,7 @@ export const homeFaqs: FAQ[] = [
   {
     question: "What services do you offer?",
     answer:
-      "Two things: website development (business websites, landing pages and custom web applications, built mainly with React.js and Node.js) and digital marketing (Google Ads, Meta Ads on Facebook and Instagram, and SEO including local and technical SEO). You can use either one, or both together.",
+      "Three things: website development (business websites, landing pages and custom web applications, built mainly with React.js and Node.js), app development (iOS and Android apps built with React Native and Expo) and digital marketing (Google Ads, Meta Ads on Facebook and Instagram, and SEO including local and technical SEO). You can use one, or combine them.",
   },
   {
     question: "How much does a website cost?",
@@ -80,7 +80,7 @@ export const aboutFaqs: FAQ[] = [
   {
     question: "Who is Utsav Kalathiya?",
     answer:
-      "Utsav Kalathiya is a freelance web developer and digital marketer based in Surat, Gujarat, India. He builds business websites, landing pages and web applications with React.js, Node.js and MongoDB, and offers Google Ads, Meta Ads and SEO for small businesses.",
+      "Utsav Kalathiya is a freelance web developer and digital marketer based in Surat, Gujarat, India. He builds business websites, landing pages and web applications with React.js, Node.js and MongoDB, iOS and Android apps with React Native, and offers Google Ads, Meta Ads and SEO for small businesses.",
   },
   {
     question: "Will I work with you directly or with a team?",
@@ -109,7 +109,7 @@ export const workFaqs: FAQ[] = [
   {
     question: "Are these real projects?",
     answer:
-      "Yes — every project is real work I did, and each case study explains my exact role. ClinicQueue is a product I work on as part of its development team, Devam Event Studio's website was built for a family business, EasyRentals is my own full-stack project, and the dental clinic and hotel sites are demos built with Lovable. In digital marketing, I currently manage Google Ads for Jio Store Ved Road and previously managed Meta Ads for Devam Event Studio.",
+      "Yes — every project is real work I did, and each case study explains my exact role. ClinicQueue is a product I work on as part of its development team, the ClinicQ and Prompt Trend Android apps were built by a team I worked in, Devam Event Studio's website was built for a family business, EasyRentals is my own full-stack project, and the dental clinic and hotel sites are demos built with Lovable. In digital marketing, I currently manage Google Ads for Jio Store Ved Road and previously managed Meta Ads for Devam Event Studio.",
   },
   {
     question: "Why aren't ad results or client numbers shown?",
@@ -128,7 +128,7 @@ export const contactFaqs: FAQ[] = [
   {
     question: "What should I include in my first message?",
     answer:
-      "Your business and location, what you need (website, landing page, ads or SEO), what you want it to achieve, any existing website or accounts, and your timeline. A budget range is optional but helps me suggest the right option.",
+      "Your business and location, what you need (website, mobile app, landing page, ads or SEO), what you want it to achieve, any existing website or accounts, and your timeline. A budget range is optional but helps me suggest the right option.",
   },
   {
     question: "Do you work with international clients?",
@@ -185,6 +185,11 @@ export const webFaqs: FAQ[] = [
       "A local freelance developer gives you a direct line to the person doing the work — no account manager passing messages, and no inflated agency fees. I work with small businesses in Surat in person and with clients across India remotely. You get honest timelines, a clear scope and someone accountable throughout the project.",
   },
   {
+    question: "Can you also build a mobile app for my business?",
+    answer:
+      "Yes. Alongside websites I build iOS and Android apps with React Native and Expo, usually sharing the same Node.js backend as the website. An app is worth it when customers use your service regularly; otherwise a fast, mobile-friendly website is usually enough. See the App Development page for details.",
+  },
+  {
     question: "Will you guarantee rankings or leads?",
     answer:
       "No. I don't promise search rankings or a number of leads, because those depend on many factors outside the website itself — competition, your market, your offer and how people search in your area. I focus on building a fast, clear and well-structured site that gives your business a solid foundation.",
@@ -229,5 +234,58 @@ export const marketingFaqs: FAQ[] = [
     question: "Do you manage digital marketing for local businesses in Surat?",
     answer:
       "Yes. I'm based in Surat, Gujarat, and currently manage Google Ads for a local store in Katargam, Surat. I'm available to discuss Google Ads, Meta Ads and SEO for new clients in Surat and across India.",
+  },
+];
+
+export const appFaqs: FAQ[] = [
+  {
+    question: "Can you build an app for both iPhone and Android?",
+    answer:
+      "Yes. I build apps with React Native and Expo, which lets one codebase run as a native app on both iOS and Android. That usually costs less and is quicker to maintain than building two separate apps.",
+  },
+  {
+    question: "Have you published apps on Google Play and the App Store?",
+    answer:
+      "Yes. I've taken apps through both Google Play and App Store submission. Two apps I've worked on, Prompt Trend and ClinicQ, are live on Google Play, and the links are on this page.",
+  },
+  {
+    question: "How much does a mobile app cost?",
+    answer:
+      "It depends on the number of screens, the features, whether you need a backend with user accounts, and any integrations such as payments or maps. After a short discussion I send a written quote with a clear scope and price, so you know the cost before work starts.",
+  },
+  {
+    question: "Do I need a website as well as an app?",
+    answer:
+      "Usually, yes. People search for businesses on Google before they download anything, so a website helps them find you and trust you. An app makes most sense for customers who will use it regularly, for example to book, order or manage an account.",
+  },
+  {
+    question: "Who owns the app and the store accounts?",
+    answer:
+      "You do. The app should be published under your own Google Play and Apple developer accounts, and the code is handed over to you once the project is paid for.",
+  },
+  {
+    question: "Are store fees included in your price?",
+    answer:
+      "No. Apple and Google charge their own developer account fees, which you pay directly to them. I can help you set up the accounts.",
+  },
+  {
+    question: "React Native or fully native (Swift and Kotlin) — which is better?",
+    answer:
+      "For most business apps, React Native is the practical choice: one codebase runs on both iPhone and Android, so it is quicker to build and cheaper to maintain. Fully native apps make more sense for heavy graphics, games or features that depend closely on the phone's hardware. I'll tell you honestly if your app needs native development.",
+  },
+  {
+    question: "How long does it take to build a mobile app?",
+    answer:
+      "It depends on the number of screens, the backend and the integrations, plus the time Apple and Google take to review the app. I agree the timeline in writing during planning, before development starts, and share test builds along the way so you can try the app on your own phone.",
+  },
+  {
+    question: "Do you build apps for clients outside India?",
+    answer:
+      "Yes. I work remotely with clients in other countries over email, video calls and WhatsApp, and publish apps to Google Play and the App Store in the regions you choose.",
+  },
+  {
+    question: "Can you update or fix an existing React Native app?",
+    answer:
+      "Often, yes. Send me what the app does and what needs to change. I'll look at the code and tell you honestly whether I can help and what it would involve.",
   },
 ];

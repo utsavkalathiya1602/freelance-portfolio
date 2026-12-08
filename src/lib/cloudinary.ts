@@ -22,6 +22,8 @@ const CLOUDINARY_PREFIX = "portfolio/projects/";
 const capturedSize = {
   desktop: { width: 1440, height: 900 },
   mobile: { width: 780, height: 1688 },
+  // Google Play listing graphics, downloaded at 780px wide.
+  app: { width: 780, height: 1398 },
 };
 
 export type ProjectImage = {
@@ -30,7 +32,7 @@ export type ProjectImage = {
   height: number;
 };
 
-export function projectImage(publicId: string, device: "desktop" | "mobile"): ProjectImage {
+export function projectImage(publicId: string, device: "desktop" | "mobile" | "app"): ProjectImage {
   const entry = entries[publicId];
   if (cloudName && entry) {
     return {

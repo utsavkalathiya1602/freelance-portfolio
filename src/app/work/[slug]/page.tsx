@@ -20,9 +20,10 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   const item = getWorkItem(slug);
   if (!item) return {};
 
+  const isApp = item.kind === "website" && item.platform === "app";
   const title =
     item.kind === "website"
-      ? `${item.title} — ${item.team ? "Product" : "Website"} Case Study`
+      ? `${item.title} — ${isApp ? "Android App" : item.team ? "Product" : "Website"} Case Study`
       : item.campaignType.toLowerCase().includes("meta") ||
           item.campaignType.toLowerCase().includes("facebook") ||
           item.campaignType.toLowerCase().includes("instagram")
@@ -42,8 +43,16 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
       item.campaignType.toLowerCase().includes("facebook") ||
       item.campaignType.toLowerCase().includes("instagram"));
 
-  const keywords =
-    item.kind === "website"
+  const keywords = isApp
+    ? [
+        `${item.industry.split("·")[1].trim().toLowerCase()}`,
+        `${item.industry.split("·")[0].trim().toLowerCase()} app developer India`,
+        "Android app developer portfolio",
+        "mobile app development case study India",
+        "Google Play app developer",
+        "freelance app developer Surat",
+      ]
+    : item.kind === "website"
       ? [
           `${item.industry.split("·")[0].trim().toLowerCase()} website developer India`,
           `${item.industry.split("·")[0].trim().toLowerCase()} website design`,
@@ -106,7 +115,9 @@ export default async function WorkItemPage({ params }: PageProps<"/work/[slug]">
       <ContactCTA
         whatsappMessage={whatsappMessageFor(`/work/${item.slug}`)}
         heading={
-          item.kind === "website"
+          item.kind === "website" && item.platform === "app"
+            ? "Want an app like this?"
+            : item.kind === "website"
             ? "Want a website like this?"
             : item.campaignType?.toLowerCase().includes("meta") ||
                 item.campaignType?.toLowerCase().includes("facebook") ||
@@ -115,7 +126,9 @@ export default async function WorkItemPage({ params }: PageProps<"/work/[slug]">
               : "Want more local customers from Google?"
         }
         text={
-          item.kind === "website"
+          item.kind === "website" && item.platform === "app"
+            ? "Tell me what your customers need to do in the app. I'll suggest the main screens, the backend it needs and a realistic scope for iOS and Android."
+            : item.kind === "website"
             ? "Tell me about your business and what your website needs to do. I'll suggest a structure and a realistic scope."
             : item.campaignType?.toLowerCase().includes("meta") ||
                 item.campaignType?.toLowerCase().includes("facebook") ||

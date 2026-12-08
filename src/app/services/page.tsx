@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Check, Code2, Megaphone, Minus, Plus } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Code2, Megaphone, Minus, Plus, Smartphone } from "lucide-react";
 import { pageMetadata } from "@/lib/metadata";
 import { services } from "@/data/services";
 import { generalServiceFaqs } from "@/data/faqs";
@@ -14,9 +14,9 @@ import { ContactCTA } from "@/components/home/ContactCTA";
 import { ServicesHeroAside } from "@/components/page-heroes/ServicesHeroAside";
 import { BreadcrumbSchema } from "@/components/schema/BreadcrumbSchema";
 
-const title = "Web Development & Digital Marketing Services";
+const title = "Web, App & Digital Marketing Services";
 const description =
-  "Website development and digital marketing in Surat: business websites, landing pages and web apps, plus Google Ads, Meta Ads and SEO for small businesses.";
+  "Websites, iOS and Android apps and digital marketing from Surat: business websites and web apps, React Native apps, plus Google Ads, Meta Ads and SEO.";
 
 export const metadata: Metadata = pageMetadata({
   title,
@@ -27,6 +27,8 @@ export const metadata: Metadata = pageMetadata({
     "digital marketing services Surat",
     "freelance web developer and digital marketer Surat",
     "React.js development services India",
+    "mobile app development services India",
+    "React Native app development",
     "MERN stack services",
     "Google Ads Meta Ads SEO Surat",
     "small business web and marketing services",
@@ -36,35 +38,41 @@ export const metadata: Metadata = pageMetadata({
 
 
 /** Side-by-side comparison. Keep wording factual: no prices, no promised results. */
-const comparison: { label: string; web: string; ads: string }[] = [
+const comparison: { label: string; web: string; app: string; ads: string }[] = [
   {
     label: "Best for",
     web: "Businesses with no website, an outdated one, or a new product or service to launch",
+    app: "Businesses whose customers book, order or manage something regularly from their phone",
     ads: "Businesses that want more of the right local customers to find them — on Google, Facebook, Instagram or Maps",
   },
   {
     label: "Main goal",
     web: "Explain what you do clearly and make it easy to contact you",
+    app: "Give regular customers a fast, convenient way to use your service on iOS and Android",
     ads: "Put your business in front of people who are likely to become customers",
   },
   {
     label: "What you receive",
     web: "A responsive website or landing page, set up and handed over with a walkthrough",
+    app: "An iOS and Android app from one React Native codebase, published on the stores, with its backend",
     ads: "Google Ads, Meta Ads and/or SEO set up with tracking, plus regular reviews",
   },
   {
     label: "Type of work",
     web: "A project with a defined scope and end date",
+    app: "A project with a defined scope, plus optional updates after launch",
     ads: "Ongoing — campaigns need regular review and adjustment",
   },
   {
     label: "What I need from you",
     web: "Business details, photos and any content you already have",
+    app: "Your requirements, content, and Google Play and Apple developer accounts in your name",
     ads: "Access to your ad accounts or Business Profile, your budget and what counts as a good enquiry",
   },
   {
     label: "How pricing works",
     web: "Quoted per project after the scope is agreed",
+    app: "Quoted per project after the scope is agreed; store fees are paid directly to Apple and Google",
     ads: "Management fee agreed in writing; ad spend is paid directly to Google or Meta",
   },
 ];
@@ -81,6 +89,7 @@ const notIncluded = [
   "Domain registration and hosting fees",
   "Paid third-party services, such as premium plugins, APIs or email tools",
   "Ad spend — paid directly to Google or Meta from your own account",
+  "Apple and Google Play developer account fees for publishing apps",
   "Stock images, professional photography or copywriting, unless agreed",
 ];
 
@@ -105,7 +114,7 @@ export default function ServicesPage() {
       <BreadcrumbSchema items={[{ name: "Services", path: "/services" }]} />
       <PageHeader
         eyebrow="Services"
-        title="Websites and digital marketing, explained clearly."
+        title="Websites, apps and digital marketing, explained clearly."
         description="Compare what each service includes, who it suits and how it's priced — then start with the one that fits your business today."
         aside={<ServicesHeroAside />}
       >
@@ -113,6 +122,10 @@ export default function ServicesPage() {
           <Button href="/services/web-development" variant="outline">
             <Code2 aria-hidden="true" className="h-4 w-4" />
             Website Development
+          </Button>
+          <Button href="/services/app-development" variant="outline">
+            <Smartphone aria-hidden="true" className="h-4 w-4" />
+            App Development
           </Button>
           <Button href="/services/digital-marketing" variant="outline">
             <Megaphone aria-hidden="true" className="h-4 w-4" />
@@ -125,7 +138,7 @@ export default function ServicesPage() {
         <h2 id="services-list-heading" className="sr-only">
           Services offered
         </h2>
-        <ul className="grid gap-6 lg:grid-cols-2">
+        <ul className="grid gap-6 lg:grid-cols-3">
           {services.map((service, index) => (
             <li key={service.slug}>
               <ServiceCard service={service} index={index} />
@@ -145,12 +158,15 @@ export default function ServicesPage() {
         {/* Table on larger screens */}
         <div className="mt-12 hidden overflow-hidden rounded-[var(--radius-card)] border border-line md:block">
           <table className="w-full text-left">
-            <caption className="sr-only">Comparison of Website Development and Digital Marketing services</caption>
+            <caption className="sr-only">Comparison of Website Development, App Development and Digital Marketing services</caption>
             <thead>
               <tr className="border-b border-line">
                 <td className="w-48 bg-ivory p-5" />
                 <th scope="col" className="bg-lime p-5 font-display text-xl font-bold text-ink">
                   Website Development
+                </th>
+                <th scope="col" className="bg-peach p-5 font-display text-xl font-bold text-ink">
+                  App Development
                 </th>
                 <th scope="col" className="bg-lavender p-5 font-display text-xl font-bold text-ink">
                   Digital Marketing
@@ -165,6 +181,9 @@ export default function ServicesPage() {
                   </th>
                   <td className="p-5 align-top text-[0.95rem] leading-relaxed text-muted">{row.web}</td>
                   <td className="border-l border-line p-5 align-top text-[0.95rem] leading-relaxed text-muted">
+                    {row.app}
+                  </td>
+                  <td className="border-l border-line p-5 align-top text-[0.95rem] leading-relaxed text-muted">
                     {row.ads}
                   </td>
                 </tr>
@@ -177,6 +196,7 @@ export default function ServicesPage() {
         <div className="mt-10 grid gap-4 md:hidden">
           {[
             { key: "web" as const, name: "Website Development", tone: "bg-lime" },
+            { key: "app" as const, name: "App Development", tone: "bg-peach" },
             { key: "ads" as const, name: "Digital Marketing", tone: "bg-lavender" },
           ].map((column) => (
             <div key={column.key} className="overflow-hidden rounded-[var(--radius-card)] border border-line">

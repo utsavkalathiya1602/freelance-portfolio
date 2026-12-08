@@ -12,7 +12,7 @@ import { BreadcrumbSchema } from "@/components/schema/BreadcrumbSchema";
 
 const title = "Contact — Hire a Web Developer in Surat";
 const description =
-  "Contact Utsav Kalathiya, freelance web developer and digital marketer in Surat, about a website, web app, Google Ads, Meta Ads or SEO. Honest, personal replies.";
+  "Contact Utsav Kalathiya, freelance web developer and digital marketer in Surat, about a website, mobile app, Google Ads, Meta Ads or SEO. Personal replies.";
 
 export const metadata: Metadata = pageMetadata({
   title,
@@ -25,13 +25,15 @@ export const metadata: Metadata = pageMetadata({
     "contact web developer Surat Gujarat",
     "freelance developer enquiry India",
     "Google Ads specialist contact Surat",
+    "hire React Native app developer India",
+    "mobile app development quote India",
   ],
 });
 
 /** What helps a first reply be useful. Budget is optional on purpose. */
 const enquiryChecklist = [
   "Your business and where it's based",
-  "What you need: website, landing page, ads or SEO",
+  "What you need: website, mobile app, landing page, ads or SEO",
   "What you want it to achieve",
   "Your existing website or ad accounts, if any",
   "Your timeline, and a budget range if you have one",

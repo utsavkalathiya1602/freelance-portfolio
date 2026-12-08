@@ -50,6 +50,11 @@ export function SiteSchema() {
       "Business Website Development",
       "Landing Page Development",
       "Custom Web Application Development",
+      "Mobile App Development",
+      "React Native",
+      "Expo",
+      "iOS App Development",
+      "Android App Development",
       "Google Ads",
       "Meta Ads",
       "Facebook Advertising",
@@ -68,6 +73,19 @@ export function SiteSchema() {
           name: "Website Development",
           description: "Custom business websites, landing pages, and web applications built with React.js and MERN stack for small businesses in Surat and across India.",
           url: `${url}/services/web-development`,
+        },
+        areaServed: [
+          { "@type": "City", name: "Surat" },
+          { "@type": "Country", name: "India" },
+        ],
+      },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "App Development — iOS & Android",
+          description: "Cross-platform mobile apps for iOS and Android built with React Native and Expo, with Node.js backends and Google Play and App Store submission.",
+          url: `${url}/services/app-development`,
         },
         areaServed: [
           { "@type": "City", name: "Surat" },

@@ -12,6 +12,9 @@ import { ProjectScreenshot } from "./ProjectScreenshot";
 export function WebsiteCaseStudy({ project }: { project: WebsiteProject }) {
   const [cover, ...desktopShots] = project.screenshots.filter((shot) => shot.device === "desktop");
   const mobileShots = project.screenshots.filter((shot) => shot.device === "mobile");
+  const appShots = project.screenshots.filter((shot) => shot.device === "app");
+  const isApp = project.platform === "app";
+  const thing = isApp ? "app" : "website";
 
   return (
     <article>
@@ -26,10 +29,25 @@ export function WebsiteCaseStudy({ project }: { project: WebsiteProject }) {
         </div>
       ) : null}
 
+      {appShots.length > 0 ? (
+        <div className="border-b border-line" style={{ background: project.accent }}>
+          <ul className="mx-auto grid w-full max-w-[1180px] grid-cols-2 gap-4 px-4 py-10 sm:gap-6 sm:px-6 sm:py-14 lg:grid-cols-4 lg:px-8">
+            {appShots.map((shot, index) => (
+              <li key={shot.publicId}>
+                <figure>
+                  <ProjectScreenshot screenshot={shot} priority={index < 2} sizes="(min-width: 1024px) 260px, 45vw" />
+                  <figcaption className="mt-3 text-center text-sm font-medium text-ink">{shot.caption}</figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+
       <Section labelledBy="overview-heading">
         <ProjectOverview
           overview={project.overview}
-          problemTitle={project.team ? "What the product needed to do" : "What the website needed to do"}
+          problemTitle={isApp ? "What the app needed to do" : project.team ? "What the product needed to do" : "What the website needed to do"}
           problem={
             <ul className="space-y-2">
               {project.goals.map((goal) => (
@@ -40,7 +58,7 @@ export function WebsiteCaseStudy({ project }: { project: WebsiteProject }) {
               ))}
             </ul>
           }
-          goalsTitle={project.team ? "How the product does that" : "How it was built to do that"}
+          goalsTitle={isApp ? "How the app does that" : project.team ? "How the product does that" : "How it was built to do that"}
           goals={project.approach}
         />      </Section>
 
@@ -108,8 +126,8 @@ export function WebsiteCaseStudy({ project }: { project: WebsiteProject }) {
         <SectionHeading
           eyebrow="Structure"
           id="sections-heading"
-          title="Page sections and features."
-          description="How the website is organised, and what visitors can do on it."
+          title={isApp ? "Screens and features." : "Page sections and features."}
+          description={`How the ${thing} is organised, and what ${isApp ? "users" : "visitors"} can do ${isApp ? "in" : "on"} it.`}
         />
         <div className="mt-12 grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
           <ol className="divide-y divide-line overflow-hidden rounded-[var(--radius-card)] border border-line bg-white">
@@ -131,7 +149,11 @@ export function WebsiteCaseStudy({ project }: { project: WebsiteProject }) {
       </Section>
 
       <Section labelledBy="stack-heading">
-        <SectionHeading eyebrow="Technology" id="stack-heading" title="Technology stack." />
+        <SectionHeading
+          eyebrow="Technology"
+          id="stack-heading"
+          title={isApp ? "Platform and role." : "Technology stack."}
+        />
         <div className="mt-10">
           <TechnologyStack stack={project.stack} />
         </div>
@@ -150,15 +172,17 @@ export function WebsiteCaseStudy({ project }: { project: WebsiteProject }) {
         <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <h2 id="live-heading" className="font-display text-3xl font-bold tracking-[-0.03em] text-white sm:text-4xl">
-              See it live.
+              {isApp ? "Try it yourself." : "See it live."}
             </h2>
             <p className="mt-3 max-w-xl text-white/70">
-              The best way to judge a website is to use it. Open {project.title} on your phone or desktop.
+              {isApp
+                ? `The best way to judge an app is to use it. Install ${project.title} from Google Play on an Android phone.`
+                : `The best way to judge a website is to use it. Open ${project.title} on your phone or desktop.`}
             </p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
             <Button href={project.liveUrl} external size="lg">
-              Visit live website
+              {isApp ? "Get it on Google Play" : "Visit live website"}
               <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
             </Button>
             {project.sourceUrl ? (

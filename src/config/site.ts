@@ -15,7 +15,7 @@ export const siteConfig = {
   location: "Surat, Gujarat, India",
   shortLocation: "Surat, India",
   description:
-    "Utsav Kalathiya is an independent web developer and digital marketer in Surat, India, building modern business websites, landing pages and web applications, and running Google Ads, Meta Ads and SEO for local businesses.",
+    "Utsav Kalathiya is an independent web developer and digital marketer in Surat, India, building modern business websites, web applications and iOS and Android apps, and running Google Ads, Meta Ads and SEO for local businesses.",
 
   /** The public URL the site is deployed to. Used for canonical URLs, Open Graph and the sitemap. */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://utsavkalathiya-freelance.vercel.app",

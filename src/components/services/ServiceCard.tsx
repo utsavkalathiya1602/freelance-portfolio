@@ -2,7 +2,7 @@ import { ArrowRight, Check } from "lucide-react";
 import type { Service } from "@/data/services";
 import { Button } from "@/components/ui/Button";
 
-const toneBg = { lime: "bg-lime", lavender: "bg-lavender" } as const;
+const toneBg = { lime: "bg-lime", lavender: "bg-lavender", peach: "bg-peach" } as const;
 
 export function ServiceCard({ service, index }: { service: Service; index: number }) {
   const Icon = service.icon;

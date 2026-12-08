@@ -11,9 +11,10 @@ import { natureLabels } from "@/data/work";
  */
 export function CaseStudySchema({ item }: { item: WorkItem }) {
   const url = `${siteConfig.url}/work/${item.slug}`;
+  const isApp = item.kind === "website" && item.platform === "app";
   const name =
     item.kind === "website"
-      ? `${item.title} — Website Project by Utsav Kalathiya`
+      ? `${item.title} — ${isApp ? "Android App" : "Website"} Project by Utsav Kalathiya`
       : `${item.title} — ${item.campaignType.startsWith("Meta") ? "Meta Ads" : "Google Ads"} by Utsav Kalathiya`;
 
   const description =
@@ -35,10 +36,38 @@ export function CaseStudySchema({ item }: { item: WorkItem }) {
     author: personRef,
   };
 
+  // Apps also get a MobileApplication entity, using only facts from the public store listing.
+  // No rating or review data: the listing's reviews are not independent of the developer.
+  const appSchema =
+    item.kind === "website" && item.platform === "app"
+      ? {
+          "@context": "https://schema.org",
+          "@type": "MobileApplication",
+          "@id": `${url}/#app`,
+          name: item.title,
+          description: item.overview,
+          operatingSystem: "Android",
+          applicationCategory: item.industry.startsWith("Healthcare") ? "MedicalApplication" : "UtilitiesApplication",
+          installUrl: item.liveUrl,
+          sameAs: item.liveUrl,
+          publisher: { "@type": "Organization", name: item.businessName },
+          contributor: personRef,
+          offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
+        }
+      : null;
+
   return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-    />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      />
+      {appSchema ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }}
+        />
+      ) : null}
+    </>
   );
 }

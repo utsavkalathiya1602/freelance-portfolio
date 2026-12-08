@@ -64,6 +64,11 @@ export const metadata: Metadata = {
     "MongoDB web application developer",
     "React website development services",
     "full stack developer Surat",
+    // App development keywords
+    "React Native app developer",
+    "mobile app development services India",
+    "iOS and Android app development",
+    "freelance app developer Surat",
     // Business website keywords
     "business website development",
     "small business website designer",
