@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
-import { Check } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Check } from "lucide-react";
 import { pageMetadata } from "@/lib/metadata";
 import { siteConfig } from "@/config/site";
 import { appAudiences, appOfferings, appProcess } from "@/data/services";
 import { appProjects } from "@/data/apps";
+import { blogPosts } from "@/data/blog";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { appFaqs } from "@/data/faqs";
 import { Section } from "@/components/ui/Section";
@@ -48,6 +50,8 @@ export const metadata: Metadata = pageMetadata({
     "how much does an app cost India",
   ],
 });
+
+const appGuides = blogPosts.filter((post) => post.tag === "App Development");
 
 export default function AppDevelopmentPage() {
   return (
@@ -131,6 +135,34 @@ export default function AppDevelopmentPage() {
           {appProjects.map((app) => (
             <li key={app.slug}>
               <ProjectCard item={app} headingLevel="h3" />
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section labelledBy="guides-heading">
+        <SectionHeading
+          eyebrow="Guides"
+          id="guides-heading"
+          title="Read before you build an app."
+          description="Plain-language guides on cost, technology, publishing and whether you need an app at all."
+        />
+        <ul className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {appGuides.map((guide) => (
+            <li key={guide.slug}>
+              <Link
+                href={`/blog/${guide.slug}`}
+                className="group flex h-full flex-col rounded-[var(--radius-card)] border border-ink/10 bg-white p-6 transition-shadow duration-200 hover:shadow-[0_18px_40px_-24px_rgba(23,23,23,0.45)]"
+              >
+                <span className="font-display text-lg font-bold leading-snug tracking-[-0.02em] text-ink">
+                  {guide.title}
+                </span>
+                <span className="mt-3 text-sm leading-relaxed text-muted">{guide.description}</span>
+                <span className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-semibold text-ink">
+                  Read guide
+                  <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" />
+                </span>
+              </Link>
             </li>
           ))}
         </ul>

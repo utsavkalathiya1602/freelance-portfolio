@@ -856,6 +856,52 @@ export const blogPosts: BlogPost[] = [
     tag: "Website Development",
     readingMinutes: 6,
   },
+  // ── App Development ─────────────────────────────────────────────
+  {
+    slug: "app-development-cost-india-2026",
+    title: "Mobile App Development Cost in India (2026): What Affects the Price",
+    description:
+      "What a mobile app costs in India in 2026, from a simple app to a marketplace: what drives the price, costs after launch and how to compare quotes.",
+    publishedAt: "2026-12-09",
+    tag: "App Development",
+    readingMinutes: 7,
+  },
+  {
+    slug: "app-vs-website-for-small-business",
+    title: "Does Your Business Need an App, or Is a Website Enough?",
+    description:
+      "When a small business should build a mobile app and when a good website is enough, with a side-by-side comparison and a quick checklist.",
+    publishedAt: "2026-12-09",
+    tag: "App Development",
+    readingMinutes: 5,
+  },
+  {
+    slug: "react-native-vs-native-app-development",
+    title: "React Native vs Native App Development: Which Is Right for Your Business?",
+    description:
+      "React Native or Swift and Kotlin? An honest comparison of cost, speed, performance and maintenance, with when to choose each, plus a note on Flutter.",
+    publishedAt: "2026-12-09",
+    tag: "App Development",
+    readingMinutes: 5,
+  },
+  {
+    slug: "publish-app-google-play-app-store",
+    title: "How to Publish an App on Google Play and the App Store (2026 Guide)",
+    description:
+      "Step-by-step guide to publishing on Google Play and the App Store: fees, the 12-tester rule, privacy forms, review times and common rejections.",
+    publishedAt: "2026-12-09",
+    tag: "App Development",
+    readingMinutes: 7,
+  },
+  {
+    slug: "doctor-appointment-app-features",
+    title: "Doctor Appointment App: Features, Cost and What to Build First",
+    description:
+      "The features a clinic or doctor appointment app needs: booking, live token, reminders, prescriptions and a clinic dashboard, plus privacy and cost.",
+    publishedAt: "2026-12-09",
+    tag: "App Development",
+    readingMinutes: 5,
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
@@ -866,7 +912,7 @@ export function getBlogPost(slug: string): BlogPost | undefined {
  * Topics that match the services offered, in display order. Articles in other topics stay
  * published, but are listed after these and are not offered as related reading from them.
  */
-const coreTopics = ["Website Development", "Web Development", "Digital Marketing", "SEO & AI Search", "E-Commerce"];
+const coreTopics = ["Website Development", "App Development", "Web Development", "Digital Marketing", "SEO & AI Search", "E-Commerce"];
 
 function isCoreTopic(tag: string): boolean {
   return coreTopics.includes(tag);

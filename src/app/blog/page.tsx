@@ -8,9 +8,9 @@ import { Container } from "@/components/ui/Container";
 import { ContactCTA } from "@/components/home/ContactCTA";
 import { BreadcrumbSchema } from "@/components/schema/BreadcrumbSchema";
 
-const title = "Blog — Website, SEO & Digital Marketing Guides";
+const title = "Blog — Website, App, SEO & Marketing Guides";
 const description =
-  "Practical guides to website development, SEO, Google Ads, Meta Ads, landing pages and AI search — for small business owners in India and around the world.";
+  "Practical guides to websites, mobile apps, SEO, Google Ads, Meta Ads and AI search — for small business owners in India and around the world.";
 
 export const metadata: Metadata = pageMetadata({
   title,
@@ -18,6 +18,8 @@ export const metadata: Metadata = pageMetadata({
   path: "/blog",
   keywords: [
     "small business website guides",
+    "mobile app development guides",
+    "app development blog India",
     "website development blog",
     "Google Ads guides for small business",
     "SEO and AI search guides",
@@ -36,7 +38,7 @@ export default function BlogIndexPage() {
       <PageHeader
         eyebrow="Blog"
         title="Guides for small businesses."
-        description="Practical guides to websites, SEO, Google Ads, Meta Ads, landing pages and AI search — written for business owners in India and around the world, with India-specific pricing where it matters. Developer and technology articles are listed after the business guides."
+        description="Practical guides to websites, mobile apps, SEO, Google Ads, Meta Ads, landing pages and AI search — written for business owners in India and around the world, with India-specific pricing where it matters. Developer and technology articles are listed after the business guides."
         aside={<BlogHeroAside startHereSlug="website-traffic-no-leads" />}
       />
 

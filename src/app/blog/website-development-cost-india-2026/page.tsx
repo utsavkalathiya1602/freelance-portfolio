@@ -352,6 +352,10 @@ export default function Article() {
         For the ongoing cost after launch, see the{" "}
         <Link href="/blog/website-maintenance-cost-india">website maintenance cost guide</Link>.
       </p>
+      <p>
+        Planning a mobile app as well? See the{" "}
+        <Link href="/blog/app-development-cost-india-2026">mobile app development cost guide</Link>.
+      </p>
     </ArticleLayout>
   );
 }
