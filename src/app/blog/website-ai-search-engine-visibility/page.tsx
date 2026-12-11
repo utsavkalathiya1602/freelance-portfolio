@@ -377,6 +377,10 @@ Disallow: /api/private/`}</code></pre>
         foundation, see the{" "}
         <Link href="/blog/core-web-vitals-optimization-2026">Core Web Vitals optimization guide</Link>.
       </p>
+      <p>
+        To measure the impact on your site, see{" "}
+        <Link href="/blog/ai-overviews-website-traffic">how to check AI Overviews traffic in Search Console</Link>.
+      </p>
     </ArticleLayout>
   );
 }

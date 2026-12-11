@@ -373,6 +373,10 @@ export default function Article() {
         AI features can only use pages Google has indexed. If some of yours are missing, see{" "}
         <Link href="/blog/website-pages-not-indexed-google">why Google isn&apos;t indexing your pages</Link>.
       </p>
+      <p>
+        Seeing fewer clicks? Read{" "}
+        <Link href="/blog/ai-overviews-website-traffic">is Google AI Overviews taking your website traffic?</Link>
+      </p>
     </ArticleLayout>
   );
 }

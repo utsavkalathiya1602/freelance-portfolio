@@ -195,6 +195,10 @@ export default function Article() {
         For a technical SEO check of your website, see the{" "}
         <Link href="/services/digital-marketing">Digital Marketing service page</Link>.
       </p>
+      <p>
+        Rankings moving in December? See{" "}
+        <Link href="/blog/google-december-2026-core-update">the Google December 2026 core update</Link>.
+      </p>
     </ArticleLayout>
   );
 }

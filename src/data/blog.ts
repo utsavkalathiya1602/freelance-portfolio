@@ -902,6 +902,52 @@ export const blogPosts: BlogPost[] = [
     tag: "App Development",
     readingMinutes: 5,
   },
+  // ── Trending: December 2026 ─────────────────────────────────────
+  {
+    slug: "google-december-2026-core-update",
+    title: "Google December 2026 Core Update: What Small Business Websites Should Do",
+    description:
+      "Google pre-announced its December 2026 core update. What it changes, how to prepare, what to do during the rollout and how to read your data after.",
+    publishedAt: "2026-12-11",
+    tag: "SEO & AI Search",
+    readingMinutes: 6,
+  },
+  {
+    slug: "ai-overviews-website-traffic",
+    title: "Is Google AI Overviews Taking Your Website Traffic? How to Check and What to Do",
+    description:
+      "How AI Overviews and AI Mode affect small business traffic, how to use the Search Console generative AI report, and what to change on your pages.",
+    publishedAt: "2026-12-11",
+    tag: "SEO & AI Search",
+    readingMinutes: 6,
+  },
+  {
+    slug: "chatgpt-ads-small-business",
+    title: "ChatGPT Ads for Small Business: How They Work and Should You Try Them?",
+    description:
+      "How ChatGPT ads work, who sees them, what they cost, whether Indian businesses can advertise, and how they compare with Google Ads.",
+    publishedAt: "2026-12-11",
+    tag: "Digital Marketing",
+    readingMinutes: 6,
+  },
+  {
+    slug: "digital-marketing-trends-2027",
+    title: "Digital Marketing Trends 2027: What Small Businesses Should Focus On",
+    description:
+      "The digital marketing trends that matter for small businesses in 2027: AI search, automated ads, ChatGPT ads, tracking, video and trust, with a plan.",
+    publishedAt: "2026-12-11",
+    tag: "Digital Marketing",
+    readingMinutes: 6,
+  },
+  {
+    slug: "website-trends-2027",
+    title: "Website Trends 2027: What Business Websites Actually Need",
+    description:
+      "Practical website trends for 2027: AI search-ready pages, speed, WhatsApp-first contact, real proof, accessibility, security and AI features.",
+    publishedAt: "2026-12-11",
+    tag: "Website Development",
+    readingMinutes: 5,
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {

@@ -155,6 +155,10 @@ export default function Article() {
         For trades such as roofing, HVAC and plumbing, read{" "}
         <Link href="/blog/google-ads-for-home-service-businesses">Google Ads for home service businesses</Link>.
       </p>
+      <p>
+        Wondering about the newest ad channel? Read{" "}
+        <Link href="/blog/chatgpt-ads-small-business">ChatGPT ads for small business</Link>.
+      </p>
     </ArticleLayout>
   );
 }
