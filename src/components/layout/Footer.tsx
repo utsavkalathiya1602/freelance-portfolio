@@ -40,6 +40,10 @@ export function Footer() {
   const socials = [
     { label: "LinkedIn", href: siteConfig.social.linkedin },
     { label: "GitHub", href: siteConfig.social.github },
+    { label: "Google reviews", href: siteConfig.social.googleBusiness },
+    { label: "Upwork", href: siteConfig.social.upwork },
+    { label: "Fiverr", href: siteConfig.social.fiverr },
+    { label: "Instagram", href: siteConfig.social.instagram },
   ].filter((item) => item.href);
 
   return (

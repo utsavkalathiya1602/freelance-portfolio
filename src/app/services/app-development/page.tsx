@@ -14,6 +14,7 @@ import { ProcessSteps } from "@/components/ui/ProcessSteps";
 import { ServiceHero } from "@/components/services/ServiceHero";
 import { OfferingGrid } from "@/components/services/OfferingGrid";
 import { FAQSection } from "@/components/services/FAQSection";
+import { Testimonials } from "@/components/home/Testimonials";
 import { AppIllustration } from "@/components/services/Illustrations";
 import { ContactCTA } from "@/components/home/ContactCTA";
 import { whatsappMessages } from "@/lib/whatsapp";
@@ -168,6 +169,7 @@ export default function AppDevelopmentPage() {
         </ul>
       </Section>
 
+      <Testimonials service="app-development" />
       <FAQSection faqs={appFaqs} />
       <ContactCTA heading="Have an app idea?" whatsappMessage={whatsappMessages.appDevelopment} />
     </>

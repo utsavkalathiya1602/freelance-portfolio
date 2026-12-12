@@ -4,6 +4,7 @@ import { siteConfig } from "@/config/site";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
+import { MobileQuoteBar } from "@/components/layout/MobileQuoteBar";
 import { SiteSchema } from "@/components/schema/SiteSchema";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
@@ -151,7 +152,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* Preconnect to Cloudinary CDN so screenshot images start loading faster. */}
         <link rel="preconnect" href="https://res.cloudinary.com" />
       </head>
-      <body className="flex min-h-screen flex-col bg-ivory text-ink">
+      <body className="flex min-h-screen flex-col bg-ivory pb-[calc(4.5rem+env(safe-area-inset-bottom))] text-ink sm:pb-0">
         <SiteSchema />
         <Navbar />
         <main id="main" className="flex-1">
@@ -159,6 +160,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <Footer />
         <WhatsAppButton />
+        <MobileQuoteBar />
         <Analytics />
       </body>
     </html>

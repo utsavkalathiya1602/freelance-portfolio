@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { priceFrom } from "@/data/pricing";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check, Code2, Megaphone, Minus, Plus, Smartphone } from "lucide-react";
 import { pageMetadata } from "@/lib/metadata";
@@ -71,9 +72,9 @@ const comparison: { label: string; web: string; app: string; ads: string }[] = [
   },
   {
     label: "How pricing works",
-    web: "Quoted per project after the scope is agreed",
-    app: "Quoted per project after the scope is agreed; store fees are paid directly to Apple and Google",
-    ads: "Management fee agreed in writing; ad spend is paid directly to Google or Meta",
+    web: `${priceFrom("web-development") ?? "Quoted per project"}; exact price quoted in writing after the scope is agreed`,
+    app: `${priceFrom("app-development") ?? "Quoted per project"}; exact price quoted after the scope is agreed; store fees are paid directly to Apple and Google`,
+    ads: `Management ${(priceFrom("digital-marketing") ?? "fee agreed in writing").replace(/^From/, "from")}; ad spend is paid directly to Google or Meta`,
   },
 ];
 

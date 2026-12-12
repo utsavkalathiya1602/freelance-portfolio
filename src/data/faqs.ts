@@ -32,7 +32,7 @@ export const generalServiceFaqs: FAQ[] = [
   {
     question: "How is pricing decided?",
     answer:
-      "Website and app projects are quoted per project once the scope is clear. Digital marketing is agreed based on the channels, the setup work and how often campaigns need to be reviewed. You get the price in writing before any work starts.",
+      "Websites start from ₹12,000 and apps from ₹60,000; the exact price is quoted per project once the scope is clear. Digital marketing management starts from ₹5,000 a month, depending on the channels, the setup work and how often campaigns need to be reviewed. You get the price in writing before any work starts.",
   },
   {
     question: "Which technologies do you use?",
@@ -51,7 +51,7 @@ export const homeFaqs: FAQ[] = [
   {
     question: "How much does a website cost?",
     answer:
-      "It depends on the number of pages, the features and whether your content is ready. A focused landing page costs less than a multi-page site with bookings or logins. After a short discussion I send a written quote, so you know the full price before any work starts.",
+      "Business websites start from ₹12,000. The final price depends on the number of pages, the features and whether your content is ready: a focused landing page costs less than a multi-page site with bookings or logins. After a short discussion I send a written quote, so you know the full price before any work starts.",
   },
   {
     question: "How long does a website project take?",
@@ -147,7 +147,7 @@ export const webFaqs: FAQ[] = [
   {
     question: "How much does a business website cost in Surat?",
     answer:
-      "Website cost depends on what the site needs to do — the number of pages, features, integrations and whether content is ready. A straightforward business landing page costs less than a multi-page site with a booking system or product catalogue. I give a written quote with a clear scope and price after a short discussion, so you know the cost before any work starts.",
+      "Business websites start from ₹12,000. The final cost depends on what the site needs to do — the number of pages, features, integrations and whether content is ready. A straightforward business landing page costs less than a multi-page site with a booking system or product catalogue. I give a written quote with a clear scope and price after a short discussion, so you know the cost before any work starts.",
   },
   {
     question: "How long does it take to build a business website?",
@@ -208,7 +208,7 @@ export const marketingFaqs: FAQ[] = [
   {
     question: "What budget do I need for ads?",
     answer:
-      "There's no single right number. It depends on your market, competition and goals. We'll agree a starting budget you're comfortable with. Ad spend is paid directly to Google or Meta from your own account and is separate from my management fee.",
+      "There's no single right number. It depends on your market, competition and goals. We'll agree a starting budget you're comfortable with. Ad spend is paid directly to Google or Meta from your own account and is separate from my management fee, which starts from ₹5,000 a month.",
   },
   {
     question: "Do I need a website before running ads?",
@@ -251,7 +251,7 @@ export const appFaqs: FAQ[] = [
   {
     question: "How much does a mobile app cost?",
     answer:
-      "It depends on the number of screens, the features, whether you need a backend with user accounts, and any integrations such as payments or maps. After a short discussion I send a written quote with a clear scope and price, so you know the cost before work starts.",
+      "Simple apps start from ₹60,000. The final price depends on the number of screens, the features, whether you need a backend with user accounts, and any integrations such as payments or maps. After a short discussion I send a written quote with a clear scope and price, so you know the cost before work starts.",
   },
   {
     question: "Do I need a website as well as an app?",

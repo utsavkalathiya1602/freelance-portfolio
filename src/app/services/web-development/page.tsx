@@ -11,6 +11,7 @@ import { ProcessSteps } from "@/components/ui/ProcessSteps";
 import { ServiceHero } from "@/components/services/ServiceHero";
 import { OfferingGrid } from "@/components/services/OfferingGrid";
 import { FAQSection } from "@/components/services/FAQSection";
+import { Testimonials } from "@/components/home/Testimonials";
 import { WebsiteIllustration } from "@/components/services/Illustrations";
 import { ProjectShowcaseList } from "@/components/projects/ProjectShowcaseList";
 import { ContactCTA } from "@/components/home/ContactCTA";
@@ -133,6 +134,7 @@ export default function WebDevelopmentPage() {
         </Section>
       ) : null}
 
+      <Testimonials service="web-development" />
       <FAQSection faqs={webFaqs} />
       <ContactCTA heading="Ready to plan your website?" whatsappMessage={whatsappMessages.webDevelopment} />
     </>

@@ -35,6 +35,10 @@ export function SiteSchema() {
     sameAs: [
       siteConfig.social.linkedin,
       siteConfig.social.github,
+      siteConfig.social.googleBusiness,
+      siteConfig.social.upwork,
+      siteConfig.social.fiverr,
+      siteConfig.social.instagram,
     ].filter(Boolean),
     knowsAbout: [
       "React.js",

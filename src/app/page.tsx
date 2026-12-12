@@ -5,6 +5,8 @@ import { ServicesSection } from "@/components/home/ServicesSection";
 import { FeaturedProjects } from "@/components/home/FeaturedProjects";
 import { ProcessSection } from "@/components/home/ProcessSection";
 import { AboutPreview } from "@/components/home/AboutPreview";
+import { Testimonials } from "@/components/home/Testimonials";
+import { ProofStrip } from "@/components/home/ProofStrip";
 import { ContactCTA } from "@/components/home/ContactCTA";
 import { HomePageSchema } from "@/components/schema/HomePageSchema";
 import { FAQSection } from "@/components/services/FAQSection";
@@ -34,8 +36,10 @@ export default function HomePage() {
     <>
       <HomePageSchema />
       <Hero />
+      <ProofStrip />
       <ServicesSection />
       <FeaturedProjects />
+      <Testimonials />
       <ProcessSection />
       <AboutPreview />
       <FAQSection faqs={homeFaqs} description="Quick answers before you get in touch." />

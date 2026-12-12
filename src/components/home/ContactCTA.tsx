@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowUpRight, Mail, MessageCircle } from "lucide-react";
 import { mailtoHref, siteConfig, whatsappHref } from "@/config/site";
 import { whatsappMessages } from "@/lib/whatsapp";
@@ -50,12 +51,21 @@ export function ContactCTA({
               ) : null}
             </div>
           </div>
-          <p className="relative mt-10 border-t border-ink/15 pt-5 text-sm text-ink/70">
-            Prefer email? Write to{" "}
-            <a href={mailtoHref("Project enquiry")} className="font-semibold text-ink underline underline-offset-4">
-              {siteConfig.contact.email}
-            </a>
-          </p>
+          <div className="relative mt-10 flex flex-col gap-3 border-t border-ink/15 pt-5 text-sm text-ink/70 sm:flex-row sm:items-center sm:justify-between">
+            <p>
+              <span className="font-semibold text-ink">Not ready yet?</span> Get a{" "}
+              <Link href="/contact?type=review" className="font-semibold text-ink underline underline-offset-4">
+                free website review
+              </Link>{" "}
+              with 3 practical fixes, no obligation.
+            </p>
+            <p>
+              Or email{" "}
+              <a href={mailtoHref("Project enquiry")} className="font-semibold text-ink underline underline-offset-4">
+                {siteConfig.contact.email}
+              </a>
+            </p>
+          </div>
         </div>
       </Container>
     </section>

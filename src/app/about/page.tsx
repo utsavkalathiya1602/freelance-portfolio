@@ -14,6 +14,7 @@ import { FAQSection } from "@/components/services/FAQSection";
 import { aboutFaqs } from "@/data/faqs";
 import { BreadcrumbSchema } from "@/components/schema/BreadcrumbSchema";
 import { ProfilePageSchema } from "@/components/schema/ProfilePageSchema";
+import { Testimonials } from "@/components/home/Testimonials";
 
 const title = "About — Freelance Web Developer in Surat";
 const description =
@@ -241,6 +242,7 @@ export default function AboutPage() {
         </div>
       </Section>
 
+      <Testimonials />
       <FAQSection faqs={aboutFaqs} description="About who you'll be working with." />
       <ContactCTA />
     </>

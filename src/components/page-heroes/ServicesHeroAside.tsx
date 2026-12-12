@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Plus } from "lucide-react";
 import { services, type Service } from "@/data/services";
+import { priceFrom } from "@/data/pricing";
 
 const toneBg = { lime: "bg-lime", lavender: "bg-lavender", peach: "bg-peach" } as const;
 
@@ -45,7 +46,7 @@ function ServiceTile({ service }: { service: Service }) {
           </div>
           <div>
             <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-ink/60">Pricing</dt>
-            <dd className="text-ink">{info.pricing}</dd>
+            <dd className="text-ink">{priceFrom(service.slug) ?? info.pricing}</dd>
           </div>
         </dl>
       ) : null}

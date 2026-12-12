@@ -10,6 +10,7 @@ export const whatsappMessages = {
   appDevelopment: "Hi Utsav, I'm interested in a mobile app (iOS / Android) for my business.",
   digitalMarketing: "Hi Utsav, I'm interested in digital marketing (Google Ads / Meta Ads / SEO) for my business.",
   contact: "Hi Utsav, I'd like to discuss a project.",
+  freeReview: "Hi Utsav, I'd like a free review of my website. My website is: ",
 } as const;
 
 export function whatsappMessageFor(pathname: string): string {

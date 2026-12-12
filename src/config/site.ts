@@ -35,6 +35,11 @@ export const siteConfig = {
   social: {
     linkedin: "https://www.linkedin.com/in/utsavkalathiya1602/",
     github: "https://github.com/utsavkalathiya1602",
+    /** Add once created. Each appears in the footer and in Google's structured data. */
+    googleBusiness: "",
+    upwork: "",
+    fiverr: "",
+    instagram: "",
   },
 
   nav: [

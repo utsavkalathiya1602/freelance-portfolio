@@ -5,6 +5,7 @@ import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/SectionHeading";
 import { services, type ServiceSlug } from "@/data/services";
+import { priceFrom, startingPrices } from "@/data/pricing";
 
 type ServiceHeroProps = {
   eyebrow: string;
@@ -101,6 +102,12 @@ export function ServiceHero({
                 </Button>
               ) : null}
             </div>
+            {priceFrom(current) ? (
+              <p className="mt-6 text-sm text-muted">
+                <span className="mr-2 inline-flex rounded-full bg-lime px-3 py-1 font-semibold text-ink">{priceFrom(current)}</span>
+                for {startingPrices[current].example} · fixed written quote before work starts
+              </p>
+            ) : null}
           </div>
           <div>{aside}</div>
         </div>

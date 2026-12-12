@@ -17,6 +17,7 @@ import { ProcessSteps } from "@/components/ui/ProcessSteps";
 import { ServiceHero } from "@/components/services/ServiceHero";
 import { OfferingGrid } from "@/components/services/OfferingGrid";
 import { FAQSection } from "@/components/services/FAQSection";
+import { Testimonials } from "@/components/home/Testimonials";
 import { MarketingChannels, MarketingChannelsAside } from "@/components/services/MarketingChannels";
 import { ProjectGrid } from "@/components/projects/ProjectGrid";
 import { ContactCTA } from "@/components/home/ContactCTA";
@@ -181,6 +182,7 @@ export default function DigitalMarketingPage() {
         </Section>
       ) : null}
 
+      <Testimonials service="digital-marketing" />
       <FAQSection faqs={marketingFaqs} />
       <ContactCTA
         whatsappMessage={whatsappMessages.digitalMarketing}

@@ -1,8 +1,10 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { CheckCircle2, Mail, MessageCircle, Send } from "lucide-react";
 import { mailtoHref, siteConfig, whatsappHref } from "@/config/site";
+
+const FREE_REVIEW = "Free website review";
 
 const projectTypes = [
   "Business website",
@@ -14,6 +16,7 @@ const projectTypes = [
   "Meta Ads (Facebook / Instagram)",
   "SEO / Google Business Profile",
   "Website + Digital Marketing",
+  FREE_REVIEW,
   "Something else",
 ];
 
@@ -69,6 +72,17 @@ function enquiryText(enquiry: Enquiry): string {
 
 export function ContactForm() {
   const [status, setStatus] = useState<Status>({ state: "idle" });
+  const formRef = useRef<HTMLFormElement>(null);
+
+  // /contact?type=review pre-selects the free website review option.
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("type") !== "review") return;
+    const form = formRef.current;
+    const radio = form?.querySelector<HTMLInputElement>(`input[name="projectType"][value="${FREE_REVIEW}"]`);
+    if (radio) radio.checked = true;
+    const message = form?.querySelector<HTMLTextAreaElement>("#message");
+    if (message && !message.value) message.value = "Please review my website: ";
+  }, []);
   const whatsappAvailable = whatsappHref() !== null;
   const directSend = WEB3FORMS_KEY.length > 0;
 
@@ -153,7 +167,7 @@ export function ContactForm() {
   const sending = status.state === "sending";
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6" aria-describedby="form-note">
+    <form ref={formRef} onSubmit={handleSubmit} className="space-y-6" aria-describedby="form-note">
       {/* Honeypot for spam bots — hidden from people and assistive technology. */}
       <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
 
