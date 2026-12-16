@@ -34,6 +34,9 @@ const SEARCH_AND_USER_AGENTS = [
   "Perplexity-User",
   // Apple: Siri, Spotlight and Safari search (training is opted out via Applebot-Extended below)
   "Applebot",
+  // Google: Gemini apps grounding and citations (also permits Gemini training; allowed on
+  // 16 December 2026 by the site owner's choice, so Gemini can read and cite the site)
+  "Google-Extended",
   // Meta: Meta AI search citations, and fetches a user asks for
   "Meta-WebIndexer",
   "Meta-ExternalFetcher",
@@ -49,7 +52,6 @@ const SEARCH_AND_USER_AGENTS = [
 const TRAINING_AGENTS = [
   "GPTBot", // OpenAI model training
   "ClaudeBot", // Anthropic model training
-  "Google-Extended", // control token: Gemini training and grounding; doesn't affect Google Search
   "Applebot-Extended", // control token: Apple model training; doesn't affect Apple search
   "Meta-ExternalAgent", // Meta model training (Meta-WebIndexer handles AI search)
   "Amazonbot", // may be used to train Amazon models (Amzn-SearchBot handles search)
