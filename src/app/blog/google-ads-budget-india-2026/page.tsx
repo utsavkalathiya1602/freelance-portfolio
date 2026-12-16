@@ -16,6 +16,8 @@ export const metadata: Metadata = pageMetadata({
   path: `/blog/${slug}`,
   article: post,
   keywords: [
+    "minimum budget for Google Ads in India",
+    "Google Ads minimum budget India",
     "Google Ads cost India 2026",
     "Google Ads budget India small business",
     "cost per click India Google Ads",
@@ -87,6 +89,11 @@ export default function Article() {
       <ArticleToC items={toc} />
 
       <h2 id="quick-answer">Quick answer</h2>
+      <p>
+        <strong>Google Ads has no official minimum budget in India</strong>: you set your own daily budget. In
+        practice, budgets under about <strong>₹5,000 a month</strong> rarely buy enough clicks to learn what
+        works, so treat that as the realistic minimum for a small local campaign.
+      </p>
       <p>
         There is no single correct Google Ads budget. A sensible starting point for most Indian small
         businesses is <strong>₹15,000–₹30,000 per month in ad spend</strong>, plus a management fee if

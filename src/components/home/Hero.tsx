@@ -39,7 +39,7 @@ export function Hero() {
             </Button>
           </div>
           <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
-            {["Clear written scope", "Responsive by default", "Direct communication"].map((item) => (
+            {["Clear written scope", "Responsive by default", "Clients in India & worldwide"].map((item) => (
               <li key={item} className="inline-flex items-center gap-2">
                 <Check aria-hidden="true" className="h-4 w-4 text-ink" />
                 {item}

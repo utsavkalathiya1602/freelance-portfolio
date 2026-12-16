@@ -34,6 +34,11 @@ export function ServiceSchema({
       { "@type": "Place", name: "Katargam, Surat" },
       { "@type": "Place", name: "Adajan, Surat" },
       { "@type": "Country", name: "India" },
+      { "@type": "Country", name: "United States" },
+      { "@type": "Country", name: "United Kingdom" },
+      { "@type": "Country", name: "Canada" },
+      { "@type": "Country", name: "Australia" },
+      { "@type": "Country", name: "United Arab Emirates" },
     ],
   };
 

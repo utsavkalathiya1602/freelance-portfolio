@@ -81,6 +81,11 @@ export function SiteSchema() {
         areaServed: [
           { "@type": "City", name: "Surat" },
           { "@type": "Country", name: "India" },
+          { "@type": "Country", name: "United States" },
+          { "@type": "Country", name: "United Kingdom" },
+          { "@type": "Country", name: "Canada" },
+          { "@type": "Country", name: "Australia" },
+          { "@type": "Country", name: "United Arab Emirates" },
         ],
       },
       {
@@ -94,6 +99,11 @@ export function SiteSchema() {
         areaServed: [
           { "@type": "City", name: "Surat" },
           { "@type": "Country", name: "India" },
+          { "@type": "Country", name: "United States" },
+          { "@type": "Country", name: "United Kingdom" },
+          { "@type": "Country", name: "Canada" },
+          { "@type": "Country", name: "Australia" },
+          { "@type": "Country", name: "United Arab Emirates" },
         ],
       },
       {
@@ -107,6 +117,11 @@ export function SiteSchema() {
         areaServed: [
           { "@type": "City", name: "Surat" },
           { "@type": "Country", name: "India" },
+          { "@type": "Country", name: "United States" },
+          { "@type": "Country", name: "United Kingdom" },
+          { "@type": "Country", name: "Canada" },
+          { "@type": "Country", name: "Australia" },
+          { "@type": "Country", name: "United Arab Emirates" },
         ],
       },
     ],

@@ -15,6 +15,9 @@ export const metadata: Metadata = pageMetadata({
   path: `/blog/${slug}`,
   article: post,
   keywords: [
+    "AI IDE or terminal coding agent",
+    "AI IDE vs terminal coding agent",
+    "Cursor vs Claude Code terminal agent",
     "AI coding agents vs traditional IDE",
     "AI agent vs VS Code",
     "agentic coding tools 2026",
@@ -27,6 +30,7 @@ export const metadata: Metadata = pageMetadata({
 
 const toc = [
   { id: "quick-answer", label: "Quick answer" },
+  { id: "ai-ide-or-terminal", label: "AI IDE or terminal coding agent: how to decide" },
   { id: "what-traditional-ide-does", label: "What a traditional IDE does" },
   { id: "what-ai-agents-do", label: "What AI coding agents do" },
   { id: "comparison", label: "Side-by-side comparison" },
@@ -102,6 +106,40 @@ export default function Article() {
         where subtle errors are costly. The most productive developers in 2026 use both — an agent
         for the 60% of work that is well-defined, and direct control for the 40% that requires careful
         thought.
+      </p>
+
+      <h2 id="ai-ide-or-terminal">AI IDE or terminal coding agent: how to decide</h2>
+      <p>
+        An <strong>AI IDE</strong> (such as Cursor or VS Code with Copilot) keeps AI inside your editor: you see
+        every suggestion and diff as you work. A <strong>terminal coding agent</strong> (such as Claude Code)
+        takes a task, works across many files, runs commands and tests, and reports back. Ask these questions:
+      </p>
+      <ul>
+        <li>
+          <strong>How big is the task?</strong> Small edits and code you want to shape line by line suit an AI IDE.
+          Multi-file changes, migrations and repetitive refactors suit a terminal agent.
+        </li>
+        <li>
+          <strong>How clear is the goal?</strong> If you can describe “done” precisely, with tests to prove it, a
+          terminal agent works well. If you are still exploring the design, stay in the IDE.
+        </li>
+        <li>
+          <strong>How will you review it?</strong> In an IDE you review as you go. With a terminal agent you review
+          the finished diff, so keep tasks small enough to read properly.
+        </li>
+        <li>
+          <strong>What can it touch?</strong> Terminal agents can run commands. Limit permissions, work on a branch
+          and keep secrets out of reach.
+        </li>
+        <li>
+          <strong>Do you work in the terminal already?</strong> Developers who live in the terminal, use SSH or run
+          scripted workflows usually find terminal agents more natural.
+        </li>
+      </ul>
+      <p>
+        Many developers use both: the terminal agent for well-defined chunks of work, the AI IDE to review, adjust
+        and finish. For a tool-by-tool comparison, see{" "}
+        <Link href="/blog/claude-code-vs-cursor-vs-copilot">Claude Code vs Cursor vs Copilot</Link>.
       </p>
 
       <h2 id="what-traditional-ide-does">What a traditional IDE does</h2>

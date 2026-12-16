@@ -137,6 +137,10 @@ export default function Article() {
                 </Link>
                 .
               </p>
+      <p>
+        Next, read <Link href="/blog/questions-to-ask-web-developer">15 questions to ask a web developer</Link>, or see{" "}
+        <Link href="/hire-web-developer-india">how I work with clients in India and abroad</Link>.
+      </p>
     </ArticleLayout>
   );
 }

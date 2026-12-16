@@ -324,6 +324,10 @@ export default function Article() {
         . To see what I’ve built, visit my <Link href="/work">work page</Link> or my{" "}
         <Link href="/services/web-development">web development service</Link>.
       </p>
+      <p>
+        See how I work with <Link href="/hire-web-developer-india">clients outside India</Link>, and{" "}
+        <Link href="/blog/freelance-web-developer-rates-india">typical developer rates in USD</Link>.
+      </p>
     </ArticleLayout>
   );
 }

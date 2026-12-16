@@ -30,6 +30,7 @@ const footerLinks = [
       { label: "App Development", href: "/services/app-development" },
       { label: "Digital Marketing", href: "/services/digital-marketing" },
       { label: "All services", href: "/services" },
+      { label: "Clients outside India", href: "/hire-web-developer-india" },
     ],
   },
 ];

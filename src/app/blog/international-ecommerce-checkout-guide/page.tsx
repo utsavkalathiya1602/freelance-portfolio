@@ -16,6 +16,8 @@ export const metadata: Metadata = pageMetadata({
   path: `/blog/${slug}`,
   article: post,
   keywords: [
+    "international checkout solutions",
+    "international checkout",
     "international ecommerce checkout",
     "cross border ecommerce checkout",
     "multi currency checkout",
@@ -402,6 +404,10 @@ export default function Article() {
           stablecoin payments vs traditional bank transfers
         </Link>
         .
+      </p>
+      <p>
+        Choosing a gateway? See{" "}
+        <Link href="/blog/accept-international-payments-website">how to accept international payments on your website</Link>.
       </p>
     </ArticleLayout>
   );

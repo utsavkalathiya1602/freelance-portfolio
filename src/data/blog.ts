@@ -239,10 +239,11 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "google-ads-budget-india-2026",
-    title: "Google Ads Budget in India (2026): How Much Should a Small Business Spend?",
+    title: "Minimum Budget for Google Ads in India (2026): How Much to Spend",
     description:
-      "How to work out a sensible Google Ads budget for your Indian business in 2026 — ad spend vs management fees, cost per click, and a free lead-cost calculator.",
+      "The minimum budget for Google Ads in India, a sensible starting budget for small businesses, ad spend vs management fees, and a lead-cost calculator.",
     publishedAt: "2026-10-21",
+    updatedAt: "2026-12-16",
     tag: "Digital Marketing",
     readingMinutes: 5,
   },
@@ -523,10 +524,11 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "ai-coding-agents-vs-traditional-ide",
-    title: "AI Coding Agents vs Traditional IDEs: What Developers Need to Know",
+    title: "AI IDE or Terminal Coding Agent? How to Decide (and When to Use Each)",
     description:
-      "A practical comparison of autonomous AI coding agents and traditional IDE-based development — multi-step changes, permissions, human oversight, cost, and when a standard editor is the better choice.",
+      "How to decide between an AI IDE and a terminal coding agent: task size, review, permissions and cost, plus how to combine agents with a traditional IDE.",
     publishedAt: "2026-10-25",
+    updatedAt: "2026-12-16",
     tag: "Web Development",
     readingMinutes: 8,
   },
@@ -633,10 +635,11 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "how-to-secure-ai-agents",
-    title: "How to Secure AI Agents That Can Access Your Files, Accounts, and Business Tools",
+    title: "AI Agent Security Best Practices: How to Secure AI Agents (Checklist)",
     description:
-      "What permissions AI agents need, how prompt injection works, how to sandbox agents, and a practical security checklist for developers and business owners.",
+      "AI agent security best practices: least-privilege permissions, prompt injection defence, sandboxing, human approval and a practical checklist.",
     publishedAt: "2026-11-16",
+    updatedAt: "2026-12-16",
     tag: "Business & Technology",
     readingMinutes: 10,
   },
@@ -795,10 +798,11 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "international-ecommerce-checkout-guide",
-    title: "International E-commerce Checkout: How to Sell to Customers in Different Countries",
+    title: "International Checkout Solutions: How to Sell to Customers in Other Countries",
     description:
-      "A complete guide to international e-commerce checkout: localized currencies, domestic payment rails, DDP tax calculations, and country-specific compliance.",
+      "International checkout solutions explained: local currencies, regional payment methods, duties (DDP vs DDU), address formats and compliance.",
     publishedAt: "2026-11-25",
+    updatedAt: "2026-12-16",
     tag: "E-Commerce",
     readingMinutes: 10,
   },
@@ -947,6 +951,52 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-12-11",
     tag: "Website Development",
     readingMinutes: 5,
+  },
+  // ── International clients ───────────────────────────────────────
+  {
+    slug: "freelance-web-developer-rates-india",
+    title: "Freelance Web Developer Rates in India (2027): Hourly and Project Costs in USD",
+    description:
+      "What freelance web developers in India charge in USD: hourly rates by experience, typical project prices, hidden costs and how to compare quotes.",
+    publishedAt: "2026-12-16",
+    tag: "Website Development",
+    readingMinutes: 6,
+  },
+  {
+    slug: "questions-to-ask-web-developer",
+    title: "15 Questions to Ask a Web Developer Before You Hire Them",
+    description:
+      "The questions to ask before hiring a web developer: experience, price, scope, ownership, communication and support, with a printable checklist.",
+    publishedAt: "2026-12-16",
+    tag: "Website Development",
+    readingMinutes: 6,
+  },
+  {
+    slug: "fixed-price-vs-hourly-web-development",
+    title: "Fixed Price vs Hourly: How to Pay for Web Development",
+    description:
+      "Fixed price, hourly or retainer? When each works for web projects, how to structure milestone payments and how to protect yourself either way.",
+    publishedAt: "2026-12-16",
+    tag: "Website Development",
+    readingMinutes: 5,
+  },
+  {
+    slug: "outsource-app-development-india",
+    title: "Outsourcing App Development to India: Costs, Risks and How to Do It Right",
+    description:
+      "How to outsource app development to India safely: freelancer vs agency, typical costs in USD, real risks and a step-by-step process.",
+    publishedAt: "2026-12-16",
+    tag: "App Development",
+    readingMinutes: 6,
+  },
+  {
+    slug: "accept-international-payments-website",
+    title: "How to Accept International Payments on Your Website (Stripe, PayPal, Razorpay)",
+    description:
+      "How to accept international payments on a website: Stripe, PayPal and Razorpay compared, Stripe in India, multi-currency checkout and taxes.",
+    publishedAt: "2026-12-16",
+    tag: "E-Commerce",
+    readingMinutes: 6,
   },
 ];
 

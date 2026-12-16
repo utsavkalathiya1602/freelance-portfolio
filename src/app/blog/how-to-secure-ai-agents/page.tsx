@@ -15,6 +15,7 @@ export const metadata: Metadata = pageMetadata({
   path: `/blog/${slug}`,
   article: post,
   keywords: [
+    "AI agent security best practices",
     "AI agent security",
     "prompt injection prevention",
     "AI agent permissions",
@@ -421,7 +422,7 @@ export default function Article() {
         recover trust after an incident.
       </p>
 
-      <h2 id="secure-agent-checklist">Secure agent checklist</h2>
+      <h2 id="secure-agent-checklist">AI agent security best practices checklist</h2>
       <p>
         Use this checklist when evaluating an existing AI agent deployment or designing a new one.
         Not every item will apply to every situation, but each represents a control that is worth

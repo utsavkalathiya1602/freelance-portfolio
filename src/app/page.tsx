@@ -13,13 +13,15 @@ import { FAQSection } from "@/components/services/FAQSection";
 import { homeFaqs } from "@/data/faqs";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Freelance Web Developer in Surat | Utsav Kalathiya",
+  title: "Freelance Web Developer in Surat, India | Utsav Kalathiya",
   description:
-    "Freelance web developer and digital marketer in Surat. Business websites, landing pages and web apps, plus Google Ads, Meta Ads and SEO for local businesses.",
+    "Freelance web developer in Surat, India, working with clients worldwide: business websites, web and mobile apps, plus Google Ads, Meta Ads and SEO.",
   path: "/",
-  overrideTitle: "Freelance Web Developer in Surat | Utsav Kalathiya",
+  overrideTitle: "Freelance Web Developer in Surat, India | Utsav Kalathiya",
   keywords: [
     "freelance web developer Surat",
+    "freelance web developer India",
+    "hire web developer India",
     "hire freelance web developer Surat",
     "MERN stack developer for hire",
     "React.js developer Surat",

@@ -13,6 +13,13 @@ export const startingPrices: Record<ServiceSlug, { price: string; unit?: string;
   "digital-marketing": { price: "₹5,000", unit: "/ month", example: "Google Ads management" },
 };
 
+/** Starting prices for clients outside India, shown on /hire-web-developer-india. Empty hides them. */
+export const startingPricesUsd: Record<ServiceSlug, string> = {
+  "web-development": "US$250",
+  "app-development": "US$900",
+  "digital-marketing": "US$100 / month",
+};
+
 /** e.g. "From ₹15,000" — or null when no starting price is set. */
 export function priceFrom(slug: ServiceSlug): string | null {
   const entry = startingPrices[slug];
