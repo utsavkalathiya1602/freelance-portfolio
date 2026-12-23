@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   const isApp = item.kind === "website" && item.platform === "app";
   const title =
     item.kind === "website"
-      ? `${item.title} — ${isApp ? "Android App" : item.team ? "Product" : "Website"} Case Study`
+      ? `${item.title} — ${isApp ? (item.appStoreUrl ? "Android & iOS App" : "Android App") : item.team ? "Product" : "Website"} Case Study`
       : item.campaignType.toLowerCase().includes("meta") ||
           item.campaignType.toLowerCase().includes("facebook") ||
           item.campaignType.toLowerCase().includes("instagram")
@@ -51,6 +51,7 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
         "mobile app development case study India",
         "Google Play app developer",
         "freelance app developer Surat",
+        ...(item.kind === "website" && item.appStoreUrl ? ["iOS app developer India", "App Store app developer", "Android and iOS app development"] : []),
       ]
     : item.kind === "website"
       ? [

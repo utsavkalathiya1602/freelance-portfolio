@@ -176,7 +176,9 @@ export function WebsiteCaseStudy({ project }: { project: WebsiteProject }) {
             </h2>
             <p className="mt-3 max-w-xl text-white/70">
               {isApp
-                ? `The best way to judge an app is to use it. Install ${project.title} from Google Play on an Android phone.`
+                ? project.appStoreUrl
+                  ? `The best way to judge an app is to use it. Install ${project.title} from Google Play or the App Store.`
+                  : `The best way to judge an app is to use it. Install ${project.title} from Google Play on an Android phone.`
                 : `The best way to judge a website is to use it. Open ${project.title} on your phone or desktop.`}
             </p>
           </div>
@@ -185,6 +187,12 @@ export function WebsiteCaseStudy({ project }: { project: WebsiteProject }) {
               {isApp ? "Get it on Google Play" : "Visit live website"}
               <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
             </Button>
+            {project.appStoreUrl ? (
+              <Button href={project.appStoreUrl} external variant="light" size="lg">
+                Download on the App Store
+                <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+              </Button>
+            ) : null}
             {project.sourceUrl ? (
               <Button href={project.sourceUrl} external variant="light" size="lg">
                 View source code

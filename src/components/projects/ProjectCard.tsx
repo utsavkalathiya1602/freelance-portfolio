@@ -74,6 +74,18 @@ export function ProjectCard({ item, headingLevel: Heading = "h3" }: ProjectCardP
                   (opens {item.title} {item.platform === "app" ? "on Google Play " : ""}in a new tab)
                 </span>
               </a>
+            ) : null}
+            {item.kind === "website" && item.appStoreUrl ? (
+              <a
+                href={item.appStoreUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-sm font-medium text-muted transition-colors duration-150 hover:text-ink"
+              >
+                App Store
+                <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+                <span className="sr-only">(opens {item.title} on the App Store in a new tab)</span>
+              </a>
             ) : item.kind === "ads-client" && item.profileUrl ? (
               <a
                 href={item.profileUrl}

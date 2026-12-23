@@ -81,6 +81,8 @@ export type WebsiteProject = BaseWork & {
   /** First desktop screenshot is used as the cover image. */
   screenshots: ProjectScreenshot[];
   liveUrl: string;
+  /** Apple App Store listing, for apps that are also on iOS. */
+  appStoreUrl?: string;
   sourceUrl?: string;
 };
 

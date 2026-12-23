@@ -46,10 +46,14 @@ export function CaseStudySchema({ item }: { item: WorkItem }) {
           "@id": `${url}/#app`,
           name: item.title,
           description: item.overview,
-          operatingSystem: "Android",
-          applicationCategory: item.industry.startsWith("Healthcare") ? "MedicalApplication" : "UtilitiesApplication",
+          operatingSystem: item.appStoreUrl ? "Android, iOS" : "Android",
+          applicationCategory: item.industry.startsWith("Healthcare")
+            ? "MedicalApplication"
+            : item.industry.startsWith("Business networking")
+              ? "SocialNetworkingApplication"
+              : "UtilitiesApplication",
           installUrl: item.liveUrl,
-          sameAs: item.liveUrl,
+          sameAs: item.appStoreUrl ? [item.liveUrl, item.appStoreUrl] : item.liveUrl,
           publisher: { "@type": "Organization", name: item.businessName },
           contributor: personRef,
           offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },

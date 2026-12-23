@@ -109,7 +109,7 @@ export const workFaqs: FAQ[] = [
   {
     question: "Are these real projects?",
     answer:
-      "Yes — every project is real work I did, and each case study explains my exact role. ClinicQueue is a product I work on as part of its development team, the ClinicQ and Prompt Trend Android apps were built by a team I worked in, Devam Event Studio's website was built for a family business, EasyRentals is my own full-stack project, and the dental clinic and hotel sites are demos built with Lovable. In digital marketing, I currently manage Google Ads for Jio Store Ved Road and previously managed Meta Ads for Devam Event Studio.",
+      "Yes — every project is real work I did, and each case study explains my exact role. ClinicQueue is a product I work on as part of its development team, the ClinicQ and Prompt Trend Android apps were built by a team I worked in, the inBond app for Android and iOS was built by me and one other developer, Devam Event Studio's website was built for a family business, EasyRentals is my own full-stack project, and the dental clinic and hotel sites are demos built with Lovable. In digital marketing, I currently manage Google Ads for Jio Store Ved Road and previously managed Meta Ads for Devam Event Studio.",
   },
   {
     question: "Why aren't ad results or client numbers shown?",
@@ -246,7 +246,7 @@ export const appFaqs: FAQ[] = [
   {
     question: "Have you published apps on Google Play and the App Store?",
     answer:
-      "Yes. I've taken apps through both Google Play and App Store submission. Two apps I've worked on, Prompt Trend and ClinicQ, are live on Google Play, and the links are on this page.",
+      "Yes. I've taken apps through both Google Play and App Store submission. Three apps I've worked on are live: inBond on both Google Play and the App Store, and Prompt Trend and ClinicQ on Google Play. The links are on this page.",
   },
   {
     question: "How much does a mobile app cost?",

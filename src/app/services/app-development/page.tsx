@@ -130,7 +130,7 @@ export default function AppDevelopmentPage() {
           eyebrow="Related work"
           id="apps-heading"
           title="Apps I've worked on."
-          description="Both are live on Google Play, published by Elpiora Technology. Read what each app does, or install it and try it yourself."
+          description="All three are live, published by Elpiora Technology: inBond on Google Play and the App Store, ClinicQ and Prompt Trend on Google Play. Read what each app does, or install it and try it yourself."
         />
         <ul className="mt-12 grid gap-6 md:grid-cols-2 lg:gap-8">
           {appProjects.map((app) => (

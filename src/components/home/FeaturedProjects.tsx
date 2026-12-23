@@ -32,7 +32,7 @@ export function FeaturedProjects() {
       </div>
       {apps.length > 0 ? (
         <div className="mt-16">
-          <h3 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">Mobile apps on Google Play</h3>
+          <h3 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">Mobile apps on Google Play &amp; the App Store</h3>
           <ul className="mt-8 grid gap-6 md:grid-cols-2 lg:gap-8">
             {apps.map((app) => (
               <li key={app.slug}>

@@ -9,8 +9,8 @@ import { Container } from "@/components/ui/Container";
 const proof = [
   {
     icon: Smartphone,
-    value: "2 apps",
-    label: "worked on, live on Google Play",
+    value: "3 apps",
+    label: "worked on, live on Google Play & App Store",
     href: "/services/app-development#apps",
   },
   {

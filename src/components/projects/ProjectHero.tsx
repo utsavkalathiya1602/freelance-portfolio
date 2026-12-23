@@ -27,6 +27,7 @@ export function ProjectHero({ item }: { item: WorkItem }) {
   const liveLabel =
     item.kind === "ads-client" ? (item.profileLabel ?? "View business profile") : isApp ? "View on Google Play" : "Live demo";
   const sourceUrl = item.kind === "website" ? item.sourceUrl : undefined;
+  const appStoreUrl = item.kind === "website" ? item.appStoreUrl : undefined;
 
   return (
     <header className="border-b border-line">
@@ -44,7 +45,9 @@ export function ProjectHero({ item }: { item: WorkItem }) {
             <Eyebrow>
               {item.kind === "website"
                 ? isApp
-                  ? "Mobile app project"
+                  ? appStoreUrl
+                    ? "Android & iOS app project"
+                    : "Mobile app project"
                   : "Website project"
                 : `Digital marketing · ${item.status === "Active" ? "Active client" : "Past client work"}`}
             </Eyebrow>
@@ -57,6 +60,12 @@ export function ProjectHero({ item }: { item: WorkItem }) {
                 {liveUrl ? (
                   <Button href={liveUrl} external>
                     {liveLabel}
+                    <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+                  </Button>
+                ) : null}
+                {appStoreUrl ? (
+                  <Button href={appStoreUrl} variant="outline" external>
+                    View on the App Store
                     <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
                   </Button>
                 ) : null}
