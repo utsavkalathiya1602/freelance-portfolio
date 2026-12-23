@@ -8,6 +8,7 @@ import { AboutPreview } from "@/components/home/AboutPreview";
 import { Testimonials } from "@/components/home/Testimonials";
 import { ProofStrip } from "@/components/home/ProofStrip";
 import { ContactCTA } from "@/components/home/ContactCTA";
+import { CalculatorPromo } from "@/components/home/CalculatorPromo";
 import { HomePageSchema } from "@/components/schema/HomePageSchema";
 import { FAQSection } from "@/components/services/FAQSection";
 import { homeFaqs } from "@/data/faqs";
@@ -40,6 +41,7 @@ export default function HomePage() {
       <Hero />
       <ProofStrip />
       <ServicesSection />
+      <CalculatorPromo />
       <FeaturedProjects />
       <Testimonials />
       <ProcessSection />

@@ -29,7 +29,7 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <div className="hidden md:block">
+          <div className="hidden lg:block">
             <Button href="/contact">
               Let&apos;s Talk
               <ArrowUpRight aria-hidden="true" className="h-4 w-4" />

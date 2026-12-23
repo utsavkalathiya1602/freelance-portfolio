@@ -105,7 +105,10 @@ export function ServiceHero({
             {priceFrom(current) ? (
               <p className="mt-6 text-sm text-muted">
                 <span className="mr-2 inline-flex rounded-full bg-lime px-3 py-1 font-semibold text-ink">{priceFrom(current)}</span>
-                for {startingPrices[current].example} · fixed written quote before work starts
+                for {startingPrices[current].example} · fixed written quote before work starts ·{" "}
+                <Link href="/website-cost-calculator" className="font-semibold text-ink underline underline-offset-4">
+                  Estimate your cost
+                </Link>
               </p>
             ) : null}
           </div>

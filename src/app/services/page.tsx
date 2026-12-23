@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/Button";
 import { ServiceCard } from "@/components/services/ServiceCard";
 import { FAQSection } from "@/components/services/FAQSection";
 import { ContactCTA } from "@/components/home/ContactCTA";
+import { CalculatorPromo } from "@/components/home/CalculatorPromo";
 import { ServicesHeroAside } from "@/components/page-heroes/ServicesHeroAside";
 import { BreadcrumbSchema } from "@/components/schema/BreadcrumbSchema";
 
@@ -214,6 +215,8 @@ export default function ServicesPage() {
           ))}
         </div>
       </Section>
+
+      <CalculatorPromo />
 
       <Section labelledBy="combined-heading">
         <div className="grid overflow-hidden rounded-[var(--radius-panel)] border border-ink/10 lg:grid-cols-[1fr_auto_1fr_1.2fr]">
