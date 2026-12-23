@@ -1086,7 +1086,17 @@ export function blogTopics(): { tag: string; count: number }[] {
 export function getRelatedPosts(slug: string, limit = 3): BlogPost[] {
   const current = getBlogPost(slug);
   const others = sortedBlogPosts().filter((p) => p.slug !== slug);
-  const sameTopic = others.filter((p) => p.tag === current?.tag);
+  // Same topic: the nearest articles by date on both sides (wrapping around), so every article
+  // is linked from its neighbours instead of only the newest ones being suggested everywhere.
+  const topicList = sortedBlogPosts().filter((p) => p.tag === current?.tag);
+  const index = topicList.findIndex((p) => p.slug === slug);
+  const sameTopic: BlogPost[] = [];
+  for (let step = 1; step < topicList.length && sameTopic.length < topicList.length - 1; step++) {
+    for (const offset of [step, -step]) {
+      const item = topicList[(index + offset + topicList.length) % topicList.length];
+      if (item.slug !== slug && !sameTopic.includes(item)) sameTopic.push(item);
+    }
+  }
   const coreRest = others.filter((p) => p.tag !== current?.tag && isCoreTopic(p.tag));
   // Articles outside the core topics are only suggested from their own topic.
   return [...sameTopic, ...coreRest].slice(0, limit);

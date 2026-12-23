@@ -27,7 +27,9 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
       : item.campaignType.toLowerCase().includes("meta") ||
           item.campaignType.toLowerCase().includes("facebook") ||
           item.campaignType.toLowerCase().includes("instagram")
-        ? `${item.title} — Meta Ads Case Study`
+        ? item.title.includes("Meta Ads")
+          ? `${item.title} Case Study`
+          : `${item.title} — Meta Ads Case Study`
         : `${item.title} — Google Ads Case Study`;
 
   const description = item.summary;

@@ -2,6 +2,23 @@ import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
 import type { BlogPost } from "@/data/blog";
 
+/** Google shows roughly 60 characters of a title and 160 of a description. */
+const TITLE_MAX = 60;
+const DESCRIPTION_MAX = 160;
+
+/**
+ * Shortens a meta description to fit search results: ends at the last full sentence that fits,
+ * or at a word boundary with an ellipsis. The visible text on the page is not changed.
+ */
+export function fitDescription(text: string): string {
+  if (text.length <= DESCRIPTION_MAX) return text;
+  const cut = text.slice(0, DESCRIPTION_MAX);
+  const sentenceEnd = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("? "), cut.lastIndexOf("! "));
+  if (sentenceEnd >= 100) return cut.slice(0, sentenceEnd + 1);
+  const space = text.slice(0, DESCRIPTION_MAX - 1).lastIndexOf(" ");
+  return `${text.slice(0, space).replace(/[,;:—–-]+$/, "")}…`;
+}
+
 /**
  * Page metadata with canonical URL and Open Graph fields.
  *
@@ -31,11 +48,14 @@ export function pageMetadata({
   // When an override is provided, use it verbatim for the <title> tag and OG.
   // The root layout template is bypassed by returning an object as the title value.
   const resolvedTitle = overrideTitle ?? title;
-  const fullTitle = overrideTitle ? overrideTitle : `${title} | ${siteConfig.name}`;
+  // Long titles drop the "| Name" suffix so the keywords aren't cut off in search results.
+  const branded = `${title} | ${siteConfig.name}`;
+  const fullTitle = overrideTitle ?? (branded.length > TITLE_MAX ? title : branded);
+  const metaDescription = fitDescription(description);
 
   return {
-    title: overrideTitle ? { absolute: overrideTitle } : title,
-    description,
+    title: overrideTitle || branded.length > TITLE_MAX ? { absolute: fullTitle } : title,
+    description: metaDescription,
     ...(keywords && keywords.length > 0 ? { keywords } : {}),
     alternates: { canonical: path },
     openGraph: {
@@ -50,7 +70,7 @@ export function pageMetadata({
         : { type: "website" as const }),
       siteName: siteConfig.name,
       title: fullTitle,
-      description,
+      description: metaDescription,
       url: path,
       images: [
         {
@@ -64,7 +84,7 @@ export function pageMetadata({
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
-      description,
+      description: metaDescription,
       images: ["/opengraph-image"],
     },
   };
