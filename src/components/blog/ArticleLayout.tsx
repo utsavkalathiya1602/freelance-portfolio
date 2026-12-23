@@ -5,6 +5,7 @@ import { siteConfig } from "@/config/site";
 import { formatDate, getRelatedPosts, type BlogPost } from "@/data/blog";
 import { ArticleSchema } from "@/components/schema/ArticleSchema";
 import { ArticleBody } from "@/components/blog/ArticleBody";
+import { ShareButtons } from "@/components/blog/ShareButtons";
 import { Container } from "@/components/ui/Container";
 import { ContactCTA } from "@/components/home/ContactCTA";
 
@@ -86,6 +87,7 @@ export function ArticleLayout({ post, children, cta }: ArticleLayoutProps) {
         <div className="py-14 sm:py-20">
           <Container size="narrow">
             <ArticleBody>{children}</ArticleBody>
+            <ShareButtons url={url} title={post.title} />
 
             {/* Author box: links every article to the About page (who wrote it and why to trust it). */}
             <aside

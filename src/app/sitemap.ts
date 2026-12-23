@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/services/app-development`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${base}/services/digital-marketing`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${base}/hire-web-developer-india`, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${base}/website-cost-calculator`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/work`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/blog`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${base}/about`, changeFrequency: "yearly", priority: 0.7 },

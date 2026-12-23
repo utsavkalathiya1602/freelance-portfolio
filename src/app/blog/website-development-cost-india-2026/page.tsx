@@ -356,6 +356,9 @@ export default function Article() {
         Planning a mobile app as well? See the{" "}
         <Link href="/blog/app-development-cost-india-2026">mobile app development cost guide</Link>.
       </p>
+      <p>
+        Want a number for your own project? Try the <Link href="/website-cost-calculator">website and app cost calculator</Link>.
+      </p>
     </ArticleLayout>
   );
 }

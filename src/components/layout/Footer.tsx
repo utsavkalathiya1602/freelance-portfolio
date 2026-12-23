@@ -31,6 +31,7 @@ const footerLinks = [
       { label: "Digital Marketing", href: "/services/digital-marketing" },
       { label: "All services", href: "/services" },
       { label: "Clients outside India", href: "/hire-web-developer-india" },
+      { label: "Cost calculator", href: "/website-cost-calculator" },
     ],
   },
 ];

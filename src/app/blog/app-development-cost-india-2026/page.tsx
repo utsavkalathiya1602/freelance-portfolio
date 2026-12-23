@@ -240,6 +240,9 @@ export default function Article() {
         how I work, or read the step-by-step guide to{" "}
         <Link href="/blog/publish-app-google-play-app-store">publishing an app on Google Play and the App Store</Link>.
       </p>
+      <p>
+        Want a number for your own project? Try the <Link href="/website-cost-calculator">website and app cost calculator</Link>.
+      </p>
     </ArticleLayout>
   );
 }

@@ -117,6 +117,9 @@ export default function Article() {
         For the ongoing cost after launch, see the{" "}
         <Link href="/blog/website-maintenance-cost-india">website maintenance cost guide</Link>.
       </p>
+      <p>
+        Want a number for your own project? Try the <Link href="/website-cost-calculator">website and app cost calculator</Link>.
+      </p>
     </ArticleLayout>
   );
 }

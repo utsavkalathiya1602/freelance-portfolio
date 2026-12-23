@@ -13,6 +13,9 @@ export const metadata: Metadata = pageMetadata({
   path: `/blog/${slug}`,
   article: post,
   keywords: [
+    "google for business",
+    "get my business on Google",
+    "Google Business Profile setup",
     "Google Business Profile India",
     "set up Google My Business India",
     "Google Maps listing small business India",

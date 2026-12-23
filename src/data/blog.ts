@@ -63,10 +63,11 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "google-business-profile-guide-india",
-    title: "How to Set Up Google Business Profile for Your Business in India",
+    title: "Google for Business: How to Set Up Your Google Business Profile (Free Guide)",
     description:
-      "A step-by-step guide to creating and optimising your Google Business Profile so your business appears in Google Maps and local search results across India.",
+      "Get your business on Google Search and Maps for free: set up and optimise your Google Business Profile step by step, with tips to rank higher locally.",
     publishedAt: "2026-10-17",
+    updatedAt: "2026-12-23",
     tag: "SEO & AI Search",
     readingMinutes: 4,
   },
@@ -997,6 +998,52 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-12-16",
     tag: "E-Commerce",
     readingMinutes: 6,
+  },
+  // ── High-search beginner guides ─────────────────────────────────
+  {
+    slug: "web-developer-roadmap-2027",
+    title: "Web Developer Roadmap 2027: What to Learn, in Order (Beginner to Job-Ready)",
+    description:
+      "A step-by-step web developer roadmap for 2027: HTML, CSS, JavaScript, TypeScript, React, Next.js, Node.js, databases, deployment and AI tools.",
+    publishedAt: "2026-12-23",
+    tag: "Web Development",
+    readingMinutes: 8,
+  },
+  {
+    slug: "how-to-become-freelance-web-developer",
+    title: "How to Become a Freelance Web Developer in 2027 (and Get Your First Clients)",
+    description:
+      "How to become a freelance web developer: skills clients pay for, building a portfolio, packaging an offer, pricing, and finding your first clients.",
+    publishedAt: "2026-12-23",
+    tag: "Web Development",
+    readingMinutes: 7,
+  },
+  {
+    slug: "how-to-create-website-for-business",
+    title: "How to Create a Website for Your Business: Step-by-Step Guide (2027)",
+    description:
+      "How to create a website for your business in 6 steps: goal, domain, pages, content, builder or developer, and Google setup, with a launch checklist.",
+    publishedAt: "2026-12-23",
+    tag: "Website Development",
+    readingMinutes: 7,
+  },
+  {
+    slug: "buy-domain-and-hosting-india",
+    title: "How to Buy a Domain Name and Hosting in India: Beginner’s Guide",
+    description:
+      "How to buy a domain name and hosting in India: .in vs .com, prices and renewals, choosing hosting, business email and mistakes to avoid.",
+    publishedAt: "2026-12-23",
+    tag: "Website Development",
+    readingMinutes: 6,
+  },
+  {
+    slug: "seo-for-beginners-checklist",
+    title: "SEO for Beginners: 20-Step Checklist to Rank Your Website on Google",
+    description:
+      "A beginner-friendly SEO checklist: set up Search Console, optimise titles and content, improve speed and trust, and measure progress on Google.",
+    publishedAt: "2026-12-23",
+    tag: "SEO & AI Search",
+    readingMinutes: 7,
   },
 ];
 
