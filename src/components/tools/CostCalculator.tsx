@@ -30,7 +30,7 @@ type Project = {
 const projects: Project[] = [
   { id: "landing", label: "Landing page", hint: "One page for an ad or offer", base: 8000, included: 0, perExtra: 0, maxSize: 0, sizeLabel: "", weeks: 1, usdFloor: 150, builtIn: [] },
   { id: "website", label: "Business website", hint: "Home, services, about, contact", base: 12000, included: 5, perExtra: 1500, maxSize: 30, sizeLabel: "Pages", weeks: 2, usdFloor: 250, builtIn: [] },
-  { id: "store", label: "Online store", hint: "Products, cart and payments", base: 35000, included: 10, perExtra: 1000, maxSize: 60, sizeLabel: "Pages and categories", weeks: 4, usdFloor: 700, builtIn: ["payments", "admin"] },
+  { id: "store", label: "Online store", hint: "Custom-built, not Shopify", base: 35000, included: 10, perExtra: 1000, maxSize: 60, sizeLabel: "Pages and categories", weeks: 4, usdFloor: 700, builtIn: ["payments", "admin"] },
   { id: "webapp", label: "Web app", hint: "Dashboards, portals, SaaS", base: 60000, included: 8, perExtra: 4000, maxSize: 40, sizeLabel: "Screens", weeks: 6, usdFloor: 1200, builtIn: ["accounts"] },
   { id: "app", label: "Mobile app", hint: "iOS and Android (React Native)", base: 60000, included: 8, perExtra: 5000, maxSize: 40, sizeLabel: "Screens", weeks: 6, usdFloor: 900, builtIn: [] },
 ];

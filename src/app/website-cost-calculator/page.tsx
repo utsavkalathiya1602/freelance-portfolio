@@ -41,7 +41,7 @@ const faqs = [
   {
     question: "How much does a website cost in India?",
     answer:
-      "A simple landing page often starts around ₹8,000, a small business website around ₹12,000 to ₹30,000, and an online store from around ₹35,000. Web apps and mobile apps usually start from around ₹60,000. Use the calculator to see a range for your project.",
+      "A simple landing page often starts around ₹8,000, a small business website around ₹12,000 to ₹30,000, a Shopify store from ₹15,000, and a custom-built online store from around ₹35,000. Web apps and mobile apps usually start from around ₹60,000. Use the calculator to see a range for your project.",
   },
   {
     question: "How accurate is this calculator?",

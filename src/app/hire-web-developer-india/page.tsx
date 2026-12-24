@@ -89,7 +89,7 @@ const steps = [
 const faqs = [
   {
     question: "How much does it cost to hire a web developer in India?",
-    answer: `It depends on the project, but I quote a fixed price per project rather than an open hourly rate. As a guide, websites start from ${startingPricesUsd["web-development"]}, apps from ${startingPricesUsd["app-development"]} and marketing management from ${startingPricesUsd["digital-marketing"]}. You get a written quote in your currency before any work starts.`,
+    answer: `It depends on the project, but I quote a fixed price per project rather than an open hourly rate. As a guide, websites start from ${startingPricesUsd["web-development"]}, Shopify stores from ${startingPricesUsd["shopify-development"]}, apps from ${startingPricesUsd["app-development"]} and marketing management from ${startingPricesUsd["digital-marketing"]}. You get a written quote in your currency before any work starts.`,
   },
   {
     question: "How do I pay you from the US, UK or another country?",

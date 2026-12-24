@@ -32,7 +32,7 @@ export const generalServiceFaqs: FAQ[] = [
   {
     question: "How is pricing decided?",
     answer:
-      "Websites start from ₹12,000 and apps from ₹60,000, and Shopify stores are quoted individually; the exact price is given per project once the scope is clear. Digital marketing management starts from ₹5,000 a month, depending on the channels, the setup work and how often campaigns need to be reviewed. You get the price in writing before any work starts.",
+      "Websites start from ₹12,000, Shopify stores from ₹15,000 and apps from ₹60,000; the exact price is quoted per project once the scope is clear. Digital marketing management starts from ₹5,000 a month, depending on the channels, the setup work and how often campaigns need to be reviewed. You get the price in writing before any work starts.",
   },
   {
     question: "Which technologies do you use?",
@@ -246,7 +246,7 @@ export const shopifyFaqs: FAQ[] = [
   {
     question: "How much does a Shopify store cost?",
     answer:
-      "It depends on the theme, the number of custom sections and how much product setup you need, so I quote each store in writing before work starts. Shopify's own monthly plan, and any paid themes or apps, are separate and paid directly to Shopify.",
+      "Shopify stores start from ₹15,000 (US$300 for clients outside India). The final price depends on the theme, the number of custom sections and how much product setup you need, and you get it in writing before work starts. Shopify's own monthly plan, and any paid themes or apps, are separate and paid directly to Shopify.",
   },
   {
     question: "Who owns the store?",
