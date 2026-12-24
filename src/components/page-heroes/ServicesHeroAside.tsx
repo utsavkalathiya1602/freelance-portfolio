@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Plus } from "lucide-react";
 import { services, type Service, type ServiceSlug } from "@/data/services";
+import { PriceText } from "@/components/currency/PriceText";
 import { startingPrices } from "@/data/pricing";
 
 const toneBg = { lime: "bg-lime", lavender: "bg-lavender", peach: "bg-peach", sky: "bg-sky" } as const;
@@ -34,7 +35,9 @@ function ServiceTile({ service }: { service: Service }) {
       <span className="mt-auto pt-3 text-sm text-ink">
         {price ? (
           <>
-            From <span className="font-display text-lg font-bold tracking-[-0.02em]">{price}</span>
+            From <span className="font-display text-lg font-bold tracking-[-0.02em]">
+              <PriceText>{price}</PriceText>
+            </span>
             {unit ? " a month" : ""}
           </>
         ) : (

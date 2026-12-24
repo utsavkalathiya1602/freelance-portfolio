@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PriceText } from "@/components/currency/PriceText";
 import { priceFrom } from "@/data/pricing";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check, Code2, Megaphone, Minus, Plus } from "lucide-react";
@@ -187,15 +188,17 @@ export default function ServicesPage() {
                   <th scope="row" className="bg-ivory p-5 align-top text-sm font-semibold text-ink">
                     {row.label}
                   </th>
-                  <td className="p-5 align-top text-[0.95rem] leading-relaxed text-muted">{row.web}</td>
-                  <td className="border-l border-line p-5 align-top text-[0.95rem] leading-relaxed text-muted">
-                    {row.shopify}
+                  <td className="p-5 align-top text-[0.95rem] leading-relaxed text-muted">
+                    <PriceText>{row.web}</PriceText>
                   </td>
                   <td className="border-l border-line p-5 align-top text-[0.95rem] leading-relaxed text-muted">
-                    {row.app}
+                    <PriceText>{row.shopify}</PriceText>
                   </td>
                   <td className="border-l border-line p-5 align-top text-[0.95rem] leading-relaxed text-muted">
-                    {row.ads}
+                    <PriceText>{row.app}</PriceText>
+                  </td>
+                  <td className="border-l border-line p-5 align-top text-[0.95rem] leading-relaxed text-muted">
+                    <PriceText>{row.ads}</PriceText>
                   </td>
                 </tr>
               ))}
@@ -217,7 +220,9 @@ export default function ServicesPage() {
                 {comparison.map((row) => (
                   <div key={row.label} className="p-5">
                     <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">{row.label}</dt>
-                    <dd className="mt-1.5 text-[0.95rem] leading-relaxed text-ink">{row[column.key]}</dd>
+                    <dd className="mt-1.5 text-[0.95rem] leading-relaxed text-ink">
+                      <PriceText>{row[column.key]}</PriceText>
+                    </dd>
                   </div>
                 ))}
               </dl>

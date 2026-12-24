@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { siteConfig } from "@/config/site";
+import { currencyInitScript } from "@/lib/currency";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
@@ -147,8 +148,10 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={`${heading.variable} ${body.variable} antialiased`}>
+    <html lang="en-IN" className={`${heading.variable} ${body.variable} antialiased`} suppressHydrationWarning>
       <head>
+        {/* Sets the visitor's currency before anything is painted, so prices never flicker. */}
+        <script dangerouslySetInnerHTML={{ __html: currencyInitScript }} />
         {/* Preconnect to Cloudinary CDN so screenshot images start loading faster. */}
         <link rel="preconnect" href="https://res.cloudinary.com" />
       </head>

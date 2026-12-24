@@ -18,8 +18,10 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { whatsappHref } from "@/config/site";
+import type { Currency } from "@/lib/currency";
+import { CurrencySwitch } from "@/components/currency/CurrencySwitch";
+import { useCurrency } from "@/components/currency/useCurrency";
 
-type Currency = "INR" | "USD";
 type ProjectId = "landing" | "website" | "shopify" | "store" | "webapp" | "app";
 type FeatureId = "booking" | "cms" | "payments" | "accounts" | "admin" | "multilang" | "seo";
 
@@ -76,7 +78,7 @@ function money(inr: number, currency: Currency, project: Project) {
  * prices in src/data/pricing.ts, not a quote; the result links to WhatsApp and the contact form.
  */
 export function CostCalculator() {
-  const [currency, setCurrency] = useState<Currency>("INR");
+  const currency = useCurrency();
   const [projectId, setProjectId] = useState<ProjectId>("website");
   const [size, setSize] = useState(5);
   const [custom, setCustom] = useState(false);
@@ -251,19 +253,7 @@ export function CostCalculator() {
       <aside aria-live="polite" className="rounded-[var(--radius-card)] bg-ink p-6 text-white sm:p-8 lg:sticky lg:top-24">
         <div className="flex items-center justify-between gap-4">
           <p className="text-sm font-semibold uppercase tracking-[0.12em] text-white/70">Estimated cost</p>
-          <div role="group" aria-label="Currency" className="flex rounded-full bg-white/10 p-1 text-xs font-semibold">
-            {(["INR", "USD"] as const).map((c) => (
-              <button
-                key={c}
-                type="button"
-                aria-pressed={currency === c}
-                onClick={() => setCurrency(c)}
-                className={`rounded-full px-3 py-1.5 ${currency === c ? "bg-lime text-ink" : "text-white"}`}
-              >
-                {c === "INR" ? "₹ INR" : "$ USD"}
-              </button>
-            ))}
-          </div>
+          <CurrencySwitch tone="dark" />
         </div>
         <p
           className={`mt-6 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 font-display font-bold leading-tight tracking-[-0.01em] tabular-nums text-lime ${

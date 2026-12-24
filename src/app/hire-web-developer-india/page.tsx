@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight, Check, Clock, FileText, Globe2, MessageCircle, ShieldCheck, Wallet } from "lucide-react";
 import { pageMetadata } from "@/lib/metadata";
 import { siteConfig, whatsappHref } from "@/config/site";
+import { PriceText } from "@/components/currency/PriceText";
 import { startingPricesUsd } from "@/data/pricing";
 import { services } from "@/data/services";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -196,7 +197,7 @@ export default function HireWebDeveloperIndiaPage() {
                   <span className="mt-2 text-[0.95rem] leading-relaxed text-muted">{service.description}</span>
                   {startingPricesUsd[service.slug] ? (
                     <span className="mt-5 inline-flex self-start rounded-full bg-lime px-3 py-1 text-sm font-semibold text-ink">
-                      From {startingPricesUsd[service.slug]}
+                      <PriceText>{`From ${startingPricesUsd[service.slug]}`}</PriceText>
                     </span>
                   ) : null}
                   <span className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-semibold text-ink">

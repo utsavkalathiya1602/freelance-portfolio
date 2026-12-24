@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
+import { CurrencySwitch } from "@/components/currency/CurrencySwitch";
 import { NavLinks } from "./NavLinks";
 import { MobileNavigation } from "./MobileNavigation";
 
@@ -28,7 +29,8 @@ export function Navbar() {
           <NavLinks />
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-3">
+          <CurrencySwitch />
           <div className="hidden lg:block">
             <Button href="/contact">
               Let&apos;s Talk

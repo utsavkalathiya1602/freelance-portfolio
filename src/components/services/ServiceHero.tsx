@@ -5,6 +5,7 @@ import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/SectionHeading";
 import { services, type ServiceSlug } from "@/data/services";
+import { PriceText } from "@/components/currency/PriceText";
 import { priceFrom, startingPrices } from "@/data/pricing";
 
 type ServiceHeroProps = {
@@ -30,6 +31,8 @@ export function ServiceHero({
   secondaryCta,
   aside,
 }: ServiceHeroProps) {
+  const price = priceFrom(current);
+
   return (
     <section aria-labelledby="page-heading" className="border-b border-line">
       <Container className="py-12 sm:py-16 lg:py-20">
@@ -102,9 +105,11 @@ export function ServiceHero({
                 </Button>
               ) : null}
             </div>
-            {priceFrom(current) ? (
+            {price ? (
               <p className="mt-6 text-sm text-muted">
-                <span className="mr-2 inline-flex rounded-full bg-lime px-3 py-1 font-semibold text-ink">{priceFrom(current)}</span>
+                <span className="mr-2 inline-flex rounded-full bg-lime px-3 py-1 font-semibold text-ink">
+                  <PriceText>{price}</PriceText>
+                </span>
                 for {startingPrices[current].example} · fixed written quote before work starts ·{" "}
                 <Link href="/website-cost-calculator" className="font-semibold text-ink underline underline-offset-4">
                   Estimate your cost

@@ -2,6 +2,7 @@ import { Plus } from "lucide-react";
 import type { FAQ } from "@/data/faqs";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { PriceText } from "@/components/currency/PriceText";
 import { FAQSchema } from "@/components/schema/FAQSchema";
 
 type FAQSectionProps = {
@@ -31,7 +32,9 @@ export function FAQSection({
                     <Plus aria-hidden="true" className="h-4 w-4 group-open:rotate-45" />
                   </span>
                 </summary>
-                <p className="max-w-2xl pb-6 leading-relaxed text-muted">{faq.answer}</p>
+                <p className="max-w-2xl pb-6 leading-relaxed text-muted">
+                  <PriceText>{faq.answer}</PriceText>
+                </p>
               </details>
             ))}
           </div>

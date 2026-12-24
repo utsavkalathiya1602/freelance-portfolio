@@ -217,3 +217,27 @@ input[type="range"] {
 .article-body tr:last-child td {
   border-bottom: none;
 }
+
+/* ------------------------------------------------------------------
+   Currency — <html data-currency> is set before paint (src/lib/currency.ts)
+   ------------------------------------------------------------------ */
+html:not([data-currency="USD"]) .price-usd,
+html[data-currency="USD"] .price-inr {
+  display: none;
+}
+
+.currency-option {
+  cursor: pointer;
+}
+
+html:not([data-currency="USD"]) .currency-option[data-currency-option="INR"],
+html[data-currency="USD"] .currency-option[data-currency-option="USD"] {
+  background: var(--ink);
+  color: var(--white);
+}
+
+html:not([data-currency="USD"]) .currency-option-dark[data-currency-option="INR"],
+html[data-currency="USD"] .currency-option-dark[data-currency-option="USD"] {
+  background: var(--lime);
+  color: var(--ink);
+}

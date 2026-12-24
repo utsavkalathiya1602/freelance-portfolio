@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { CheckCircle2, Mail, MessageCircle, Send } from "lucide-react";
+import { useCurrency } from "@/components/currency/useCurrency";
 import { mailtoHref, siteConfig, whatsappHref } from "@/config/site";
 
 const FREE_REVIEW = "Free website review";
@@ -21,7 +22,10 @@ const projectTypes = [
   "Something else",
 ];
 
-const budgets = ["Not sure yet", "Under ₹15,000", "₹15,000 – ₹40,000", "₹40,000 – ₹1,00,000", "Above ₹1,00,000"];
+const budgets = {
+  INR: ["Not sure yet", "Under ₹15,000", "₹15,000 – ₹40,000", "₹40,000 – ₹1,00,000", "Above ₹1,00,000"],
+  USD: ["Not sure yet", "Under US$300", "US$300 – US$800", "US$800 – US$2,000", "Above US$2,000"],
+};
 const timelines = ["Flexible", "Within 2 weeks", "Within a month", "1–3 months"];
 
 const fieldClass =
@@ -72,6 +76,7 @@ function enquiryText(enquiry: Enquiry): string {
 }
 
 export function ContactForm() {
+  const currency = useCurrency();
   const [status, setStatus] = useState<Status>({ state: "idle" });
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -262,8 +267,9 @@ export function ContactForm() {
           </label>
           <select id="budget" name="budget" defaultValue="" className={fieldClass}>
             <option value="">Prefer not to say</option>
-            {budgets.map((budget) => (
-              <option key={budget} value={budget}>
+            {budgets[currency].map((budget, index) => (
+              // Keyed by position, so a chosen range stays chosen when the currency changes.
+              <option key={index} value={budget}>
                 {budget}
               </option>
             ))}

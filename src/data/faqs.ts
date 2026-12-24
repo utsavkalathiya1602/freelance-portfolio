@@ -246,7 +246,7 @@ export const shopifyFaqs: FAQ[] = [
   {
     question: "How much does a Shopify store cost?",
     answer:
-      "Shopify stores start from ₹15,000 (US$300 for clients outside India). The final price depends on the theme, the number of custom sections and how much product setup you need, and you get it in writing before work starts. Shopify's own monthly plan, and any paid themes or apps, are separate and paid directly to Shopify.",
+      "Shopify stores start from ₹15,000. The final price depends on the theme, the number of custom sections and how much product setup you need, and you get it in writing before work starts. Shopify's own monthly plan, and any paid themes or apps, are separate and paid directly to Shopify.",
   },
   {
     question: "Who owns the store?",

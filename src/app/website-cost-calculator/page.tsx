@@ -3,7 +3,8 @@ import Link from "next/link";
 import { ArrowDown, ArrowRight, Check, FileText, Layers, Minus, Paintbrush, Puzzle } from "lucide-react";
 import { pageMetadata } from "@/lib/metadata";
 import { services } from "@/data/services";
-import { startingPrices, startingPricesUsd } from "@/data/pricing";
+import { PriceText } from "@/components/currency/PriceText";
+import { startingPrices } from "@/data/pricing";
 import { Button } from "@/components/ui/Button";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Section } from "@/components/ui/Section";
@@ -78,7 +79,7 @@ const faqs = [
   {
     question: "Can I get the price in US dollars?",
     answer:
-      "Yes. Switch the calculator to USD. I work with clients in the US, UK, Canada, Australia and the UAE and quote in their currency.",
+      "Yes. Use the ₹ / $ switch at the top of the site and every starting price and estimate changes to US dollars. I work with clients in the US, UK, Canada, Australia and the UAE and quote in their currency.",
   },
 ];
 
@@ -97,7 +98,7 @@ export default function WebsiteCostCalculatorPage() {
             <ul className="grid grid-cols-2 gap-3 sm:gap-4">
               {services.map((service) => {
                 const Icon = service.icon;
-                const { price, unit } = startingPrices[service.slug];
+                const { price, unit, example } = startingPrices[service.slug];
                 return (
                   <li key={service.slug}>
                     <Link
@@ -113,11 +114,10 @@ export default function WebsiteCostCalculatorPage() {
                       <span className="mt-6 text-sm font-semibold text-ink">{service.title}</span>
                       <span className="mt-1 font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
                         <span className="mr-1 font-sans text-sm font-medium tracking-normal">From</span>
-                        {price}
+                        <PriceText>{price}</PriceText>
                       </span>
                       <span className="mt-1 text-sm text-ink/75">
-                        {unit ? "a month · " : ""}
-                        {startingPricesUsd[service.slug].replace(" / month", "")} abroad
+                        {unit ? "a month, " : ""}for {example}
                       </span>
                     </Link>
                   </li>
