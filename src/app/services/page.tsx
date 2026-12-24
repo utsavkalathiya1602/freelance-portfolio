@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { priceFrom } from "@/data/pricing";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Check, Code2, Megaphone, Minus, Plus, ShoppingBag, Smartphone } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Code2, Megaphone, Minus, Plus } from "lucide-react";
 import { pageMetadata } from "@/lib/metadata";
 import { services } from "@/data/services";
 import { generalServiceFaqs } from "@/data/faqs";
@@ -127,24 +127,15 @@ export default function ServicesPage() {
         description="Compare what each service includes, who it suits and how it's priced — then start with the one that fits your business today."
         aside={<ServicesHeroAside />}
       >
-        <nav aria-label="Jump to a service" className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <Button href="/services/web-development" variant="outline">
-            <Code2 aria-hidden="true" className="h-4 w-4" />
-            Website Development
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <Button href="/contact" size="lg">
+            Discuss your project
+            <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
           </Button>
-          <Button href="/services/shopify-development" variant="outline">
-            <ShoppingBag aria-hidden="true" className="h-4 w-4" />
-            Shopify Development
+          <Button href="#compare-heading" variant="outline" size="lg">
+            Compare services
           </Button>
-          <Button href="/services/app-development" variant="outline">
-            <Smartphone aria-hidden="true" className="h-4 w-4" />
-            App Development
-          </Button>
-          <Button href="/services/digital-marketing" variant="outline">
-            <Megaphone aria-hidden="true" className="h-4 w-4" />
-            Digital Marketing
-          </Button>
-        </nav>
+        </div>
       </PageHeader>
 
       <Section labelledBy="services-list-heading">

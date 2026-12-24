@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowDown, ArrowRight, Check, FileText, Layers, Minus, Paintbrush, Puzzle } from "lucide-react";
 import { pageMetadata } from "@/lib/metadata";
+import { services } from "@/data/services";
+import { startingPrices, startingPricesUsd } from "@/data/pricing";
+import { Button } from "@/components/ui/Button";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -30,11 +34,29 @@ export const metadata: Metadata = pageMetadata({
   ],
 });
 
+const toneBg = { lime: "bg-lime", lavender: "bg-lavender", peach: "bg-peach", sky: "bg-sky" } as const;
+
+const included = [
+  "A written scope and price before work starts",
+  "A layout that works on phones, tablets and desktops",
+  "Progress updates while your project is being built",
+  "A walkthrough of how everything works at handover",
+  "Direct contact with the person building it",
+];
+
+const separate = [
+  "Domain and hosting",
+  "Shopify plan, and any paid themes, plugins or apps",
+  "Google Play and Apple developer accounts",
+  "Ad spend on Google or Meta",
+  "Stock photos or professional photography",
+];
+
 const drivers = [
-  { title: "Type of project", text: "A landing page, a business website, an online store, a web app and a mobile app each start at very different prices." },
-  { title: "Pages or screens", text: "More pages and screens mean more design, content and testing. Each extra one adds a little to the price." },
-  { title: "Custom design", text: "A fully custom design takes longer than adapting a clean, proven layout, so it costs more." },
-  { title: "Features", text: "Bookings, payments, logins and admin dashboards each need their own development and testing." },
+  { icon: Layers, title: "Type of project", text: "A landing page, a business website, an online store, a web app and a mobile app each start at very different prices." },
+  { icon: FileText, title: "Pages or screens", text: "More pages and screens mean more design, content and testing. Each extra one adds a little to the price." },
+  { icon: Paintbrush, title: "Custom design", text: "A fully custom design takes longer than adapting a clean, proven layout, so it costs more." },
+  { icon: Puzzle, title: "Features", text: "Bookings, payments, logins and admin dashboards each need their own development and testing." },
 ];
 
 const faqs = [
@@ -68,13 +90,96 @@ export default function WebsiteCostCalculatorPage() {
         eyebrow="Pricing · Free tool"
         title="Website & app cost calculator."
         description="Choose what you need, how big it is and the features you want. You’ll get an instant price range in rupees or US dollars and a typical timeline, then you can ask me for an exact quote."
-      />
+        aside={
+          <div>
+            <h2 className="sr-only">Starting prices</h2>
+            <ul className="grid grid-cols-2 gap-3 sm:gap-4">
+              {services.map((service) => {
+                const Icon = service.icon;
+                const { price, unit } = startingPrices[service.slug];
+                return (
+                  <li key={service.slug}>
+                    <Link
+                      href={service.href}
+                      className={`group flex h-full flex-col rounded-[var(--radius-card)] border border-ink/10 p-4 transition-shadow duration-200 hover:shadow-[0_18px_40px_-24px_rgba(23,23,23,0.45)] sm:p-6 ${toneBg[service.tone]}`}
+                    >
+                      <span className="flex items-center justify-between">
+                        <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-ink text-white">
+                          <Icon aria-hidden="true" className="h-5 w-5" />
+                        </span>
+                        <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" />
+                      </span>
+                      <span className="mt-6 text-sm font-semibold text-ink">{service.title}</span>
+                      <span className="mt-1 font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
+                        <span className="mr-1 font-sans text-sm font-medium tracking-normal">From</span>
+                        {price}
+                      </span>
+                      <span className="mt-1 text-sm text-ink/75">
+                        {unit ? "a month · " : ""}
+                        {startingPricesUsd[service.slug].replace(" / month", "")} abroad
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        }
+      >
+        <div className="mt-8">
+          <Button href="#calculator" size="lg">
+            Estimate my project
+            <ArrowDown aria-hidden="true" className="h-4 w-4" />
+          </Button>
+        </div>
+        <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
+          {["Free, no sign-up", "Prices in ₹ and US$", "Written quote before work starts"].map((item) => (
+            <li key={item} className="inline-flex items-center gap-2">
+              <Check aria-hidden="true" className="h-4 w-4 text-ink" />
+              {item}
+            </li>
+          ))}
+        </ul>
+      </PageHeader>
 
-      <Section tone="stone" labelledBy="calculator-heading" className="!pt-10 sm:!pt-14">
-        <h2 id="calculator-heading" className="sr-only">
-          Calculator
-        </h2>
-        <CostCalculator />
+      <Section id="calculator" tone="stone" labelledBy="calculator-heading" className="scroll-mt-16">
+        <SectionHeading
+          eyebrow="Calculator"
+          id="calculator-heading"
+          title="Build your estimate."
+          description="Choose your options and the price updates as you go."
+        />
+        <div className="mt-10">
+          <CostCalculator />
+        </div>
+      </Section>
+
+      <Section tone="white" labelledBy="included-heading">
+        <SectionHeading eyebrow="No surprises" id="included-heading" title="What the price covers." />
+        <div className="mt-12 grid gap-5 md:grid-cols-2">
+          <div className="rounded-[var(--radius-card)] border border-ink/10 bg-lime p-6 sm:p-8">
+            <h3 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink">Included in every project</h3>
+            <ul className="mt-6 space-y-3.5">
+              {included.map((item) => (
+                <li key={item} className="flex items-start gap-3 text-[0.95rem] leading-relaxed text-ink">
+                  <Check aria-hidden="true" className="mt-1 h-4 w-4 shrink-0" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="rounded-[var(--radius-card)] border border-line bg-ivory p-6 sm:p-8">
+            <h3 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink">Paid separately, in your name</h3>
+            <ul className="mt-6 space-y-3.5">
+              {separate.map((item) => (
+                <li key={item} className="flex items-start gap-3 text-[0.95rem] leading-relaxed text-muted">
+                  <Minus aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-ink" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </Section>
 
       <Section labelledBy="drivers-heading">
@@ -85,10 +190,12 @@ export default function WebsiteCostCalculatorPage() {
           description="Four things decide most of the cost of a website or app."
         />
         <ul className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-          {drivers.map((item, index) => (
+          {drivers.map(({ icon: Icon, ...item }) => (
             <li key={item.title} className="rounded-[var(--radius-card)] border border-ink/10 bg-white p-6">
-              <span className="font-display text-sm font-semibold text-ink/60">0{index + 1}</span>
-              <h3 className="mt-3 font-display text-lg font-bold text-ink">{item.title}</h3>
+              <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-lime text-ink">
+                <Icon aria-hidden="true" className="h-5 w-5" />
+              </span>
+              <h3 className="mt-6 font-display text-lg font-bold text-ink">{item.title}</h3>
               <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">{item.text}</p>
             </li>
           ))}

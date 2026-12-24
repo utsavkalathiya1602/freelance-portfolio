@@ -19,7 +19,7 @@ export function PageHeader({ eyebrow, title, description, children, aside }: Pag
       <h1
         id="page-heading"
         className={`font-display text-[2.6rem] font-bold leading-[1.02] tracking-[-0.04em] text-ink text-balance sm:text-6xl ${
-          aside ? "lg:text-[4rem]" : "lg:text-[4.4rem]"
+          aside ? "lg:text-[3.6rem]" : "lg:text-[4.4rem]"
         }`}
       >
         {title}
@@ -31,7 +31,7 @@ export function PageHeader({ eyebrow, title, description, children, aside }: Pag
 
   return (
     <section aria-labelledby="page-heading" className="border-b border-line">
-      <Container className="py-14 sm:py-20">
+      <Container className="py-12 sm:py-16">
         {aside ? (
           <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-16">
             {text}
