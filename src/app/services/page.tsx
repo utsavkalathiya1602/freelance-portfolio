@@ -126,6 +126,7 @@ export default function ServicesPage() {
         title="Websites, apps and digital marketing, explained clearly."
         description="Compare what each service includes, who it suits and how it's priced — then start with the one that fits your business today."
         aside={<ServicesHeroAside />}
+        accent={false}
       >
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <Button href="/contact" size="lg">

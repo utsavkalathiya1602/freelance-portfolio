@@ -90,6 +90,7 @@ export default function WebsiteCostCalculatorPage() {
         eyebrow="Pricing · Free tool"
         title="Website & app cost calculator."
         description="Choose what you need, how big it is and the features you want. You’ll get an instant price range in rupees or US dollars and a typical timeline, then you can ask me for an exact quote."
+        accent={false}
         aside={
           <div>
             <h2 className="sr-only">Starting prices</h2>

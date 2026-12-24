@@ -10,9 +10,11 @@ type PageHeaderProps = {
   children?: ReactNode;
   /** Visual shown on the right on large screens, below the text on smaller ones. */
   aside?: ReactNode;
+  /** Peach shape behind the aside. Turn off when the aside is already colourful. */
+  accent?: boolean;
 };
 
-export function PageHeader({ eyebrow, title, description, children, aside }: PageHeaderProps) {
+export function PageHeader({ eyebrow, title, description, children, aside, accent = true }: PageHeaderProps) {
   const text = (
     <div className={aside ? "" : "max-w-3xl"}>
       <Eyebrow>{eyebrow}</Eyebrow>
@@ -36,10 +38,12 @@ export function PageHeader({ eyebrow, title, description, children, aside }: Pag
           <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-16">
             {text}
             <div className="relative isolate">
-              <div
-                aria-hidden="true"
-                className="absolute -right-3 -top-3 -z-10 hidden h-40 w-40 rounded-[var(--radius-panel)] bg-peach sm:block"
-              />
+              {accent ? (
+                <div
+                  aria-hidden="true"
+                  className="absolute -right-3 -top-3 -z-10 hidden h-40 w-40 rounded-[var(--radius-panel)] bg-peach sm:block"
+                />
+              ) : null}
               {aside}
             </div>
           </div>
