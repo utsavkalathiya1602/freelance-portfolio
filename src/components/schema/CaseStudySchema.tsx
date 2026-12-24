@@ -14,7 +14,7 @@ export function CaseStudySchema({ item }: { item: WorkItem }) {
   const isApp = item.kind === "website" && item.platform === "app";
   const name =
     item.kind === "website"
-      ? `${item.title} — ${isApp ? "Android App" : "Website"} Project by Utsav Kalathiya`
+      ? `${item.title} — ${isApp ? "Android App" : item.platform === "shopify" ? "Shopify Store" : "Website"} Project by Utsav Kalathiya`
       : `${item.title} — ${item.campaignType.startsWith("Meta") ? "Meta Ads" : "Google Ads"} by Utsav Kalathiya`;
 
   const description =

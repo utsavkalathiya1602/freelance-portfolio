@@ -45,7 +45,7 @@ const comparisonRows = [
   },
   {
     label: "Ongoing monthly cost",
-    a: "$39–$399+/month platform fee",
+    a: "₹1,994–₹30,164/month plan (India)",
     b: "Hosting ($20–200/month) + maintenance",
   },
   {
@@ -96,7 +96,7 @@ export default function Article() {
       post={post}
       cta={{
         heading: "Not sure which e-commerce approach fits your business?",
-        text: "I build custom websites and web apps with React.js and Node.js. I'll tell you honestly if a platform like Shopify would suit you better, based on your products, budget and plans.",
+        text: "I build Shopify stores and custom websites. Tell me about your products, budget and plans, and I'll recommend the option that suits you.",
       }}
     >
       <ArticleToC items={toc} />
@@ -119,17 +119,22 @@ export default function Article() {
         Shopify&apos;s infrastructure.
       </p>
       <p>
-        Shopify&apos;s current plans (as of 2026) are:
+        Shopify&apos;s plans on its India pricing page (checked 24 December 2026, billed monthly) are:
       </p>
       <ul>
-        <li><strong>Basic:</strong> $39/month — for new stores, up to 2 staff accounts</li>
-        <li><strong>Shopify:</strong> $105/month — growing businesses, 5 staff accounts, professional reports</li>
-        <li><strong>Advanced:</strong> $399/month — high-volume stores, custom reports, third-party calculated shipping</li>
-        <li><strong>Shopify Plus:</strong> from $2,300/month — enterprise, complex B2B, multi-store</li>
+        <li><strong>Basic:</strong> ₹1,994/month — for new and solo stores</li>
+        <li><strong>Grow:</strong> ₹7,447/month — for small teams, up to 5 staff accounts</li>
+        <li><strong>Advanced:</strong> ₹30,164/month — up to 15 staff accounts, live third-party shipping rates</li>
+        <li><strong>Shopify Plus:</strong> from ₹1,75,000/month — for complex, high-volume businesses</li>
       </ul>
       <p>
+        US dollar prices are different. For the full breakdown with an example budget, see{" "}
+        <Link href="/blog/shopify-store-cost-india">Shopify store cost in India</Link>. For a real example, look at{" "}
+        <Link href="/work/muhaave">a Shopify store I built for a fashion brand</Link>.
+      </p>
+      <p>
         If you use a payment provider other than Shopify Payments (e.g., Razorpay, Paytm, CCAvenue in
-        India), Shopify charges an additional <strong>transaction fee of 0.5% to 2%</strong> on every sale,
+        India), Shopify charges an additional <strong>fee of 0.2% to 2%</strong> on every sale,
         depending on your plan. This cost can become significant at volume.
       </p>
 
@@ -154,9 +159,9 @@ export default function Article() {
       </p>
       <ul>
         <li>
-          <strong>Shopify (Basic, year one):</strong> ₹39,000–55,000 platform fees + ₹15,000–40,000 theme
+          <strong>Shopify (Basic, year one):</strong> ₹21,600–24,000 plan fees + ₹15,000–40,000 theme
           + ₹10,000–30,000 app subscriptions + transaction fees (if not using Shopify Payments) +
-          ₹10,000–25,000 setup/customization. <strong>Total: ~₹75,000–1,50,000 year one.</strong>
+          ₹10,000–25,000 setup/customization. <strong>Total: ~₹57,000–1,20,000 year one, before tax.</strong>
         </li>
         <li>
           <strong>Custom (Next.js + Razorpay):</strong> ₹1,50,000–4,00,000 development cost + ₹15,000–40,000

@@ -11,6 +11,7 @@ const projectTypes = [
   "Landing page",
   "Web application",
   "Website redesign",
+  "Shopify store",
   "Mobile app (iOS / Android)",
   "Google Ads",
   "Meta Ads (Facebook / Instagram)",

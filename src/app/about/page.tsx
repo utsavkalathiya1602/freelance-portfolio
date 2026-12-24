@@ -41,7 +41,7 @@ const skills = [
   {
     label: "Frontend",
     tone: "bg-lime",
-    items: ["HTML5", "CSS3", "JavaScript (ES6+)", "React.js", "Tailwind CSS", "Responsive web design"],
+    items: ["HTML5", "CSS3", "JavaScript (ES6+)", "React.js", "Tailwind CSS", "Shopify themes (Liquid)", "Responsive web design"],
   },
   {
     label: "Backend",
@@ -120,7 +120,7 @@ export default function AboutPage() {
           <AboutHeroAside
             currentRole={experience[0]}
             currentStudy={education[0]}
-            stack={["React.js", "React Native", "Node.js", "Express.js", "MongoDB", "Google Ads", "Meta Ads", "SEO"]}
+            stack={["React.js", "Shopify", "React Native", "Node.js", "Express.js", "MongoDB", "Google Ads", "Meta Ads", "SEO"]}
           />
         }
       />
@@ -145,7 +145,8 @@ export default function AboutPage() {
               roles, an internship, and my own freelance and personal projects.
             </p>
             <p>
-              Most of my development work uses React.js, Node.js, Express.js and MongoDB. On the marketing side, I
+              Most of my development work uses React.js, Node.js, Express.js and MongoDB, and I build online stores on
+              Shopify. On the marketing side, I
               currently manage Google Ads for a local business in Surat and have run Meta Ads campaigns on Facebook and
               Instagram.
             </p>

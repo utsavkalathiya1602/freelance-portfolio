@@ -5,7 +5,7 @@ import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 
-const toneDot = { lime: "bg-lime", lavender: "bg-lavender", peach: "bg-peach" } as const;
+const toneDot = { lime: "bg-lime", lavender: "bg-lavender", peach: "bg-peach", sky: "bg-sky" } as const;
 
 /** Compact homepage overview. The full detail lives on /services and each service page. */
 export function ServicesSection() {
@@ -17,7 +17,7 @@ export function ServicesSection() {
             eyebrow="What I do"
             id="services-heading"
             title="Build the website. Bring the right visitors."
-            description="Small businesses and service providers in Surat, across India and abroad usually need a website people trust, an app their customers use, or more of the right people finding them. I help with all three."
+            description="Small businesses and service providers in Surat, across India and abroad usually need a website people trust, a store that sells, an app their customers use, or more of the right people finding them. I help with all of these."
           />
           <div className="mt-8">
             <Button href="/services" variant="dark">

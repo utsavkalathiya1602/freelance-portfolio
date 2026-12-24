@@ -7,12 +7,12 @@ export const generalServiceFaqs: FAQ[] = [
   {
     question: "Who can build a professional website in Surat?",
     answer:
-      "Utsav Kalathiya is a freelance web developer based in Surat, Gujarat. He builds business websites, landing pages and web applications, and iOS and Android apps with React Native, for small businesses and service providers, and also offers digital marketing — Google Ads, Meta Ads (Facebook & Instagram) and SEO / Google Business Profile. You can contact him through the website, by email, or via WhatsApp.",
+      "Utsav Kalathiya is a freelance web developer based in Surat, Gujarat. He builds business websites, landing pages, web applications and Shopify stores, and iOS and Android apps with React Native, for small businesses and service providers, and also offers digital marketing — Google Ads, Meta Ads (Facebook & Instagram) and SEO / Google Business Profile. You can contact him through the website, by email, or via WhatsApp.",
   },
   {
-    question: "Do I need all three services?",
+    question: "Do I need all of these services?",
     answer:
-      "No. Many businesses only need a website. An app makes sense when customers will use it regularly, for example to book, order or manage an account. Digital marketing makes sense when you want more of the right people to find you — and some local businesses start with Google Ads or a Google Business Profile before they have a website.",
+      "No. Many businesses only need a website. A Shopify store makes sense when you sell products online. An app makes sense when customers will use it regularly, for example to book, order or manage an account. Digital marketing makes sense when you want more of the right people to find you — and some local businesses start with Google Ads or a Google Business Profile before they have a website.",
   },
   {
     question: "I'm not sure what I need. Can you advise?",
@@ -32,12 +32,12 @@ export const generalServiceFaqs: FAQ[] = [
   {
     question: "How is pricing decided?",
     answer:
-      "Websites start from ₹12,000 and apps from ₹60,000; the exact price is quoted per project once the scope is clear. Digital marketing management starts from ₹5,000 a month, depending on the channels, the setup work and how often campaigns need to be reviewed. You get the price in writing before any work starts.",
+      "Websites start from ₹12,000 and apps from ₹60,000, and Shopify stores are quoted individually; the exact price is given per project once the scope is clear. Digital marketing management starts from ₹5,000 a month, depending on the channels, the setup work and how often campaigns need to be reviewed. You get the price in writing before any work starts.",
   },
   {
     question: "Which technologies do you use?",
     answer:
-      "For websites and web apps I mainly use HTML, CSS, JavaScript, React.js and Tailwind CSS on the front end, Node.js, Express.js and REST APIs on the back end, and MongoDB or PostgreSQL for data. I also have working knowledge of TypeScript and basic experience with Next.js. For iOS and Android apps I use React Native with Expo. For marketing I work in Google Ads, Meta Ads Manager, Google Business Profile and Google Search Console. The right stack depends on what your project needs to do.",
+      "For websites and web apps I mainly use HTML, CSS, JavaScript, React.js and Tailwind CSS on the front end, Node.js, Express.js and REST APIs on the back end, and MongoDB or PostgreSQL for data. I also have working knowledge of TypeScript and basic experience with Next.js. For online stores I also work with Shopify themes. For iOS and Android apps I use React Native with Expo. For marketing I work in Google Ads, Meta Ads Manager, Google Business Profile and Google Search Console. The right stack depends on what your project needs to do.",
   },
 ];
 
@@ -46,7 +46,7 @@ export const homeFaqs: FAQ[] = [
   {
     question: "What services do you offer?",
     answer:
-      "Three things: website development (business websites, landing pages and custom web applications, built mainly with React.js and Node.js), app development (iOS and Android apps built with React Native and Expo) and digital marketing (Google Ads, Meta Ads on Facebook and Instagram, and SEO including local and technical SEO). You can use one, or combine them.",
+      "Four things: website development (business websites, landing pages and custom web applications, built mainly with React.js and Node.js), Shopify development (new stores, theme customisation and custom sections), app development (iOS and Android apps built with React Native and Expo) and digital marketing (Google Ads, Meta Ads on Facebook and Instagram, and SEO including local and technical SEO). You can use one, or combine them.",
   },
   {
     question: "How much does a website cost?",
@@ -80,7 +80,7 @@ export const aboutFaqs: FAQ[] = [
   {
     question: "Who is Utsav Kalathiya?",
     answer:
-      "Utsav Kalathiya is a freelance web developer and digital marketer based in Surat, Gujarat, India. He builds business websites, landing pages and web applications with React.js, Node.js and MongoDB, iOS and Android apps with React Native, and offers Google Ads, Meta Ads and SEO for small businesses.",
+      "Utsav Kalathiya is a freelance web developer and digital marketer based in Surat, Gujarat, India. He builds business websites, landing pages and web applications with React.js, Node.js and MongoDB, Shopify stores, iOS and Android apps with React Native, and offers Google Ads, Meta Ads and SEO for small businesses.",
   },
   {
     question: "Will I work with you directly or with a team?",
@@ -109,7 +109,7 @@ export const workFaqs: FAQ[] = [
   {
     question: "Are these real projects?",
     answer:
-      "Yes — every project is real work I did, and each case study explains my exact role. ClinicQueue is a product I work on as part of its development team, the ClinicQ and Prompt Trend Android apps were built by a team I worked in, the inBond app for Android and iOS was built by me and one other developer, Devam Event Studio's website was built for a family business, EasyRentals is my own full-stack project, and the dental clinic and hotel sites are demos built with Lovable. In digital marketing, I currently manage Google Ads for Jio Store Ved Road and previously managed Meta Ads for Devam Event Studio.",
+      "Yes — every project is real work I did, and each case study explains my exact role. ClinicQueue is a product I work on as part of its development team, the ClinicQ and Prompt Trend Android apps were built by a team I worked in, the inBond app for Android and iOS was built by me and one other developer, Muhaave is a Shopify store I built for a client, Devam Event Studio's website was built for a family business, EasyRentals is my own full-stack project, and the dental clinic and hotel sites are demos built with Lovable. In digital marketing, I currently manage Google Ads for Jio Store Ved Road and previously managed Meta Ads for Devam Event Studio.",
   },
   {
     question: "Why aren't ad results or client numbers shown?",
@@ -128,7 +128,7 @@ export const contactFaqs: FAQ[] = [
   {
     question: "What should I include in my first message?",
     answer:
-      "Your business and location, what you need (website, mobile app, landing page, ads or SEO), what you want it to achieve, any existing website or accounts, and your timeline. A budget range is optional but helps me suggest the right option.",
+      "Your business and location, what you need (website, Shopify store, mobile app, landing page, ads or SEO), what you want it to achieve, any existing website or accounts, and your timeline. A budget range is optional but helps me suggest the right option.",
   },
   {
     question: "Do you work with international clients?",
@@ -162,7 +162,7 @@ export const webFaqs: FAQ[] = [
   {
     question: "Can you build a website for my type of business?",
     answer:
-      "Most likely, yes. My projects include a website for a family-run event studio, demo sites for a dental clinic and a hotel, and a full-stack property rental app. The same approach works for photography studios, salons, shops, consultants and other service businesses: clearly present what you offer, show your work, and make it easy for customers to enquire or book. Tell me about your business and I'll suggest what your site needs.",
+      "Most likely, yes. My projects include a Shopify store for a women's ethnic wear brand, a website for a family-run event studio, demo sites for a dental clinic and a hotel, and a full-stack property rental app. The same approach works for photography studios, salons, shops, consultants and other service businesses: clearly present what you offer, show your work, and make it easy for customers to enquire or book. Tell me about your business and I'll suggest what your site needs.",
   },
   {
     question: "Will my website work on mobile phones?",
@@ -234,6 +234,49 @@ export const marketingFaqs: FAQ[] = [
     question: "Do you manage digital marketing for local businesses in Surat?",
     answer:
       "Yes. I'm based in Surat, Gujarat, and currently manage Google Ads for a local store in Katargam, Surat. I'm available to discuss Google Ads, Meta Ads and SEO for new clients in Surat and across India.",
+  },
+];
+
+export const shopifyFaqs: FAQ[] = [
+  {
+    question: "Have you built a live Shopify store?",
+    answer:
+      "Yes. I built muhaave.com, a women's ethnic wear store on Shopify with custom theme sections and over 1,400 products. The case study on this site shows what I worked on.",
+  },
+  {
+    question: "How much does a Shopify store cost?",
+    answer:
+      "It depends on the theme, the number of custom sections and how much product setup you need, so I quote each store in writing before work starts. Shopify's own monthly plan, and any paid themes or apps, are separate and paid directly to Shopify.",
+  },
+  {
+    question: "Who owns the store?",
+    answer:
+      "You do. The store is set up in your own Shopify account, with your billing and your domain. I work as a collaborator or staff user, and you can remove my access at any time.",
+  },
+  {
+    question: "Can I manage the store myself after launch?",
+    answer:
+      "Yes. You can add products, change prices, process orders and edit most sections without code. I walk you through the admin when the store goes live.",
+  },
+  {
+    question: "Can you improve my existing Shopify store?",
+    answer:
+      "Usually, yes. Send me the store link and tell me what isn't working. I'll look at the theme and tell you what I would change first.",
+  },
+  {
+    question: "Can customers in India pay with UPI and cash on delivery?",
+    answer:
+      "Yes, both are possible. UPI and cards work through a payment provider that supports Shopify in India, and cash on delivery can be switched on as a manual payment method. You open the payment account in your own name.",
+  },
+  {
+    question: "Should I choose Shopify or a custom online store?",
+    answer:
+      "Shopify suits most shops that sell standard products and want to start soon. A custom store makes sense when you need unusual pricing, products or checkout rules. I build both, so I'll recommend the one that fits.",
+  },
+  {
+    question: "Do you work with Shopify stores outside India?",
+    answer:
+      "Yes. I work remotely by email, video call and WhatsApp, and Shopify lets you give a developer access to your store from anywhere.",
   },
 ];
 

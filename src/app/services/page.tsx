@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { priceFrom } from "@/data/pricing";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Check, Code2, Megaphone, Minus, Plus, Smartphone } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Code2, Megaphone, Minus, Plus, ShoppingBag, Smartphone } from "lucide-react";
 import { pageMetadata } from "@/lib/metadata";
 import { services } from "@/data/services";
 import { generalServiceFaqs } from "@/data/faqs";
@@ -40,39 +40,45 @@ export const metadata: Metadata = pageMetadata({
 
 
 /** Side-by-side comparison. Keep wording factual: no prices, no promised results. */
-const comparison: { label: string; web: string; app: string; ads: string }[] = [
+const comparison: { label: string; web: string; shopify: string; app: string; ads: string }[] = [
   {
     label: "Best for",
+    shopify: "Brands and shops that sell products and want their own online store",
     web: "Businesses with no website, an outdated one, or a new product or service to launch",
     app: "Businesses whose customers book, order or manage something regularly from their phone",
     ads: "Businesses that want more of the right local customers to find them — on Google, Facebook, Instagram or Maps",
   },
   {
     label: "Main goal",
+    shopify: "Help shoppers find a product, trust the store and place an order",
     web: "Explain what you do clearly and make it easy to contact you",
     app: "Give regular customers a fast, convenient way to use your service on iOS and Android",
     ads: "Put your business in front of people who are likely to become customers",
   },
   {
     label: "What you receive",
+    shopify: "A Shopify store in your own account, with a customised theme and a walkthrough of the admin",
     web: "A responsive website or landing page, set up and handed over with a walkthrough",
     app: "An iOS and Android app from one React Native codebase, published on the stores, with its backend",
     ads: "Google Ads, Meta Ads and/or SEO set up with tracking, plus regular reviews",
   },
   {
     label: "Type of work",
+    shopify: "A project with a defined scope, plus optional improvements after launch",
     web: "A project with a defined scope and end date",
     app: "A project with a defined scope, plus optional updates after launch",
     ads: "Ongoing — campaigns need regular review and adjustment",
   },
   {
     label: "What I need from you",
+    shopify: "Product photos, prices and descriptions, and a Shopify account in your name",
     web: "Business details, photos and any content you already have",
     app: "Your requirements, content, and Google Play and Apple developer accounts in your name",
     ads: "Access to your ad accounts or Business Profile, your budget and what counts as a good enquiry",
   },
   {
     label: "How pricing works",
+    shopify: `${priceFrom("shopify-development") ?? "Quoted per project"}; exact price quoted after the scope is agreed; Shopify's plan and any paid apps are paid directly to Shopify`,
     web: `${priceFrom("web-development") ?? "Quoted per project"}; exact price quoted in writing after the scope is agreed`,
     app: `${priceFrom("app-development") ?? "Quoted per project"}; exact price quoted after the scope is agreed; store fees are paid directly to Apple and Google`,
     ads: `Management ${(priceFrom("digital-marketing") ?? "fee agreed in writing").replace(/^From/, "from")}; ad spend is paid directly to Google or Meta`,
@@ -91,6 +97,7 @@ const notIncluded = [
   "Domain registration and hosting fees",
   "Paid third-party services, such as premium plugins, APIs or email tools",
   "Ad spend — paid directly to Google or Meta from your own account",
+  "Shopify's monthly plan, and any paid themes or apps",
   "Apple and Google Play developer account fees for publishing apps",
   "Stock images, professional photography or copywriting, unless agreed",
 ];
@@ -120,10 +127,14 @@ export default function ServicesPage() {
         description="Compare what each service includes, who it suits and how it's priced — then start with the one that fits your business today."
         aside={<ServicesHeroAside />}
       >
-        <nav aria-label="Jump to a service" className="mt-10 flex flex-col gap-3 sm:flex-row">
+        <nav aria-label="Jump to a service" className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <Button href="/services/web-development" variant="outline">
             <Code2 aria-hidden="true" className="h-4 w-4" />
             Website Development
+          </Button>
+          <Button href="/services/shopify-development" variant="outline">
+            <ShoppingBag aria-hidden="true" className="h-4 w-4" />
+            Shopify Development
           </Button>
           <Button href="/services/app-development" variant="outline">
             <Smartphone aria-hidden="true" className="h-4 w-4" />
@@ -140,7 +151,7 @@ export default function ServicesPage() {
         <h2 id="services-list-heading" className="sr-only">
           Services offered
         </h2>
-        <ul className="grid gap-6 lg:grid-cols-3">
+        <ul className="grid gap-6 md:grid-cols-2">
           {services.map((service, index) => (
             <li key={service.slug}>
               <ServiceCard service={service} index={index} />
@@ -158,14 +169,17 @@ export default function ServicesPage() {
         />
 
         {/* Table on larger screens */}
-        <div className="mt-12 hidden overflow-hidden rounded-[var(--radius-card)] border border-line md:block">
+        <div className="mt-12 hidden overflow-hidden rounded-[var(--radius-card)] border border-line lg:block">
           <table className="w-full text-left">
-            <caption className="sr-only">Comparison of Website Development, App Development and Digital Marketing services</caption>
+            <caption className="sr-only">Comparison of Website Development, Shopify Development, App Development and Digital Marketing services</caption>
             <thead>
               <tr className="border-b border-line">
-                <td className="w-48 bg-ivory p-5" />
+                <td className="w-36 bg-ivory p-5" />
                 <th scope="col" className="bg-lime p-5 font-display text-xl font-bold text-ink">
                   Website Development
+                </th>
+                <th scope="col" className="bg-sky p-5 font-display text-xl font-bold text-ink">
+                  Shopify Development
                 </th>
                 <th scope="col" className="bg-peach p-5 font-display text-xl font-bold text-ink">
                   App Development
@@ -183,6 +197,9 @@ export default function ServicesPage() {
                   </th>
                   <td className="p-5 align-top text-[0.95rem] leading-relaxed text-muted">{row.web}</td>
                   <td className="border-l border-line p-5 align-top text-[0.95rem] leading-relaxed text-muted">
+                    {row.shopify}
+                  </td>
+                  <td className="border-l border-line p-5 align-top text-[0.95rem] leading-relaxed text-muted">
                     {row.app}
                   </td>
                   <td className="border-l border-line p-5 align-top text-[0.95rem] leading-relaxed text-muted">
@@ -194,10 +211,11 @@ export default function ServicesPage() {
           </table>
         </div>
 
-        {/* Stacked cards on phones */}
-        <div className="mt-10 grid gap-4 md:hidden">
+        {/* Stacked cards on phones and tablets */}
+        <div className="mt-10 grid gap-4 md:grid-cols-2 lg:hidden">
           {[
             { key: "web" as const, name: "Website Development", tone: "bg-lime" },
+            { key: "shopify" as const, name: "Shopify Development", tone: "bg-sky" },
             { key: "app" as const, name: "App Development", tone: "bg-peach" },
             { key: "ads" as const, name: "Digital Marketing", tone: "bg-lavender" },
           ].map((column) => (

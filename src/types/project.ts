@@ -12,7 +12,7 @@ export type Location = {
   country: string;
 };
 
-export type WorkCategory = "website" | "app" | "digital-marketing";
+export type WorkCategory = "website" | "shopify" | "app" | "digital-marketing";
 
 export type ProjectNature = "client" | "team" | "family" | "personal" | "demo";
 
@@ -45,8 +45,11 @@ export type WebsiteSection = {
 
 export type WebsiteProject = BaseWork & {
   kind: "website";
-  /** "app" for mobile apps: `liveUrl` is then the store listing and screenshots use device "app". Defaults to "web". */
-  platform?: "web" | "app";
+  /**
+   * "app" for mobile apps: `liveUrl` is then the store listing and screenshots use device "app".
+   * "shopify" for Shopify stores. Defaults to "web".
+   */
+  platform?: "web" | "shopify" | "app";
   /** Business the website was built for. */
   businessName: string;
   overview: string;

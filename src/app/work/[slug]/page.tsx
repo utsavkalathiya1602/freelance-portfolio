@@ -21,9 +21,10 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   if (!item) return {};
 
   const isApp = item.kind === "website" && item.platform === "app";
+  const isShopify = item.kind === "website" && item.platform === "shopify";
   const title =
     item.kind === "website"
-      ? `${item.title} — ${isApp ? (item.appStoreUrl ? "Android & iOS App" : "Android App") : item.team ? "Product" : "Website"} Case Study`
+      ? `${item.title} — ${isShopify ? "Shopify Store" : isApp ? (item.appStoreUrl ? "Android & iOS App" : "Android App") : item.team ? "Product" : "Website"} Case Study`
       : item.campaignType.toLowerCase().includes("meta") ||
           item.campaignType.toLowerCase().includes("facebook") ||
           item.campaignType.toLowerCase().includes("instagram")
@@ -45,7 +46,16 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
       item.campaignType.toLowerCase().includes("facebook") ||
       item.campaignType.toLowerCase().includes("instagram"));
 
-  const keywords = isApp
+  const keywords = isShopify
+    ? [
+        "Shopify store case study India",
+        `${item.industry.split("·")[0].trim().toLowerCase()} Shopify store developer`,
+        "ethnic wear online store",
+        "custom Shopify theme sections",
+        "freelance Shopify developer India",
+        "Shopify developer portfolio",
+      ]
+    : isApp
     ? [
         `${item.industry.split("·")[1].trim().toLowerCase()}`,
         `${item.industry.split("·")[0].trim().toLowerCase()} app developer India`,
@@ -120,6 +130,8 @@ export default async function WorkItemPage({ params }: PageProps<"/work/[slug]">
         heading={
           item.kind === "website" && item.platform === "app"
             ? "Want an app like this?"
+            : item.kind === "website" && item.platform === "shopify"
+            ? "Want a store like this?"
             : item.kind === "website"
             ? "Want a website like this?"
             : item.campaignType?.toLowerCase().includes("meta") ||
@@ -131,6 +143,8 @@ export default async function WorkItemPage({ params }: PageProps<"/work/[slug]">
         text={
           item.kind === "website" && item.platform === "app"
             ? "Tell me what your customers need to do in the app. I'll suggest the main screens, the backend it needs and a realistic scope for iOS and Android."
+            : item.kind === "website" && item.platform === "shopify"
+            ? "Tell me what you sell and roughly how many products you have. I'll suggest a structure for your store and a realistic scope."
             : item.kind === "website"
             ? "Tell me about your business and what your website needs to do. I'll suggest a structure and a realistic scope."
             : item.campaignType?.toLowerCase().includes("meta") ||

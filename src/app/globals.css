@@ -10,6 +10,7 @@
   --lime: #c8f169;
   --lavender: #d8ccff;
   --peach: #ffd5be;
+  --sky: #cfe5f7;
   --stone: #e8e4da;
   --white: #ffffff;
   --muted: #66645e;
@@ -22,6 +23,7 @@
   --color-lime: var(--lime);
   --color-lavender: var(--lavender);
   --color-peach: var(--peach);
+  --color-sky: var(--sky);
   --color-stone: var(--stone);
   --color-white: var(--white);
   --color-muted: var(--muted);

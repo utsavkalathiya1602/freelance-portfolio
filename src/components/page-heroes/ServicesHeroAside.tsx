@@ -3,27 +3,21 @@ import { ArrowRight, Plus } from "lucide-react";
 import { services, type Service } from "@/data/services";
 import { priceFrom } from "@/data/pricing";
 
-const toneBg = { lime: "bg-lime", lavender: "bg-lavender", peach: "bg-peach" } as const;
+const toneBg = { lime: "bg-lime", lavender: "bg-lavender", peach: "bg-peach", sky: "bg-sky" } as const;
 
 /** How each service is engaged — complements the detailed cards further down the page. */
 const engagement: Record<string, { type: string; pricing: string }> = {
   "web-development": { type: "Project-based", pricing: "Quoted per project" },
+  "shopify-development": { type: "Project-based", pricing: "Quoted per project" },
   "app-development": { type: "Project-based", pricing: "Quoted per project" },
   "digital-marketing": { type: "Ongoing", pricing: "Monthly management + your ad spend" },
 };
 
-const bySlug = (slug: Service["slug"]) => services.find((service) => service.slug === slug);
-
 /**
- * Two staggered columns of equal-style cards: Website + App on the left, Marketing + "Need both?"
- * on the right. Digital Marketing stays top-right so its lavender card sits in front of
- * PageHeader's peach accent block (a peach card there would blend into it).
+ * A 2 × 2 grid of the four services with "Need both?" across the bottom. Shopify's sky card is
+ * top-right, in front of PageHeader's peach accent block (a peach card there would blend into it).
  */
-const leftColumn = [bySlug("web-development"), bySlug("app-development")];
-const rightColumn = [bySlug("digital-marketing")];
-const number: Record<string, string> = { "web-development": "01", "app-development": "02", "digital-marketing": "03" };
-
-function ServiceTile({ service }: { service: Service }) {
+function ServiceTile({ service, number }: { service: Service; number: string }) {
   const Icon = service.icon;
   const info = engagement[service.slug];
   return (
@@ -35,7 +29,7 @@ function ServiceTile({ service }: { service: Service }) {
         <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-ink text-white">
           <Icon aria-hidden="true" className="h-5 w-5" />
         </span>
-        <span className="font-display text-sm font-semibold text-ink/60">{number[service.slug]}</span>
+        <span className="font-display text-sm font-semibold text-ink/60">{number}</span>
       </div>
       <p className="mt-8 font-display text-2xl font-bold leading-tight tracking-[-0.03em] text-ink">{service.title}</p>
       {info ? (
@@ -64,16 +58,18 @@ function CombinedTile() {
   return (
     <a
       href="#combined-heading"
-      className="group flex h-full flex-col rounded-[var(--radius-panel)] bg-ink p-6 text-white transition-colors duration-150 hover:bg-ink/90"
+      className="group flex flex-col gap-5 rounded-[var(--radius-panel)] bg-ink p-6 text-white transition-colors duration-150 hover:bg-ink/90 sm:flex-row sm:items-center"
     >
-      <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-lime text-ink">
+      <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-lime text-ink">
         <Plus aria-hidden="true" className="h-5 w-5" />
       </span>
-      <span className="mt-8 block font-display text-2xl font-bold leading-tight tracking-[-0.03em]">Need both?</span>
-      <span className="mt-3 block text-sm leading-relaxed text-white/70">
-        Landing page + search campaign, planned together
+      <span className="flex-1">
+        <span className="block font-display text-xl font-bold leading-tight tracking-[-0.03em]">Need both?</span>
+        <span className="mt-1 block text-sm leading-relaxed text-white/70">
+          Landing page + search campaign, planned together
+        </span>
       </span>
-      <span className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-semibold text-lime">
+      <span className="inline-flex items-center gap-2 text-sm font-semibold text-lime">
         See how
         <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" />
       </span>
@@ -84,23 +80,12 @@ function CombinedTile() {
 export function ServicesHeroAside() {
   return (
     <ul className="grid gap-4 sm:grid-cols-2">
-      <li className="grid gap-4">
-        {leftColumn.map((service) =>
-          service ? (
-            <div key={service.slug}>
-              <ServiceTile service={service} />
-            </div>
-          ) : null,
-        )}
-      </li>
-      <li className="grid content-start gap-4 sm:pt-10">
-        {rightColumn.map((service) =>
-          service ? (
-            <div key={service.slug}>
-              <ServiceTile service={service} />
-            </div>
-          ) : null,
-        )}
+      {services.map((service, index) => (
+        <li key={service.slug}>
+          <ServiceTile service={service} number={`0${index + 1}`} />
+        </li>
+      ))}
+      <li className="sm:col-span-2">
         <CombinedTile />
       </li>
     </ul>

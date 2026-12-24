@@ -2,7 +2,7 @@
  * Captures real desktop and mobile screenshots of live project websites
  * using a local Chromium-based browser (Microsoft Edge or Chrome) in headless mode.
  *
- * Run:  node scripts/capture-screenshots.mts [slug]
+ * Run:  node scripts/capture-screenshots.mts [slug] [shot,shot]
  * Output: public/images/projects/<slug>/<name>.jpg  (local fallback; upload with `npm run images:upload`)
  *
  * Set BROWSER_PATH to use a different Chromium browser executable.
@@ -18,11 +18,25 @@ type Shot = {
   device: "desktop" | "mobile";
   /** CSS selector to scroll to, or "top". */
   target: string;
+  /** Another page of the site to capture, relative to `url`. Defaults to the site's main page. */
+  path?: string;
 };
 
 type Site = { slug: string; url: string; shots: Shot[] };
 
 const sites: Site[] = [
+  {
+    slug: "muhaave",
+    url: "https://muhaave.com/",
+    shots: [
+      { name: "desktop-home", device: "desktop", target: "top" },
+      { name: "desktop-collections", device: "desktop", target: "text:Collections" },
+      { name: "desktop-price", device: "desktop", target: "text:Shop by Price" },
+      { name: "desktop-collection-page", device: "desktop", target: "top", path: "/collections/suit-sets" },
+      { name: "mobile-home", device: "mobile", target: "top" },
+      { name: "mobile-collection", device: "mobile", target: "top", path: "/collections/suit-sets" },
+    ],
+  },
   {
     slug: "devam-event-studio",
     url: "https://devamevent.onrender.com/",
@@ -164,14 +178,20 @@ async function evaluate<T>(cdp: CDP, expression: string): Promise<T> {
   return result.result.value;
 }
 
+/** Finds what scrolls: the window, or an inner wrapper on sites (such as some Shopify themes) that scroll inside one. */
+const scrollerScript = `(document.querySelector('.page-wrapper') && document.documentElement.scrollHeight <= innerHeight + 1
+  ? document.querySelector('.page-wrapper')
+  : document.scrollingElement)`;
+
 /** Scrolls through the page so lazy images and scroll-reveal content render, then returns to the top. */
 const warmUpScript = `(async () => {
+  const scroller = ${scrollerScript};
   const step = Math.round(innerHeight * 0.8);
-  for (let y = 0; y < document.documentElement.scrollHeight; y += step) {
-    scrollTo(0, y);
+  for (let y = 0; y < scroller.scrollHeight; y += step) {
+    scroller.scrollTo({ top: y, behavior: 'instant' });
     await new Promise((r) => setTimeout(r, 250));
   }
-  scrollTo(0, 0);
+  scroller.scrollTo({ top: 0, behavior: 'instant' });
   await new Promise((r) => setTimeout(r, 800));
   return document.documentElement.scrollHeight;
 })()`;
@@ -183,11 +203,14 @@ const hideOverlaysScript = `(() => {
     while (node && node !== document.body && getComputedStyle(node).position !== 'fixed') node = node.parentElement;
     (node && node !== document.body ? node : el).style.setProperty('display', 'none', 'important');
   }
+  // Newsletter pop-ups and other dialogs that open on a timer would cover the page.
+  for (const dialog of document.querySelectorAll('dialog[open]')) dialog.close();
+  for (const el of document.querySelectorAll('[class*="mv-pop"]')) el.style.setProperty('display', 'none', 'important');
   return true;
 })()`;
 
 function scrollScript(target: string): string {
-  if (target === "top") return "(scrollTo(0, 0), true)";
+  if (target === "top") return `(${scrollerScript}.scrollTo({ top: 0, behavior: 'instant' }), true)`;
   const finder = target.startsWith("text:")
     ? `[...document.querySelectorAll('h1,h2,h3')].find((el) => el.textContent.trim().includes(${JSON.stringify(target.slice(5))}))`
     : `document.querySelector(${JSON.stringify(target)})`;
@@ -195,8 +218,9 @@ function scrollScript(target: string): string {
     const el = ${finder};
     if (!el) return false;
     // Scroll to the heading itself (wrapping sections can span the whole page), leaving room for a sticky header.
-    const top = el.getBoundingClientRect().top + scrollY;
-    scrollTo(0, Math.max(0, top - (innerWidth < 768 ? 120 : 160)));
+    const scroller = ${scrollerScript};
+    const top = el.getBoundingClientRect().top + scroller.scrollTop;
+    scroller.scrollTo({ top: Math.max(0, top - (innerWidth < 768 ? 120 : 160)), behavior: 'instant' });
     return true;
   })()`;
 }
@@ -223,14 +247,18 @@ async function capture(port: number, site: Site, outDir: string) {
         await cdp.send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 5 });
       }
 
-      const loaded = cdp.once("Page.loadEventFired", 120_000);
-      await cdp.send("Page.navigate", { url: site.url });
-      await loaded;
-      await sleep(4000);
-      await evaluate(cdp, warmUpScript);
-      await evaluate(cdp, hideOverlaysScript);
-
+      let currentUrl = "";
       for (const shot of shots) {
+        const url = new URL(shot.path ?? "", site.url).href;
+        if (url !== currentUrl) {
+          const loaded = cdp.once("Page.loadEventFired", 120_000);
+          await cdp.send("Page.navigate", { url });
+          await loaded;
+          await sleep(4000);
+          await evaluate(cdp, warmUpScript);
+          currentUrl = url;
+        }
+        await evaluate(cdp, hideOverlaysScript);
         const found = await evaluate<boolean>(cdp, scrollScript(shot.target));
         if (!found) {
           console.warn(`  ! ${site.slug}/${shot.name}: target "${shot.target}" not found, skipped`);
@@ -251,6 +279,7 @@ async function capture(port: number, site: Site, outDir: string) {
 
 async function main() {
   const only = process.argv[2];
+  const names = process.argv[3]?.split(",");
   const selected = only ? sites.filter((site) => site.slug === only) : sites;
   if (selected.length === 0) throw new Error(`Unknown slug "${only}". Options: ${sites.map((s) => s.slug).join(", ")}`);
 
@@ -279,7 +308,8 @@ async function main() {
       console.log(`${site.slug} — ${site.url}`);
       const outDir = join("public", "images", "projects", site.slug);
       await mkdir(outDir, { recursive: true });
-      await capture(port, site, outDir);
+      const shots = names ? site.shots.filter((shot) => names.includes(shot.name)) : site.shots;
+      await capture(port, { ...site, shots }, outDir);
     }
   } finally {
     // Close the whole browser process tree (Chromium spawns helper processes).

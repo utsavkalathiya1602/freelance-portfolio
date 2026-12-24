@@ -77,3 +77,40 @@ export function AppIllustration() {
     </figure>
   );
 }
+
+/** Static wireframe of an online store's product grid — an illustration, not a real store. */
+export function StoreIllustration() {
+  return (
+    <figure className="relative">
+      <div aria-hidden="true" className="rounded-[var(--radius-panel)] bg-sky p-5 sm:p-8">
+        <div className="overflow-hidden rounded-2xl border border-ink/15 bg-white">
+          <div className="flex items-center justify-between border-b border-line px-4 py-3">
+            <span className="font-display text-sm font-extrabold tracking-[-0.03em]">Your Store</span>
+            <span className="flex items-center gap-2">
+              <span className="h-2 w-8 rounded-full bg-stone" />
+              <span className="h-2 w-8 rounded-full bg-stone" />
+              <span className="inline-flex h-6 items-center rounded-full bg-ink px-2.5 text-[0.65rem] font-semibold text-white">
+                Cart 2
+              </span>
+            </span>
+          </div>
+          <div className="flex gap-2 px-5 pt-5">
+            <span className="h-6 w-16 rounded-full bg-ink" />
+            <span className="h-6 w-14 rounded-full bg-stone" />
+            <span className="h-6 w-20 rounded-full bg-stone" />
+          </div>
+          <div className="grid grid-cols-3 gap-3 p-5">
+            {["bg-peach", "bg-lavender", "bg-lime", "bg-lavender", "bg-lime", "bg-peach"].map((tone, index) => (
+              <span key={index} className="block">
+                <span className={`block aspect-[4/5] rounded-xl ${tone}`} />
+                <span className="mt-2 block h-2 w-4/5 rounded-full bg-stone" />
+                <span className="mt-1.5 block h-2 w-2/5 rounded-full bg-ink" />
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+      <figcaption className="mt-3 text-center text-xs text-muted">Illustration of a typical online store layout</figcaption>
+    </figure>
+  );
+}

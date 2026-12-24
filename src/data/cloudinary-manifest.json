@@ -194,6 +194,36 @@
     "height": 1387,
     "version": 1798002275
   },
+  "portfolio/projects/muhaave/desktop-collection-page": {
+    "width": 1440,
+    "height": 900,
+    "version": 1798111641
+  },
+  "portfolio/projects/muhaave/desktop-collections": {
+    "width": 1440,
+    "height": 900,
+    "version": 1798111642
+  },
+  "portfolio/projects/muhaave/desktop-home": {
+    "width": 1440,
+    "height": 900,
+    "version": 1798111643
+  },
+  "portfolio/projects/muhaave/desktop-price": {
+    "width": 1440,
+    "height": 900,
+    "version": 1798111643
+  },
+  "portfolio/projects/muhaave/mobile-collection": {
+    "width": 780,
+    "height": 1688,
+    "version": 1798111644
+  },
+  "portfolio/projects/muhaave/mobile-home": {
+    "width": 780,
+    "height": 1688,
+    "version": 1798111645
+  },
   "portfolio/projects/prompt-trend-app/icon": {
     "width": 256,
     "height": 256,

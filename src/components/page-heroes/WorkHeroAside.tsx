@@ -1,14 +1,15 @@
 import Link from "next/link";
-import { ArrowUpRight, Globe, Megaphone, Smartphone } from "lucide-react";
+import { ArrowUpRight, Globe, Megaphone, ShoppingBag, Smartphone } from "lucide-react";
 import { websiteProjects } from "@/data/projects";
+import { shopifyProjects } from "@/data/shopify";
 import { adsClients } from "@/data/clients";
 import { appProjects } from "@/data/apps";
 import { ProjectScreenshot } from "@/components/projects/ProjectScreenshot";
 
 /** Real screenshots of a featured live project, plus counts derived from the project data. */
 export function WorkHeroAside() {
-  // Feature one of my own projects here; team products appear in the list below.
-  const project = websiteProjects.find((item) => item.featured && !item.team) ?? websiteProjects[0];
+  // Feature client work first, then one of my own projects; team products appear in the list below.
+  const project = [...shopifyProjects, ...websiteProjects].find((item) => item.featured && !item.team) ?? websiteProjects[0];
   if (!project) return null;
 
   const desktop = project.screenshots.find((shot) => shot.device === "desktop");
@@ -43,11 +44,16 @@ export function WorkHeroAside() {
         </span>
       </Link>
 
-      <dl className="grid grid-cols-3 gap-3 sm:gap-4">
+      <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <div className="rounded-[var(--radius-card)] border border-ink/10 bg-lime p-5">
           <Globe aria-hidden="true" className="h-5 w-5" />
           <dt className="mt-4 text-sm font-medium text-ink/70">Websites</dt>
           <dd className="font-display text-4xl font-bold tracking-[-0.03em] text-ink">{websiteProjects.length}</dd>
+        </div>
+        <div className="rounded-[var(--radius-card)] border border-ink/10 bg-sky p-5">
+          <ShoppingBag aria-hidden="true" className="h-5 w-5" />
+          <dt className="mt-4 text-sm font-medium text-ink/70">Shopify</dt>
+          <dd className="font-display text-4xl font-bold tracking-[-0.03em] text-ink">{shopifyProjects.length}</dd>
         </div>
         <div className="rounded-[var(--radius-card)] border border-ink/10 bg-peach p-5">
           <Smartphone aria-hidden="true" className="h-5 w-5" />

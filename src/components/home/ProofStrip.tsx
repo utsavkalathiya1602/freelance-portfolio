@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, BadgeCheck, FileText, Megaphone, Smartphone } from "lucide-react";
+import { ArrowUpRight, FileText, Megaphone, ShoppingBag, Smartphone } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 
 /**
@@ -20,10 +20,10 @@ const proof = [
     href: "/work/jio-store-ved-road",
   },
   {
-    icon: BadgeCheck,
-    value: "Website + ads",
-    label: "for a family-run event studio",
-    href: "/work/devam-event-studio",
+    icon: ShoppingBag,
+    value: "Shopify store",
+    label: "live for a women's ethnic wear brand",
+    href: "/work/muhaave",
   },
   {
     icon: FileText,

@@ -180,7 +180,7 @@ export default function HireWebDeveloperIndiaPage() {
           title="Services and starting prices."
           description="Every project gets a fixed written quote. These are the starting points for a small project."
         />
-        <ul className="mt-12 grid gap-5 md:grid-cols-3">
+        <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {services.map((service) => {
             const Icon = service.icon;
             return (

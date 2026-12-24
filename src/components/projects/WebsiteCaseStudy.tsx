@@ -14,7 +14,8 @@ export function WebsiteCaseStudy({ project }: { project: WebsiteProject }) {
   const mobileShots = project.screenshots.filter((shot) => shot.device === "mobile");
   const appShots = project.screenshots.filter((shot) => shot.device === "app");
   const isApp = project.platform === "app";
-  const thing = isApp ? "app" : "website";
+  const isShopify = project.platform === "shopify";
+  const thing = isApp ? "app" : isShopify ? "store" : "website";
 
   return (
     <article>
@@ -47,7 +48,7 @@ export function WebsiteCaseStudy({ project }: { project: WebsiteProject }) {
       <Section labelledBy="overview-heading">
         <ProjectOverview
           overview={project.overview}
-          problemTitle={isApp ? "What the app needed to do" : project.team ? "What the product needed to do" : "What the website needed to do"}
+          problemTitle={isApp ? "What the app needed to do" : project.team ? "What the product needed to do" : `What the ${thing} needed to do`}
           problem={
             <ul className="space-y-2">
               {project.goals.map((goal) => (
@@ -72,7 +73,9 @@ export function WebsiteCaseStudy({ project }: { project: WebsiteProject }) {
               description={
                 project.team
                   ? `${project.title} is a team product. These are the parts I worked on as a developer.`
-                  : `I designed and built ${project.title} myself. These are the main parts of the build.`
+                  : project.nature === "client"
+                    ? `I built ${project.title} for a client. These are the main parts of the build.`
+                    : `I designed and built ${project.title} myself. These are the main parts of the build.`
               }
             />
             <FeatureList items={project.contributions} columns={1} />
@@ -184,7 +187,7 @@ export function WebsiteCaseStudy({ project }: { project: WebsiteProject }) {
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
             <Button href={project.liveUrl} external size="lg">
-              {isApp ? "Get it on Google Play" : "Visit live website"}
+              {isApp ? "Get it on Google Play" : isShopify ? "Visit live store" : "Visit live website"}
               <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
             </Button>
             {project.appStoreUrl ? (

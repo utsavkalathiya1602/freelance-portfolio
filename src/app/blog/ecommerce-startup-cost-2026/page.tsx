@@ -83,11 +83,11 @@ export default function Article() {
       <h2 id="platform-costs">Platform and website costs</h2>
 
       <h3>Option 1: Shopify</h3>
-      <p>Shopify&apos;s current plans for Indian merchants:</p>
+      <p>Shopify&apos;s plans on its India pricing page (checked 24 December 2026, before tax):</p>
       <ul>
-        <li><strong>Basic:</strong> $39/month (~₹3,250/month, ~₹39,000/year)</li>
-        <li><strong>Shopify:</strong> $105/month (~₹8,750/month, ~₹1,05,000/year)</li>
-        <li><strong>Advanced:</strong> $399/month (~₹33,250/month, ~₹3,99,000/year)</li>
+        <li><strong>Basic:</strong> ₹1,994/month, or ₹1,800/month billed yearly (₹21,600/year)</li>
+        <li><strong>Grow:</strong> ₹7,447/month, or ₹6,700/month billed yearly (₹80,400/year)</li>
+        <li><strong>Advanced:</strong> ₹30,164/month, or ₹27,100/month billed yearly (₹3,25,200/year)</li>
       </ul>
       <p>
         Note: Shopify Payments is not available in India. You will use Razorpay, PayU, or CCAvenue — which
@@ -220,25 +220,25 @@ export default function Article() {
       <h3>Lean dropshipping store (Shopify Basic)</h3>
       <ul>
         <li>Domain: ₹1,000</li>
-        <li>Shopify Basic (year one): ₹39,000</li>
+        <li>Shopify Basic (year one, billed yearly): ₹21,600</li>
         <li>Premium theme: ₹0 (free theme)</li>
         <li>Apps: ₹12,000/year</li>
         <li>Product photography: ₹0 (supplier images)</li>
         <li>Marketing (3 months test): ₹30,000</li>
       </ul>
-      <p><strong>Year one total: ~₹82,000 + transaction fees</strong></p>
+      <p><strong>Year one total: ~₹65,000 + transaction fees</strong></p>
 
       <h3>Small own-product store (Shopify + photographer)</h3>
       <ul>
         <li>Domain + GST registration: ₹5,000</li>
-        <li>Shopify Basic (year one): ₹39,000</li>
+        <li>Shopify Basic (year one, billed yearly): ₹21,600</li>
         <li>Premium theme: ₹20,000</li>
         <li>Apps: ₹18,000/year</li>
         <li>Product photography (30 products): ₹30,000</li>
         <li>Packing supplies: ₹8,000</li>
         <li>Marketing (6 months): ₹90,000</li>
       </ul>
-      <p><strong>Year one total: ~₹2,10,000 + transaction fees</strong></p>
+      <p><strong>Year one total: ~₹1,93,000 + transaction fees</strong></p>
 
       <h3>Serious custom store (own tech + brand)</h3>
       <ul>
@@ -277,7 +277,7 @@ export default function Article() {
 
       <p>
         For the platform decision this budget analysis feeds into, read{" "}
-        <Link href="/blog/shopify-vs-custom-ecommerce-website">Shopify vs custom e-commerce website</Link>.
+        <Link href="/blog/shopify-vs-custom-ecommerce-website">Shopify vs custom e-commerce website</Link>{" "}and{" "}<Link href="/blog/shopify-store-cost-india">Shopify store cost in India</Link>.
         For increasing the return on your store once launched, see{" "}
         <Link href="/blog/online-store-traffic-no-sales">why your online store gets traffic but no sales</Link>.
       </p>

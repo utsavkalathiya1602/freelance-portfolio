@@ -25,7 +25,7 @@ export function ProjectHero({ item }: { item: WorkItem }) {
   const liveUrl = item.kind === "website" ? item.liveUrl : item.kind === "ads-client" ? item.profileUrl : undefined;
   const isApp = item.kind === "website" && item.platform === "app";
   const liveLabel =
-    item.kind === "ads-client" ? (item.profileLabel ?? "View business profile") : isApp ? "View on Google Play" : "Live demo";
+    item.kind === "ads-client" ? (item.profileLabel ?? "View business profile") : isApp ? "View on Google Play" : item.platform === "shopify" ? "Visit live store" : "Live demo";
   const sourceUrl = item.kind === "website" ? item.sourceUrl : undefined;
   const appStoreUrl = item.kind === "website" ? item.appStoreUrl : undefined;
 
@@ -48,7 +48,9 @@ export function ProjectHero({ item }: { item: WorkItem }) {
                   ? appStoreUrl
                     ? "Android & iOS app project"
                     : "Mobile app project"
-                  : "Website project"
+                  : item.platform === "shopify"
+                    ? "Shopify store project"
+                    : "Website project"
                 : `Digital marketing · ${item.status === "Active" ? "Active client" : "Past client work"}`}
             </Eyebrow>
             <h1 className="font-display text-[2.6rem] font-bold leading-[1.02] tracking-[-0.04em] text-ink text-balance sm:text-6xl lg:text-[4.2rem]">

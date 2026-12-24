@@ -6,6 +6,7 @@ import { Container } from "@/components/ui/Container";
 import { ProjectGrid } from "@/components/projects/ProjectGrid";
 import { ProjectShowcaseList } from "@/components/projects/ProjectShowcaseList";
 import { websiteProjects } from "@/data/projects";
+import { shopifyProjects } from "@/data/shopify";
 import { appProjects } from "@/data/apps";
 import { ProjectFilters } from "@/components/projects/ProjectFilters";
 import { ContactCTA } from "@/components/home/ContactCTA";
@@ -34,6 +35,7 @@ export const metadata: Metadata = pageMetadata({
     "React.js website examples",
     "Android app developer portfolio",
     "mobile app portfolio India",
+    "Shopify store portfolio India",
   ],
 });
 
@@ -48,6 +50,8 @@ export default function WorkPage() {
       content:
         category.id === "website" ? (
           <ProjectShowcaseList projects={websiteProjects} />
+        ) : category.id === "shopify" ? (
+          <ProjectShowcaseList projects={shopifyProjects} />
         ) : category.id === "app" ? (
           <ProjectShowcaseList projects={appProjects} />
         ) : (
@@ -63,7 +67,7 @@ export default function WorkPage() {
       <PageHeader
         eyebrow="Work"
         title="Built to work. Ready to try."
-        description="Explore a collection of web development projects showcasing my experience in building modern websites, full-stack applications, mobile apps and business-focused digital solutions. From SaaS platforms and Android apps live on Google Play to responsive business websites, each project demonstrates my approach to functionality, user experience, and clean development. Explore live projects, view real screenshots, and try available demos."
+        description="Explore a collection of web development projects showcasing my experience in building modern websites, full-stack applications, mobile apps and business-focused digital solutions. From SaaS platforms, a Shopify store and Android apps live on Google Play to responsive business websites, each project demonstrates my approach to functionality, user experience, and clean development. Explore live projects, view real screenshots, and try available demos."
         aside={<WorkHeroAside />}
       >
       </PageHeader>

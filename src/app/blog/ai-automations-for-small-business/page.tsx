@@ -280,9 +280,10 @@ export default function Article() {
         existing subscriptions at the Pro/Business tier.
       </p>
       <p>
-        <strong>For WhatsApp:</strong> No built-in AI drafting currently exists in WhatsApp Business,
-        but WhatsApp Business API + a custom AI backend can generate draft replies visible to the
-        agent in a CRM before they are sent.
+        <strong>For WhatsApp:</strong> Meta now offers its own Business Agent on the WhatsApp Business
+        Platform, charged by usage. A custom AI backend can also draft replies for a person to approve
+        in a CRM before they are sent. See{" "}
+        <Link href="/blog/whatsapp-automation-small-business">WhatsApp automation and its costs</Link>.
       </p>
 
       <h2 id="automation-8">8. Competitor and market monitoring</h2>

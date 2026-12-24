@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { websiteProjects } from "@/data/projects";
+import { shopifyProjects } from "@/data/shopify";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
@@ -9,7 +10,7 @@ import { adsClients } from "@/data/clients";
 import { appProjects } from "@/data/apps";
 
 export function FeaturedProjects() {
-  const projects = websiteProjects.filter((project) => project.featured);
+  const projects = [...shopifyProjects, ...websiteProjects].filter((project) => project.featured);
   const clients = adsClients.filter((client) => client.featured);
   const apps = appProjects.filter((app) => app.featured);
 
@@ -20,7 +21,7 @@ export function FeaturedProjects() {
           eyebrow="Selected work"
           id="work-heading"
           title="Work worth exploring."
-          description="Websites, web apps and Android apps I've built or worked on — open them and try them yourself."
+          description="Websites, a Shopify store, web apps and mobile apps I've built or worked on — open them and try them yourself."
         />
         <Button href="/work" variant="outline" className="self-start lg:self-auto">
           View all projects

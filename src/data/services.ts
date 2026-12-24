@@ -13,15 +13,17 @@ import {
   RefreshCw,
   Search,
   ShieldCheck,
+  ShoppingBag,
   Smartphone,
   Store,
+  Tags,
   Wrench,
   Target,
   UserRound,
   Users,
 } from "lucide-react";
 
-export type ServiceSlug = "web-development" | "app-development" | "digital-marketing";
+export type ServiceSlug = "web-development" | "shopify-development" | "app-development" | "digital-marketing";
 
 export type Service = {
   slug: ServiceSlug;
@@ -31,7 +33,7 @@ export type Service = {
   description: string;
   includes: string[];
   cta: string;
-  tone: "lime" | "lavender" | "peach";
+  tone: "lime" | "lavender" | "peach" | "sky";
   icon: LucideIcon;
 };
 
@@ -53,6 +55,24 @@ export const services: Service[] = [
     cta: "Explore Web Development",
     tone: "lime",
     icon: Code2,
+  },
+  {
+    slug: "shopify-development",
+    title: "Shopify Development",
+    shortTitle: "Shopify",
+    href: "/services/shopify-development",
+    description:
+      "Shopify stores for product brands: new store setup, theme customisation and custom sections, so you can sell online and manage orders yourself.",
+    includes: [
+      "New Shopify stores",
+      "Theme customisation",
+      "Custom theme sections",
+      "Collections, filters and product pages",
+      "Improvements to an existing store",
+    ],
+    cta: "Explore Shopify Development",
+    tone: "sky",
+    icon: ShoppingBag,
   },
   {
     slug: "app-development",
@@ -229,6 +249,65 @@ export const marketingOfferings: Offering[] = [
     title: "Review & optimisation",
     description: "Regular reviews of costs, results and search terms, with changes based on what the data shows.",
     icon: BarChart3,
+  },
+];
+
+export const shopifyOfferings: Offering[] = [
+  {
+    title: "New Shopify stores",
+    description: "Theme, pages, menus and policies set up in your own Shopify account, ready for your products.",
+    icon: Store,
+  },
+  {
+    title: "Theme customisation",
+    description: "Your colours, fonts and layout on a Shopify theme, so the store doesn't look like everyone else's.",
+    icon: LayoutTemplate,
+  },
+  {
+    title: "Custom sections",
+    description: "Sliders, shop-by-price blocks, brand stories and more, which you can edit in Shopify's theme editor.",
+    icon: Code2,
+  },
+  {
+    title: "Collections and filters",
+    description: "A clear structure for your catalogue, so shoppers can narrow it down by category, price or material.",
+    icon: Tags,
+  },
+  {
+    title: "Store improvements",
+    description: "Fixing layout problems, improving the phone experience and tidying product pages on a store you already have.",
+    icon: RefreshCw,
+  },
+  {
+    title: "Marketing setup",
+    description: "WhatsApp chat, email sign-up, search basics and tracking, ready for when you start running ads.",
+    icon: Megaphone,
+  },
+];
+
+export const shopifyAudiences = [
+  "Clothing, jewellery, beauty and home brands that want their own online store",
+  "Shops selling on Instagram or WhatsApp that want proper product pages and checkout",
+  "Marketplace sellers who want a store under their own name",
+  "Shopify store owners whose theme looks generic or works poorly on phones",
+];
+
+export const shopifyProcess: ProcessStep[] = [
+  {
+    title: "Discover",
+    description: "We talk about your products, customers and budget, and check that Shopify is the right choice.",
+  },
+  {
+    title: "Plan",
+    description: "I propose the theme, pages, custom sections and collections, with a written quote and timeline.",
+  },
+  {
+    title: "Build",
+    description: "I build the store in your Shopify account and share a preview link as it progresses.",
+  },
+  {
+    title: "Launch",
+    description: "We place a test order, connect your domain, go live, and I show you how to manage the store.",
   },
 ];
 

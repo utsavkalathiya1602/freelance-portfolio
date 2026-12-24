@@ -67,12 +67,12 @@ export function ServiceHero({
                   <Link
                     href={service.href}
                     aria-current={active ? "page" : undefined}
-                    className={`inline-flex h-9 items-center rounded-full px-4 text-sm font-semibold transition-colors duration-150 ${
+                    className={`inline-flex h-9 items-center rounded-full px-3 text-[0.8rem] sm:px-4 sm:text-sm font-semibold transition-colors duration-150 ${
                       active ? "bg-ink text-white" : "text-ink hover:bg-stone"
                     }`}
                   >
-                    <span className="lg:hidden">{service.shortTitle}</span>
-                    <span className="hidden lg:inline">{service.title}</span>
+                    <span className="xl:hidden">{service.shortTitle}</span>
+                    <span className="hidden xl:inline">{service.title}</span>
                   </Link>
                 </li>
               );

@@ -419,6 +419,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "A practical comparison of Shopify and custom-built e-commerce websites — costs, flexibility, scalability, maintenance, and which option genuinely suits different business sizes and goals.",
     publishedAt: "2026-10-25",
+    updatedAt: "2026-12-24",
     tag: "E-Commerce",
     readingMinutes: 9,
   },
@@ -446,6 +447,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "A complete breakdown of e-commerce startup costs in 2026 — platform fees, payment processing, product photography, shipping, marketing, and maintenance — with fixed vs variable cost analysis.",
     publishedAt: "2026-10-25",
+    updatedAt: "2026-12-24",
     tag: "E-Commerce",
     readingMinutes: 7,
   },
@@ -474,7 +476,8 @@ export const blogPosts: BlogPost[] = [
     description:
       "Ten AI automations small businesses can actually implement — lead qualification, support triage, meeting summaries, document processing, and more — with cost, setup effort, and privacy notes for each.",
     publishedAt: "2026-10-25",
-    tag: "Business & Technology",
+    updatedAt: "2026-12-24",
+    tag: "Automation",
     readingMinutes: 9,
   },
   {
@@ -704,7 +707,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "An honest breakdown of what AI agents can automate today, where human judgment is mandatory, the math behind compounding errors, and realistic costs.",
     publishedAt: "2026-11-16",
-    tag: "Business & Technology",
+    tag: "Automation",
     readingMinutes: 9,
   },
   {
@@ -1045,6 +1048,79 @@ export const blogPosts: BlogPost[] = [
     tag: "SEO & AI Search",
     readingMinutes: 7,
   },
+  // ── Web, app, automation and Shopify ────────────────────────────
+  {
+    slug: "shopify-store-cost-india",
+    title: "Shopify Store Cost in India: Plans, Fees and Hidden Costs",
+    description:
+      "What a Shopify store costs in India: current plan prices in rupees, the 2% fee many people miss, themes, apps and an example first-year budget.",
+    publishedAt: "2026-12-24",
+    tag: "E-Commerce",
+    readingMinutes: 4,
+  },
+  {
+    slug: "shopify-mobile-app",
+    title: "How to Turn Your Shopify Store into a Mobile App",
+    description:
+      "Shopify app builder or custom app? How a Shopify mobile app works, what it costs to run, which features matter and when your store needs one.",
+    publishedAt: "2026-12-24",
+    tag: "E-Commerce",
+    readingMinutes: 4,
+  },
+  {
+    slug: "whatsapp-automation-small-business",
+    title: "WhatsApp Automation for Small Business: Free Tools vs API",
+    description:
+      "What you can automate for free in WhatsApp Business, when you need the API, what it costs in India after the October 2026 change, and 6 ideas.",
+    publishedAt: "2026-12-24",
+    tag: "Automation",
+    readingMinutes: 4,
+  },
+  {
+    slug: "zapier-vs-make-vs-n8n",
+    title: "Zapier vs Make vs n8n: Which Automation Tool to Choose?",
+    description:
+      "Zapier vs Make vs n8n compared for small businesses: current prices, what each one counts, a worked cost example and which one to choose.",
+    publishedAt: "2026-12-24",
+    tag: "Automation",
+    readingMinutes: 4,
+  },
+  {
+    slug: "how-to-build-mvp-app",
+    title: "How to Build an MVP App: From Idea to First Users",
+    description:
+      "How to build an MVP app in 5 steps: check the problem, test a prototype, cut the feature list, build for Android and iOS, and launch small.",
+    publishedAt: "2026-12-24",
+    tag: "App Development",
+    readingMinutes: 5,
+  },
+  {
+    slug: "app-maintenance-cost",
+    title: "App Maintenance Cost: What You Pay After Launch",
+    description:
+      "What it costs to maintain a mobile app each year: store fees, hosting, updates and developer time, with a simple rule of thumb and a checklist.",
+    publishedAt: "2026-12-24",
+    tag: "App Development",
+    readingMinutes: 4,
+  },
+  {
+    slug: "website-vs-web-app",
+    title: "Website vs Web App: Which Does Your Business Need?",
+    description:
+      "The difference between a website and a web app in plain English, with examples, typical timelines, starting prices and five questions to decide.",
+    publishedAt: "2026-12-24",
+    tag: "Website Development",
+    readingMinutes: 4,
+  },
+  {
+    slug: "add-online-booking-to-website",
+    title: "How to Add Online Booking to Your Website (4 Ways)",
+    description:
+      "Four ways to add online booking to your website, from a simple form to a custom system, with must-have features, no-show tips and a checklist.",
+    publishedAt: "2026-12-24",
+    tag: "Website Development",
+    readingMinutes: 4,
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
@@ -1055,7 +1131,7 @@ export function getBlogPost(slug: string): BlogPost | undefined {
  * Topics that match the services offered, in display order. Articles in other topics stay
  * published, but are listed after these and are not offered as related reading from them.
  */
-const coreTopics = ["Website Development", "App Development", "Web Development", "Digital Marketing", "SEO & AI Search", "E-Commerce"];
+const coreTopics = ["Website Development", "App Development", "Web Development", "Digital Marketing", "SEO & AI Search", "E-Commerce", "Automation"];
 
 function isCoreTopic(tag: string): boolean {
   return coreTopics.includes(tag);

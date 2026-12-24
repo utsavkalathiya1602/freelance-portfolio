@@ -1,5 +1,6 @@
 import type { ProjectNature, WebsiteProject, WorkCategory, WorkItem } from "../types/project";
 import { websiteProjects } from "./projects";
+import { shopifyProjects } from "./shopify";
 import { appProjects } from "./apps";
 import { adsClients } from "./clients";
 
@@ -8,6 +9,11 @@ export const workCategories: { id: WorkCategory; label: string; description: str
     id: "website",
     label: "Website Development",
     description: "Modern websites, full-stack applications and SaaS products I've built or worked on.",
+  },
+  {
+    id: "shopify",
+    label: "Shopify Stores",
+    description: "Online stores I've built on Shopify for clients. Open them and browse.",
   },
   {
     id: "app",
@@ -21,7 +27,7 @@ export const workCategories: { id: WorkCategory; label: string; description: str
   },
 ];
 
-export const allWork: WorkItem[] = [...websiteProjects, ...appProjects, ...adsClients];
+export const allWork: WorkItem[] = [...websiteProjects, ...shopifyProjects, ...appProjects, ...adsClients];
 
 /** Short labels for how a website project came about. */
 export const natureLabels: Record<ProjectNature, string> = {
@@ -35,7 +41,7 @@ export const natureLabels: Record<ProjectNature, string> = {
 /** Which Work page category an item belongs to. */
 export function categoryOf(item: WorkItem): WorkCategory {
   if (item.kind === "ads-client") return "digital-marketing";
-  return item.platform === "app" ? "app" : "website";
+  return item.platform === "app" || item.platform === "shopify" ? item.platform : "website";
 }
 
 export function getWorkItem(slug: string): WorkItem | undefined {
@@ -48,12 +54,13 @@ export function getWebsiteProject(slug: string | undefined): WebsiteProject | un
 
 /**
  * Related items in the same Work category. Marketing clients fall back to live websites
- * while there is only one client; apps fall back to the team web products they sit alongside.
+ * while there is only one client, and so do Shopify stores; apps fall back to the team web products
+ * they sit alongside.
  */
 export function getRelatedWork(item: WorkItem, limit = 2): WorkItem[] {
   const sameKind = allWork.filter((other) => categoryOf(other) === categoryOf(item) && other.slug !== item.slug);
   const fallback =
-    item.kind === "ads-client"
+    item.kind === "ads-client" || item.platform === "shopify"
       ? websiteProjects
       : item.platform === "app"
         ? websiteProjects.filter((project) => project.team)
