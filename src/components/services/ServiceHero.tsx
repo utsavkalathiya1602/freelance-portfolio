@@ -107,11 +107,11 @@ export function ServiceHero({
             </div>
             {price ? (
               <p className="mt-6 text-sm text-muted">
-                <span className="mr-2 inline-flex rounded-full bg-lime px-3 py-1 font-semibold text-ink">
+                <span className="mr-2 inline-block whitespace-nowrap rounded-full bg-lime px-3 py-1 font-semibold text-ink">
                   <PriceText>{price}</PriceText>
                 </span>
                 for {startingPrices[current].example} · fixed written quote before work starts ·{" "}
-                <Link href="/website-cost-calculator" className="font-semibold text-ink underline underline-offset-4">
+                <Link href="/website-cost-calculator" className="whitespace-nowrap font-semibold text-ink underline underline-offset-4">
                   Estimate your cost
                 </Link>
               </p>

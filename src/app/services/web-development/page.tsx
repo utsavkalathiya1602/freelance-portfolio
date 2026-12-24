@@ -92,6 +92,7 @@ export default function WebDevelopmentPage() {
           <SectionHeading
             eyebrow="Who it's for"
             id="fit-heading"
+            className="lg:sticky lg:top-28 lg:self-start"
             title="A good fit for small teams with real goals."
             description="I work best with businesses that want a dependable website, honest advice and a direct line to the person building it."
           />

@@ -175,6 +175,32 @@ summary::-webkit-details-marker {
   text-decoration-color: var(--ink);
 }
 
+/* Long web addresses in source lists break instead of widening the page. */
+.article-body {
+  overflow-wrap: break-word;
+}
+
+/* Long code lines scroll inside the block instead of making the page wider than the phone. */
+.article-body pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.article-body pre:not([class]) {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--stone);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.article-body pre code {
+  padding: 0;
+  background: none;
+  overflow-wrap: normal;
+}
+
 .article-body code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.875em;

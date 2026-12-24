@@ -97,6 +97,7 @@ export default function AppDevelopmentPage() {
           <SectionHeading
             eyebrow="Who it's for"
             id="fit-heading"
+            className="lg:sticky lg:top-28 lg:self-start"
             title="A good fit when customers use you often."
             description="Apps work best for things people do again and again. If customers only need to find you and get in touch, a website is usually the better first step."
           />
@@ -132,7 +133,7 @@ export default function AppDevelopmentPage() {
           title="Apps I've worked on."
           description="All three are live, published by Elpiora Technology: inBond on Google Play and the App Store, ClinicQ and Prompt Trend on Google Play. Read what each app does, or install it and try it yourself."
         />
-        <ul className="mt-12 grid gap-6 md:grid-cols-2 lg:gap-8">
+        <ul className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {appProjects.map((app) => (
             <li key={app.slug}>
               <ProjectCard item={app} headingLevel="h3" />

@@ -25,7 +25,7 @@ export function ProjectOverview({
         <h3 className="mt-10 font-display text-2xl font-bold tracking-[-0.02em] text-ink">{problemTitle}</h3>
         <div className="mt-3 leading-relaxed text-muted">{problem}</div>
       </div>
-      <div className="rounded-[var(--radius-card)] border border-line bg-white p-6 sm:p-8">
+      <div className="rounded-[var(--radius-card)] border border-line bg-white p-6 sm:p-8 lg:sticky lg:top-28 lg:self-start">
         <h3 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink">{goalsTitle}</h3>
         <ol className="mt-6 space-y-4">
           {goals.map((goal, index) => (

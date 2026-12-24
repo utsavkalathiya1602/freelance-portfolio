@@ -113,6 +113,7 @@ export default function ShopifyDevelopmentPage() {
           <SectionHeading
             eyebrow="Who it's for"
             id="fit-heading"
+            className="lg:sticky lg:top-28 lg:self-start"
             title="A good fit when you sell products."
             description="Shopify looks after hosting, checkout and stock. That leaves the design, the products and the marketing to focus on."
           />

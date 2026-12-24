@@ -271,6 +271,7 @@ export default function ServicesPage() {
           <SectionHeading
             eyebrow="Why work with me"
             id="why-heading"
+            className="lg:sticky lg:top-28 lg:self-start"
             title="Clear terms, from the first message."
             description="What you can expect on every project, and the costs that sit outside a quote — so you can budget properly from the start."
           />

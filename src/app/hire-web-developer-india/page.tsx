@@ -196,7 +196,7 @@ export default function HireWebDeveloperIndiaPage() {
                   <span className="mt-5 font-display text-xl font-bold text-ink">{service.title}</span>
                   <span className="mt-2 text-[0.95rem] leading-relaxed text-muted">{service.description}</span>
                   {startingPricesUsd[service.slug] ? (
-                    <span className="mt-5 inline-flex self-start rounded-full bg-lime px-3 py-1 text-sm font-semibold text-ink">
+                    <span className="mt-5 self-start whitespace-nowrap rounded-full bg-lime px-3 py-1 text-sm font-semibold text-ink">
                       <PriceText>{`From ${startingPricesUsd[service.slug]}`}</PriceText>
                     </span>
                   ) : null}

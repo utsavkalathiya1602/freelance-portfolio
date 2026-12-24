@@ -52,8 +52,8 @@ export function Footer() {
   return (
     <footer className="bg-ink text-white">
       <Container className="py-14 sm:py-16">
-        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
-          <div className="max-w-sm">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] lg:gap-12">
+          <div className="col-span-2 max-w-sm lg:col-span-1">
             <Link href="/" className="font-display text-4xl font-extrabold tracking-[-0.04em] text-white">
               {siteConfig.brandMark}
             </Link>
@@ -81,7 +81,7 @@ export function Footer() {
             </nav>
           ))}
 
-          <div>
+          <div className="col-span-2 lg:col-span-1">
             <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-white/50">Get in touch</h2>
             <ul className="mt-4 space-y-3 text-sm">
               <li>

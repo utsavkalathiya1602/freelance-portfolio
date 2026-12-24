@@ -112,9 +112,12 @@ export default function WebsiteCostCalculatorPage() {
                         <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" />
                       </span>
                       <span className="mt-6 text-sm font-semibold text-ink">{service.title}</span>
-                      <span className="mt-1 font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
-                        <span className="mr-1 font-sans text-sm font-medium tracking-normal">From</span>
-                        <PriceText>{price}</PriceText>
+                      <span className="mt-1 flex items-baseline gap-1.5 whitespace-nowrap text-sm font-medium text-ink">
+                        <span>From</span>
+                        <span className="font-display text-2xl font-bold tracking-[-0.02em] tabular-nums sm:text-3xl">
+                          <PriceText short>{price}</PriceText>
+                        </span>
+                        <span className="price-usd text-xs font-semibold">USD</span>
                       </span>
                       <span className="mt-1 text-sm text-ink/75">
                         {unit ? "a month, " : ""}for {example}

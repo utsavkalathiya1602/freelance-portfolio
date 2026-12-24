@@ -61,7 +61,8 @@ export function WebsiteCaseStudy({ project }: { project: WebsiteProject }) {
           }
           goalsTitle={isApp ? "How the app does that" : project.team ? "How the product does that" : "How it was built to do that"}
           goals={project.approach}
-        />      </Section>
+        />
+      </Section>
 
       {project.contributions?.length ? (
         <Section labelledBy="contribution-heading">
@@ -69,6 +70,7 @@ export function WebsiteCaseStudy({ project }: { project: WebsiteProject }) {
             <SectionHeading
               eyebrow="My role"
               id="contribution-heading"
+              className="lg:sticky lg:top-28 lg:self-start"
               title={project.team ? "My contribution." : "What I built."}
               description={
                 project.team
@@ -133,7 +135,7 @@ export function WebsiteCaseStudy({ project }: { project: WebsiteProject }) {
           description={`How the ${thing} is organised, and what ${isApp ? "users" : "visitors"} can do ${isApp ? "in" : "on"} it.`}
         />
         <div className="mt-12 grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
-          <ol className="divide-y divide-line overflow-hidden rounded-[var(--radius-card)] border border-line bg-white">
+          <ol className="divide-y divide-line overflow-hidden lg:self-start rounded-[var(--radius-card)] border border-line bg-white">
             {project.sections.map((section, index) => (
               <li key={section.name} className="grid grid-cols-[2.5rem_1fr] gap-3 p-5">
                 <span className="font-display text-sm font-bold text-muted">{String(index + 1).padStart(2, "0")}</span>
@@ -165,7 +167,7 @@ export function WebsiteCaseStudy({ project }: { project: WebsiteProject }) {
       {project.outcome?.length ? (
         <Section tone="stone" labelledBy="outcome-heading">
           <div className="grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
-            <SectionHeading eyebrow="Outcome" id="outcome-heading" title="Where it stands." />
+            <SectionHeading eyebrow="Outcome" id="outcome-heading" title="Where it stands." className="lg:sticky lg:top-28 lg:self-start" />
             <FeatureList items={project.outcome} columns={1} />
           </div>
         </Section>

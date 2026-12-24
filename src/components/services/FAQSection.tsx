@@ -1,5 +1,8 @@
-import { Plus } from "lucide-react";
+import { MessageCircle, Plus } from "lucide-react";
 import type { FAQ } from "@/data/faqs";
+import { mailtoHref, whatsappHref } from "@/config/site";
+import { whatsappMessages } from "@/lib/whatsapp";
+import { Button } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { PriceText } from "@/components/currency/PriceText";
@@ -17,12 +20,32 @@ export function FAQSection({
   title = "Frequently asked questions",
   description = "Straight answers to the questions clients ask most often.",
 }: FAQSectionProps) {
+  const whatsapp = whatsappHref(whatsappMessages.default);
+
   return (
     <>
       <FAQSchema faqs={faqs} />
       <Section tone="white" labelledBy="faq-heading">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
-          <SectionHeading eyebrow="FAQ" id="faq-heading" title={title} description={description} />
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <SectionHeading eyebrow="FAQ" id="faq-heading" title={title} description={description} />
+            {/* Fills the space beside longer lists. Phones already have the contact section and quote bar. */}
+            {faqs.length > 3 ? (
+              <div className="mt-8 hidden rounded-[var(--radius-card)] border border-line bg-ivory p-6 lg:block">
+                <h3 className="font-display text-xl font-bold tracking-[-0.02em] text-ink">Have another question?</h3>
+                <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">Ask me directly. You’ll get an answer from me, not a sales team.</p>
+                <Button
+                  href={whatsapp ?? mailtoHref("Question about your services")}
+                  external={Boolean(whatsapp)}
+                  variant="dark"
+                  className="mt-5"
+                >
+                  <MessageCircle aria-hidden="true" className="h-4 w-4" />
+                  {whatsapp ? "Ask on WhatsApp" : "Ask by email"}
+                </Button>
+              </div>
+            ) : null}
+          </div>
           <div className="divide-y divide-line border-y border-line">
             {faqs.map((faq) => (
               <details key={faq.question} className="group">

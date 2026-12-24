@@ -8,10 +8,10 @@ const toneBg = { lime: "bg-lime", lavender: "bg-lavender", peach: "bg-peach", sk
 
 /** One short line per service, so each card says what you get. Details are further down the page. */
 const summaries: Record<ServiceSlug, string> = {
-  "web-development": "Business sites, landing pages and web apps",
+  "web-development": "Business sites, landing pages and custom web apps",
   "shopify-development": "New stores, theme changes and custom sections",
-  "app-development": "iOS and Android apps, built and published",
-  "digital-marketing": "Google Ads, Meta Ads and local SEO",
+  "app-development": "iOS and Android apps, built and published for you",
+  "digital-marketing": "Google Ads, Meta Ads and local SEO for your area",
 };
 
 function ServiceTile({ service }: { service: Service }) {
@@ -31,14 +31,16 @@ function ServiceTile({ service }: { service: Service }) {
         </span>
       </span>
       <span className="mt-4 font-display text-lg font-bold leading-tight tracking-[-0.03em] text-ink">{service.title}</span>
-      <span className="mt-1.5 text-sm leading-snug text-ink/75">{summaries[service.slug]}</span>
-      <span className="mt-auto pt-3 text-sm text-ink">
+      <span className="mt-1.5 text-pretty text-sm leading-snug text-ink/75">{summaries[service.slug]}</span>
+      <span className="mt-auto flex items-baseline gap-1.5 whitespace-nowrap pt-3 text-sm text-ink">
         {price ? (
           <>
-            From <span className="font-display text-lg font-bold tracking-[-0.02em]">
-              <PriceText>{price}</PriceText>
+            <span>From</span>
+            <span className="font-display text-2xl font-bold leading-none tracking-[-0.02em] tabular-nums">
+              <PriceText short>{price}</PriceText>
             </span>
-            {unit ? " a month" : ""}
+            <span className="price-usd text-xs font-semibold">USD</span>
+            {unit ? <span>{unit}</span> : null}
           </>
         ) : (
           "Quoted per project"

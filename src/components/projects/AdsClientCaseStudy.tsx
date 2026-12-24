@@ -61,6 +61,7 @@ export function AdsClientCaseStudy({ client }: { client: AdsClientProject }) {
           <SectionHeading
             eyebrow="My role"
             id="role-heading"
+            className="lg:sticky lg:top-28 lg:self-start"
             title={client.status === "Active" ? "What I manage." : "What I managed."}
             description={
               client.status === "Active"

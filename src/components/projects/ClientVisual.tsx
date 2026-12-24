@@ -39,7 +39,7 @@ export function ClientVisual({ client, size = "card" }: ClientVisualProps) {
             </span>
             <span className="min-w-0">
               <span className="block text-xs font-semibold uppercase tracking-[0.12em] text-muted">1 · Social scroll</span>
-              <span className="block truncate text-sm text-ink">Someone scrolls Facebook or Instagram</span>
+              <span className="block text-sm leading-snug sm:truncate text-ink">Someone scrolls Facebook or Instagram</span>
             </span>
           </li>
           <li className="flex items-center gap-3 rounded-2xl border border-line bg-white p-4">
@@ -48,7 +48,7 @@ export function ClientVisual({ client, size = "card" }: ClientVisualProps) {
             </span>
             <span className="min-w-0">
               <span className="block text-xs font-semibold uppercase tracking-[0.12em] text-muted">2 · Ad impression</span>
-              <span className="block truncate text-sm text-ink">Targeted ad with event creative & copy</span>
+              <span className="block text-sm leading-snug sm:truncate text-ink">Targeted ad with event creative & copy</span>
             </span>
           </li>
           <li className="flex items-center gap-3 rounded-2xl bg-ink p-4 text-white">
@@ -57,7 +57,7 @@ export function ClientVisual({ client, size = "card" }: ClientVisualProps) {
             </span>
             <span className="min-w-0">
               <span className="block text-xs font-semibold uppercase tracking-[0.12em] text-white/60">3 · Enquiry</span>
-              <span className="block truncate text-sm">{client.clientName}</span>
+              <span className="block text-sm leading-snug sm:truncate">{client.clientName}</span>
             </span>
           </li>
         </ol>
@@ -69,7 +69,7 @@ export function ClientVisual({ client, size = "card" }: ClientVisualProps) {
             </span>
             <span className="min-w-0">
               <span className="block text-xs font-semibold uppercase tracking-[0.12em] text-muted">1 · Local search</span>
-              <span className="block truncate text-sm text-ink">Someone nearby searches for telecom services</span>
+              <span className="block text-sm leading-snug sm:truncate text-ink">Someone nearby searches for telecom services</span>
             </span>
           </li>
           <li className="flex items-center gap-3 rounded-2xl border border-line bg-white p-4">
@@ -78,7 +78,7 @@ export function ClientVisual({ client, size = "card" }: ClientVisualProps) {
             </span>
             <span className="min-w-0">
               <span className="block text-xs font-semibold uppercase tracking-[0.12em] text-muted">2 · Search ad</span>
-              <span className="block truncate text-sm text-ink">Accurate store details in {client.location.city}</span>
+              <span className="block text-sm leading-snug sm:truncate text-ink">Accurate store details in {client.location.city}</span>
             </span>
           </li>
           <li className="flex items-center gap-3 rounded-2xl bg-ink p-4 text-white">
@@ -87,7 +87,7 @@ export function ClientVisual({ client, size = "card" }: ClientVisualProps) {
             </span>
             <span className="min-w-0">
               <span className="block text-xs font-semibold uppercase tracking-[0.12em] text-white/60">3 · Store visit</span>
-              <span className="block truncate text-sm">{client.clientName}</span>
+              <span className="block text-sm leading-snug sm:truncate">{client.clientName}</span>
             </span>
           </li>
         </ol>
