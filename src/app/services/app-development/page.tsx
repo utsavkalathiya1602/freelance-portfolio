@@ -6,7 +6,7 @@ import { siteConfig } from "@/config/site";
 import { appAudiences, appOfferings, appProcess } from "@/data/services";
 import { appProjects } from "@/data/apps";
 import { blogPosts } from "@/data/blog";
-import { ProjectCard } from "@/components/projects/ProjectCard";
+import { ProjectShowcaseList } from "@/components/projects/ProjectShowcaseList";
 import { appFaqs } from "@/data/faqs";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -133,13 +133,9 @@ export default function AppDevelopmentPage() {
           title="Apps I've worked on."
           description="All three are live, published by Elpiora Technology: inBond on Google Play and the App Store, ClinicQ and Prompt Trend on Google Play. Read what each app does, or install it and try it yourself."
         />
-        <ul className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {appProjects.map((app) => (
-            <li key={app.slug}>
-              <ProjectCard item={app} headingLevel="h3" />
-            </li>
-          ))}
-        </ul>
+        <div className="mt-12">
+          <ProjectShowcaseList projects={appProjects} />
+        </div>
       </Section>
 
       <Section labelledBy="guides-heading">

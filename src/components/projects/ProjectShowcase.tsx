@@ -15,11 +15,13 @@ type ProjectShowcaseProps = {
 export function ProjectShowcase({ project, reverse = false, priority = false }: ProjectShowcaseProps) {
   const href = `/work/${project.slug}`;
   const category = project.industry.split(" · ")[0];
-  const stack = project.stack.flatMap((group) => group.items).slice(0, 5);
   const isApp = project.platform === "app";
+  // For apps, only the platforms: the second group says "Mobile app development" for every app.
+  const stack = (isApp ? project.stack.slice(0, 1) : project.stack).flatMap((group) => group.items).slice(0, 5);
+  const bothStores = isApp && Boolean(project.appStoreUrl);
 
   return (
-    <article className="grid overflow-hidden rounded-[var(--radius-panel)] border border-line bg-white lg:grid-cols-[1.15fr_1fr]">
+    <article className={`grid overflow-hidden rounded-[var(--radius-panel)] border border-line bg-white ${reverse ? "lg:grid-cols-[1fr_1.15fr]" : "lg:grid-cols-[1.15fr_1fr]"}`}>
       <Link href={href} tabIndex={-1} aria-hidden="true" className={reverse ? "lg:order-2" : ""}>
         <WebsiteVisual project={project} size="showcase" priority={priority} />
       </Link>
@@ -33,7 +35,7 @@ export function ProjectShowcase({ project, reverse = false, priority = false }: 
           </span>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1 text-xs font-semibold text-ink">
             <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#2f9e5b]" />
-            {isApp ? "Live on Google Play" : "Live"}
+            {isApp ? (bothStores ? "Live on both stores" : "Live on Google Play") : "Live"}
           </span>
         </div>
 
@@ -66,10 +68,10 @@ export function ProjectShowcase({ project, reverse = false, priority = false }: 
           </ul>
         </div>
 
-        <div className="mt-auto flex flex-col gap-3 pt-8 sm:flex-row">
+        <div className="mt-auto flex flex-col gap-3 pt-8 sm:flex-row sm:flex-wrap">
           <Link
             href={href}
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-ink bg-ink px-5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-lime hover:text-ink"
+            className={`inline-flex h-11 items-center justify-center gap-2 rounded-full border border-ink bg-ink px-5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-lime hover:text-ink ${bothStores ? "sm:basis-full" : ""}`}
           >
             View case study
             <ArrowRight aria-hidden="true" className="h-4 w-4" />
@@ -79,12 +81,24 @@ export function ProjectShowcase({ project, reverse = false, priority = false }: 
             href={project.liveUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-ink/25 px-5 text-sm font-semibold text-ink transition-colors duration-150 hover:border-ink hover:bg-ivory"
+            className={`inline-flex h-11 items-center justify-center gap-2 rounded-full border border-ink/25 px-5 text-sm font-semibold text-ink transition-colors duration-150 hover:border-ink hover:bg-ivory ${bothStores ? "sm:flex-1" : ""}`}
           >
-            {isApp ? "View on Google Play" : "Visit live site"}
+            {isApp ? (bothStores ? "Google Play" : "View on Google Play") : "Visit live site"}
             <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
             <span className="sr-only">(opens {project.title} {isApp ? "on Google Play " : ""}in a new tab)</span>
           </a>
+          {project.appStoreUrl ? (
+            <a
+              href={project.appStoreUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-ink/25 px-5 text-sm font-semibold text-ink transition-colors duration-150 hover:border-ink hover:bg-ivory sm:flex-1"
+            >
+              App Store
+              <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+              <span className="sr-only">(opens {project.title} on the App Store in a new tab)</span>
+            </a>
+          ) : null}
         </div>
       </div>
     </article>
