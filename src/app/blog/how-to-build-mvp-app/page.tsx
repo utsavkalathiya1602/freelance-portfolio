@@ -175,7 +175,8 @@ export default function Article() {
       <ArticleChecklist title="Am I ready to build?" items={checklist} />
       <p>
         For a budget range, read <Link href="/blog/app-development-cost-india-2026">app development cost in India</Link>{" "}
-        and <Link href="/blog/app-maintenance-cost">what an app costs after launch</Link>.
+        and <Link href="/blog/app-maintenance-cost">what an app costs after launch</Link>. For dates, read{" "}
+        <Link href="/blog/how-long-to-build-website-or-app">how long an app takes to build</Link>.
       </p>
 
       <ArticleFAQ faqs={faqs} />

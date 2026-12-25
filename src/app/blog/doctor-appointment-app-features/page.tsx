@@ -187,6 +187,7 @@ export default function Article() {
         See how a live clinic app looks in the <Link href="/work/clinicq-app">ClinicQ case study</Link>, or read about
         the <Link href="/services/app-development">App Development service</Link>. When you’re ready to launch, here’s
         how to <Link href="/blog/publish-app-google-play-app-store">publish on Google Play and the App Store</Link>.
+        Need a website first? Read the <Link href="/blog/clinic-website-guide">clinic website guide</Link>.
       </p>
     </ArticleLayout>
   );

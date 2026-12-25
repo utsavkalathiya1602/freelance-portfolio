@@ -247,6 +247,8 @@ export default function Article() {
       <p>
         For the Google Business Profile setup and verification process in detail, see the{" "}
         <Link href="/blog/google-business-profile-guide-india">Google Business Profile setup guide</Link>.
+        For message templates and Google’s rules, read{" "}
+        <Link href="/blog/how-to-get-google-reviews">how to get more Google reviews</Link>.
         For broader local SEO strategy, visit the{" "}
         <Link href="/services/digital-marketing">Digital Marketing service page</Link>.
       </p>

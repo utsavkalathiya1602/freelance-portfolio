@@ -270,6 +270,8 @@ export default function Article() {
         <Link href="/blog/ecommerce-startup-cost-2026">the real cost of starting an e-commerce business in 2026</Link>.
         For optimizing your store&apos;s product pages, read the{" "}
         <Link href="/blog/product-page-seo-ai-shopping">product page SEO and AI shopping guide</Link>.
+        Already have a store elsewhere? See{" "}
+        <Link href="/blog/move-website-to-shopify-seo">how to move to Shopify without losing SEO</Link>.
       </p>
     </ArticleLayout>
   );

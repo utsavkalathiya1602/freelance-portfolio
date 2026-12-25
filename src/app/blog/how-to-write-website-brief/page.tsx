@@ -264,6 +264,7 @@ export default function Article() {
         or, if you’re outside India,{" "}
         <Link href="/blog/hire-web-developer-from-india">how to hire a web developer from India</Link>. Before
         launch day, use our <Link href="/blog/website-launch-checklist">website launch checklist</Link>.
+        For planning dates, see <Link href="/blog/how-long-to-build-website-or-app">how long a website or app takes to build</Link>.
       </p>
 
       <ArticleFAQ faqs={faqs} />

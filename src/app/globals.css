@@ -180,6 +180,18 @@ summary::-webkit-details-marker {
   overflow-wrap: break-word;
 }
 
+/* Message templates and example replies. */
+.article-body blockquote {
+  padding: 1rem 1.25rem;
+  border-left: 4px solid var(--lime);
+  border-radius: 0 1rem 1rem 0;
+  background: var(--white);
+}
+
+.article-body blockquote p {
+  color: var(--ink);
+}
+
 /* Long code lines scroll inside the block instead of making the page wider than the phone. */
 .article-body pre {
   max-width: 100%;

@@ -1121,6 +1121,60 @@ export const blogPosts: BlogPost[] = [
     tag: "Website Development",
     readingMinutes: 4,
   },
+  {
+    slug: "how-long-to-build-website-or-app",
+    title: "How Long Does It Take to Build a Website or App?",
+    description:
+      "Realistic timelines for a landing page, business website, online store, web app and mobile app, what causes delays, and how to launch sooner.",
+    publishedAt: "2026-12-25",
+    tag: "Website Development",
+    readingMinutes: 4,
+  },
+  {
+    slug: "app-rejected-app-store-google-play",
+    title: "App Rejected by the App Store or Google Play? Reasons and Fixes",
+    description:
+      "Why Apple and Google reject apps, how to fix each problem, how to reply to the review team, and a checklist to pass on your next submission.",
+    publishedAt: "2026-12-25",
+    tag: "App Development",
+    readingMinutes: 5,
+  },
+  {
+    slug: "how-to-get-google-reviews",
+    title: "How to Get More Google Reviews (Without Breaking the Rules)",
+    description:
+      "How to ask customers for Google reviews, with ready-to-send WhatsApp messages, reply examples for bad reviews, and the mistakes Google doesn't allow.",
+    publishedAt: "2026-12-25",
+    tag: "SEO & AI Search",
+    readingMinutes: 4,
+  },
+  {
+    slug: "clinic-website-guide",
+    title: "Clinic Website Guide: Pages, Booking and Rules for Doctors",
+    description:
+      "What to put on a clinic or doctor's website, how to add booking, how to protect patient data, and what India's October 2026 advertising rules don't allow.",
+    publishedAt: "2026-12-25",
+    tag: "Website Development",
+    readingMinutes: 5,
+  },
+  {
+    slug: "how-to-set-up-shopify-store",
+    title: "How to Set Up a Shopify Store: 10 Steps to Your First Sale",
+    description:
+      "Set up a Shopify store step by step: products, theme, payments, cash on delivery, shipping, policies and test orders, with a launch checklist.",
+    publishedAt: "2026-12-25",
+    tag: "E-Commerce",
+    readingMinutes: 4,
+  },
+  {
+    slug: "move-website-to-shopify-seo",
+    title: "How to Move Your Store to Shopify Without Losing SEO",
+    description:
+      "Move from WooCommerce, Wix or a custom store to Shopify safely: what transfers, how to map 301 redirects, a launch-day plan and what to check after.",
+    publishedAt: "2026-12-25",
+    tag: "E-Commerce",
+    readingMinutes: 4,
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {

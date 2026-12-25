@@ -119,7 +119,8 @@ export default function Article() {
 
               <h2>How long before you see results?</h2>
               <p>
-                After verification and completing your profile, it usually takes 2 to 6 weeks before your listing starts appearing consistently in local search results. Building reviews and posting updates regularly accelerates this process.
+                After verification and completing your profile, it usually takes 2 to 6 weeks before your listing starts appearing consistently in local search results. Building reviews and posting updates regularly accelerates this process. Here is{" "}
+                <Link href="/blog/how-to-get-google-reviews">how to ask for Google reviews the right way</Link>.
               </p>
               <p>
                 If you want additional visibility beyond what the Google Business Profile provides, see the{" "}

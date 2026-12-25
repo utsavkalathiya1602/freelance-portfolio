@@ -169,7 +169,8 @@ export default function Article() {
       <p>
         Still deciding on a platform? Compare{" "}
         <Link href="/blog/shopify-vs-custom-ecommerce-website">Shopify vs a custom e-commerce website</Link>, and check your
-        overall numbers in the <Link href="/blog/ecommerce-startup-cost-2026">e-commerce startup cost guide</Link>.
+        overall numbers in the <Link href="/blog/ecommerce-startup-cost-2026">e-commerce startup cost guide</Link>. Ready to begin?
+        Follow the <Link href="/blog/how-to-set-up-shopify-store">10 steps to set up a Shopify store</Link>.
       </p>
 
       <h2 id="checklist">Budget checklist</h2>

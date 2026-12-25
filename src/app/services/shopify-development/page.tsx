@@ -45,9 +45,12 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const guides = [
+  "how-to-set-up-shopify-store",
   "shopify-store-cost-india",
+  "move-website-to-shopify-seo",
   "shopify-vs-custom-ecommerce-website",
   "shopify-mobile-app",
+  "online-store-traffic-no-sales",
 ].flatMap((slug) => getBlogPost(slug) ?? []);
 
 const shopifyVsCustom = [

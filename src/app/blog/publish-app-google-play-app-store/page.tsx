@@ -211,7 +211,7 @@ export default function Article() {
       </ul>
       <p>
         A rejection isn’t the end. Both stores tell you which rule was broken; fix it, reply in the review thread and
-        resubmit.
+        resubmit. See the <Link href="/blog/app-rejected-app-store-google-play">common rejection reasons and how to fix them</Link>.
       </p>
 
       <h2 id="checklist">Submission checklist</h2>
