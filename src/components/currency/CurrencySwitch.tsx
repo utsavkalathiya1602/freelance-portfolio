@@ -16,8 +16,12 @@ export function CurrencySwitch({ tone = "light" }: { tone?: "light" | "dark" }) 
     <div
       role="group"
       aria-label="Currency"
-      className={`flex shrink-0 rounded-full p-1 ${dark ? "bg-white/10" : "border border-line bg-white"}`}
+      className={`currency-switch relative grid shrink-0 grid-cols-2 rounded-full p-[3px] ${
+        dark ? "currency-switch-dark bg-white/10" : "border border-line bg-white"
+      }`}
     >
+      {/* The pill that slides behind the chosen currency; its position comes from <html data-currency>. */}
+      <span aria-hidden="true" className="currency-thumb absolute inset-y-[3px] left-[3px] w-[calc(50%-3px)] rounded-full" />
       {options.map(({ value, symbol, label }) => (
         <button
           key={value}
@@ -27,11 +31,10 @@ export function CurrencySwitch({ tone = "light" }: { tone?: "light" | "dark" }) 
           title={label}
           onClick={() => setCurrency(value)}
           data-currency-option={value}
-          className={`currency-option inline-flex h-8 items-center justify-center rounded-full text-sm font-semibold transition-colors duration-150 ${
-            dark ? "currency-option-dark px-3" : "w-8"
-          }`}
+          className="currency-option relative inline-flex h-7 items-center justify-center gap-0.5 rounded-full px-2 text-[0.6875rem] font-bold tracking-[0.02em]"
         >
-          {dark ? `${symbol} ${value}` : symbol}
+          <span className="currency-symbol text-[0.8125rem] leading-none">{symbol}</span>
+          {value}
         </button>
       ))}
     </div>

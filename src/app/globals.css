@@ -252,18 +252,53 @@ html[data-currency="USD"] .price-inr {
   display: none;
 }
 
+.currency-thumb {
+  background: var(--ink);
+  box-shadow: 0 2px 6px rgb(23 23 23 / 0.25);
+  transition: transform 250ms cubic-bezier(0.3, 1.2, 0.4, 1);
+}
+
+html[data-currency="USD"] .currency-thumb {
+  transform: translateX(100%);
+}
+
 .currency-option {
   cursor: pointer;
+  color: var(--muted);
+  transition: color 150ms;
+}
+
+.currency-option:hover {
+  color: var(--ink);
 }
 
 html:not([data-currency="USD"]) .currency-option[data-currency-option="INR"],
 html[data-currency="USD"] .currency-option[data-currency-option="USD"] {
-  background: var(--ink);
   color: var(--white);
 }
 
-html:not([data-currency="USD"]) .currency-option-dark[data-currency-option="INR"],
-html[data-currency="USD"] .currency-option-dark[data-currency-option="USD"] {
+html:not([data-currency="USD"]) .currency-option[data-currency-option="INR"] .currency-symbol,
+html[data-currency="USD"] .currency-option[data-currency-option="USD"] .currency-symbol {
+  color: var(--lime);
+}
+
+/* On ink backgrounds the pill is lime and its text is ink. */
+.currency-switch-dark .currency-thumb {
   background: var(--lime);
+  box-shadow: none;
+}
+
+.currency-switch-dark .currency-option {
+  color: rgb(255 255 255 / 0.75);
+}
+
+.currency-switch-dark .currency-option:hover {
+  color: var(--white);
+}
+
+html:not([data-currency="USD"]) .currency-switch-dark .currency-option[data-currency-option="INR"],
+html[data-currency="USD"] .currency-switch-dark .currency-option[data-currency-option="USD"],
+html:not([data-currency="USD"]) .currency-switch-dark .currency-option[data-currency-option="INR"] .currency-symbol,
+html[data-currency="USD"] .currency-switch-dark .currency-option[data-currency-option="USD"] .currency-symbol {
   color: var(--ink);
 }
