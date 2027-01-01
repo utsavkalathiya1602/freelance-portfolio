@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, MessageCircle, Monitor, Smartphone } from "lucide-react";
 import { siteConfig, whatsappHref } from "@/config/site";
@@ -22,6 +22,15 @@ type View = { design: PreviewDesign; small: boolean };
 export function FullSitePreview() {
   const [view, setView] = useState<View | null>(null);
   const [asPhone, setAsPhone] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+
+  // Next.js keeps a page you leave in the document, hidden, so going back is quick. The mark that
+  // hides this site's menu and footer (see globals.css) must be removed then, or they stay hidden.
+  useLayoutEffect(() => {
+    const element = root.current;
+    element?.setAttribute("data-full-site", "");
+    return () => element?.removeAttribute("data-full-site");
+  }, []);
 
   // The design comes after "#" in the address, so it can only be read in the browser.
   useEffect(() => {
@@ -53,7 +62,7 @@ export function FullSitePreview() {
     `inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors duration-150 ${on ? "bg-white text-ink" : "text-white hover:bg-white/15"}`;
 
   return (
-    <div data-full-site="" className={`min-h-screen ${asPhone && !view?.small ? "bg-stone" : "bg-white"}`}>
+    <div ref={root} data-full-site="" className={`min-h-screen ${asPhone && !view?.small ? "bg-stone" : "bg-white"}`}>
       <h1 className="sr-only">{name ? `Website preview for ${name}` : "Full website preview"}</h1>
       {view ? (
         <div
