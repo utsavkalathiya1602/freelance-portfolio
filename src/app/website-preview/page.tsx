@@ -43,7 +43,7 @@ export const metadata: Metadata = {
 };
 
 const steps = [
-  { title: "Play with it", text: "Type your name, then try colours and styles until one feels right.", tone: "bg-lime" },
+  { title: "Play with it", text: "Choose your business, then try colours and styles until one feels right.", tone: "bg-lime" },
   { title: "Share it", text: "Send the link to your partner, family or team. They see exactly the same design.", tone: "bg-peach" },
   { title: "Get it built", text: "Send it to me on WhatsApp. I reply with questions, a clear scope and a written price.", tone: "bg-lavender" },
 ];
@@ -64,7 +64,7 @@ const faqs = [
   },
   {
     question: "Will my real website look exactly like this?",
-    answer: "No, this is a starting idea with sample text and drawings. The real website is designed around your photos, services, prices and customers, and it can look quite different if you want.",
+    answer: "No, this is a starting idea with sample text and drawings. The prices and details in it are only examples. The real website is designed around your photos, services, prices and customers, and it can look quite different if you want.",
   },
   {
     question: "Do you save the business name I type?",
@@ -87,7 +87,7 @@ export default function WebsitePreviewPage() {
       <PageHeader
         eyebrow="Free tool"
         title="See your website before you pay for it."
-        description="Type your business name, choose a style and get a homepage idea in seconds, on a computer and a phone. Free, with no sign-up."
+        description="Choose your business, type its name and get a full one-page website idea in seconds, on a computer and a phone. Free, with no sign-up."
         accent={false}
         aside={
           <div className="relative pb-10 pr-8 sm:pb-12 sm:pr-12">

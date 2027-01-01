@@ -314,3 +314,14 @@ html:not([data-currency="USD"]) .currency-switch-dark .currency-option[data-curr
 html[data-currency="USD"] .currency-switch-dark .currency-option[data-currency-option="USD"] .currency-symbol {
   color: var(--ink);
 }
+
+/* Full-screen website preview: only the preview is shown, without this site's own menu and footer. */
+body:has([data-full-site]) {
+  padding-bottom: 0;
+}
+body:has([data-full-site]) > :not(main):not(script) {
+  display: none;
+}
+[data-site-view] [data-go] {
+  cursor: pointer;
+}

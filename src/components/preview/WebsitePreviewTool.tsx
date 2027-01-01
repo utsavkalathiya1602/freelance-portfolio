@@ -13,6 +13,7 @@ import {
   Gem,
   GraduationCap,
   House,
+  Maximize2,
   MessageCircle,
   PartyPopper,
   Rocket,
@@ -31,12 +32,13 @@ import {
   CITY_MAX,
   defaultDesign,
   designToHash,
+  fullPreviewPath,
   hashToDesign,
   NAME_MAX,
   palettes,
-  previewPath,
   previewStyles,
   sampleDesigns,
+  startingLooks,
   type BusinessType,
   type PaletteId,
   type PreviewDesign,
@@ -93,7 +95,9 @@ export function WebsitePreviewTool() {
     setCopied(false);
   };
 
-  const link = `${siteConfig.url}${previewPath}#${designToHash(design)}`;
+  const hash = `#${designToHash(design)}`;
+  // Shared links open the full-screen website; it has a button back to this page.
+  const link = `${siteConfig.url}${fullPreviewPath}${hash}`;
   const name = design.name.trim();
   const shareText = `${name ? `Look at this website idea for ${name}` : "See what your business website could look like"}: ${link}`;
   const buildHref = whatsappHref(
@@ -181,7 +185,7 @@ export function WebsitePreviewTool() {
                   key={id}
                   type="button"
                   aria-pressed={design.type === id}
-                  onClick={() => update({ type: id })}
+                  onClick={() => update({ type: id, ...startingLooks[id] })}
                   className={`${option(design.type === id)} flex min-h-11 items-center gap-2 px-3 text-left last:col-span-2 sm:last:col-span-1 lg:last:col-span-2`}
                 >
                   <Icon aria-hidden="true" className="h-4 w-4 shrink-0" />
@@ -262,9 +266,22 @@ export function WebsitePreviewTool() {
       <div id="preview-result">
         <div className="relative sm:pb-14 sm:pr-10">
           <div className="mx-auto mb-6 w-60 sm:absolute sm:bottom-0 sm:right-0 sm:z-10 sm:mb-0 sm:w-[24%]">
-            <PhoneFrame design={design} />
+            <PhoneFrame scroll design={design} />
           </div>
-          <DesktopFrame design={design} />
+          <DesktopFrame scroll design={design} />
+        </div>
+
+        <div className="mt-6 flex flex-col gap-4 sm:mt-4 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm text-muted">Scroll inside the screens to see every section, or open it like a real website.</p>
+          <Link
+            href={`${fullPreviewPath}${hash}`}
+            // Keeps the design in this page's address, so the browser's Back button returns to it.
+            onClick={() => window.history.replaceState(null, "", hash)}
+            className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-ink px-6 font-semibold text-white transition-colors duration-150 hover:bg-lime hover:text-ink"
+          >
+            <Maximize2 aria-hidden="true" className="h-4 w-4" />
+            View full website
+          </Link>
         </div>
 
         <div className="mt-8 rounded-[var(--radius-card)] bg-ink p-6 text-white sm:p-8">

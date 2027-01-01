@@ -170,6 +170,26 @@ export const sampleDesigns: (PreviewDesign & { id: string; note: string })[] = [
   { id: "hotel", name: "Casa Neem", city: "Goa", type: "hotel", color: "forest", style: "modern", note: "Fresh, friendly and quick to book" },
 ];
 
+/** Starting colour and style for each business, so every type opens with its own look. */
+export const startingLooks: Record<BusinessType, { color: PaletteId; style: PreviewStyle }> = {
+  salon: { color: "rose", style: "modern" },
+  clinic: { color: "ocean", style: "modern" },
+  restaurant: { color: "sunset", style: "bento" },
+  store: { color: "violet", style: "modern" },
+  gym: { color: "forest", style: "bold" },
+  hotel: { color: "forest", style: "modern" },
+  events: { color: "rose", style: "glow" },
+  coaching: { color: "ocean", style: "bento" },
+  fashion: { color: "mono", style: "magazine" },
+  jewellery: { color: "gold", style: "elegant" },
+  photography: { color: "mono", style: "elegant" },
+  property: { color: "sunset", style: "modern" },
+  startup: { color: "violet", style: "glow" },
+};
+
+/** The full-screen version of a preview. */
+export const fullPreviewPath = `${previewPath}/full`;
+
 /**
  * The design is kept in the part of the address after "#". Browsers never send that part to a
  * server, so the names people type stay in their own browser unless they share the link.

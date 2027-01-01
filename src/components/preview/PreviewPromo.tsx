@@ -4,7 +4,7 @@ import { Container } from "@/components/ui/Container";
 import { previewPath, sampleDesigns } from "@/data/website-preview";
 import { DesktopFrame, PhoneFrame } from "./SiteMock";
 
-const points = ["See it on a computer and a phone", "6 styles for 13 types of business", "Free, with no sign-up"];
+const points = ["See it on a computer and a phone", "A different design for 13 types of business", "Free, with no sign-up"];
 const sample = (id: string) => sampleDesigns.find((item) => item.id === id) ?? sampleDesigns[0];
 
 /** Small section that introduces the website preview tool and links to its own page. */
@@ -21,7 +21,7 @@ export function PreviewPromo() {
               See your website before you pay for it.
             </h2>
             <p className="mt-4 max-w-md leading-relaxed text-muted">
-              Type your business name, choose a style and get a homepage idea in seconds. Share it with your team, or ask me to build it.
+              Choose your business, type its name and get a one-page website idea in seconds. Share it with your team, or ask me to build it.
             </p>
             <ul className="mt-6 space-y-2.5">
               {points.map((point) => (
