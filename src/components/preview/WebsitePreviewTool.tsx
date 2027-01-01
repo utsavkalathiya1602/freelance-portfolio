@@ -2,7 +2,29 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, Check, Copy, MessageCircle, Share2, Shuffle } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  BedDouble,
+  Camera,
+  Check,
+  Copy,
+  Dumbbell,
+  Gem,
+  GraduationCap,
+  House,
+  MessageCircle,
+  PartyPopper,
+  Rocket,
+  Scissors,
+  Share2,
+  Shirt,
+  ShoppingBag,
+  Shuffle,
+  Stethoscope,
+  UtensilsCrossed,
+  type LucideIcon,
+} from "lucide-react";
 import { siteConfig, whatsappHref } from "@/config/site";
 import {
   businessTypes,
@@ -14,12 +36,29 @@ import {
   palettes,
   previewPath,
   previewStyles,
+  sampleDesigns,
   type BusinessType,
   type PaletteId,
   type PreviewDesign,
   type PreviewStyle,
 } from "@/data/website-preview";
 import { DesktopFrame, PhoneFrame } from "./SiteMock";
+
+const typeIcons: Record<BusinessType, LucideIcon> = {
+  salon: Scissors,
+  clinic: Stethoscope,
+  restaurant: UtensilsCrossed,
+  store: ShoppingBag,
+  gym: Dumbbell,
+  hotel: BedDouble,
+  events: PartyPopper,
+  coaching: GraduationCap,
+  fashion: Shirt,
+  jewellery: Gem,
+  photography: Camera,
+  property: House,
+  startup: Rocket,
+};
 
 const keys = <T extends string>(object: Record<T, unknown>) => Object.keys(object) as T[];
 
@@ -64,6 +103,14 @@ export function WebsitePreviewTool() {
     ].join("\n"),
   );
 
+  function applySample(id: string) {
+    const chosen = sampleDesigns.find((item) => item.id === id);
+    if (!chosen) return;
+    const { type, color, style } = chosen;
+    update({ type, color, style });
+    document.getElementById("preview")?.scrollIntoView();
+  }
+
   async function copyLink() {
     try {
       await navigator.clipboard.writeText(link);
@@ -76,12 +123,13 @@ export function WebsitePreviewTool() {
   const legend = "mb-2.5 text-sm font-semibold text-ink";
   const field =
     "h-12 w-full rounded-xl border border-ink/20 bg-white px-4 text-base text-ink placeholder:text-muted focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink/20";
-  const chip = (on: boolean) =>
-    `min-h-11 rounded-full border px-4 text-sm font-semibold transition-colors duration-150 ${
-      on ? "border-ink bg-ink text-white" : "border-ink/20 bg-white text-ink hover:border-ink"
+  const option = (on: boolean) =>
+    `rounded-xl border text-sm font-semibold transition-colors duration-150 ${
+      on ? "border-ink bg-ink text-white" : "border-line bg-white text-ink hover:border-ink"
     }`;
 
   return (
+    <>
     <div className="grid gap-8 lg:grid-cols-[22rem_minmax(0,1fr)] lg:items-start xl:gap-12">
       <form
         onSubmit={(event) => event.preventDefault()}
@@ -120,27 +168,30 @@ export function WebsitePreviewTool() {
           </div>
         </div>
 
-        <div>
-          <label htmlFor="preview-type" className={`block ${legend}`}>
-            Type of business
-          </label>
-          <select
-            id="preview-type"
-            value={design.type}
-            onChange={(event) => update({ type: event.target.value as BusinessType })}
-            className={field}
-          >
-            {keys<BusinessType>(businessTypes).map((id) => (
-              <option key={id} value={id}>
-                {businessTypes[id].label}
-              </option>
-            ))}
-          </select>
-        </div>
+        <fieldset>
+          <legend className={legend}>Type of business</legend>
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-2">
+            {keys<BusinessType>(businessTypes).map((id) => {
+              const Icon = typeIcons[id];
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  aria-pressed={design.type === id}
+                  onClick={() => update({ type: id })}
+                  className={`${option(design.type === id)} flex min-h-11 items-center gap-2 px-3 text-left last:col-span-2 sm:last:col-span-1 lg:last:col-span-2`}
+                >
+                  <Icon aria-hidden="true" className="h-4 w-4 shrink-0" />
+                  {businessTypes[id].short}
+                </button>
+              );
+            })}
+          </div>
+        </fieldset>
 
         <fieldset>
           <legend className={legend}>Colour</legend>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-x-1.5 gap-y-2.5">
             {keys<PaletteId>(palettes).map((id) => (
               <button
                 key={id}
@@ -149,7 +200,7 @@ export function WebsitePreviewTool() {
                 aria-label={palettes[id].label}
                 title={palettes[id].label}
                 onClick={() => update({ color: id })}
-                className={`inline-flex h-10 w-10 items-center justify-center rounded-full text-white ${
+                className={`inline-flex h-9 w-9 items-center justify-center rounded-full text-white ${
                   design.color === id ? "ring-2 ring-ink ring-offset-2 ring-offset-ivory" : ""
                 }`}
                 style={{ background: palettes[id].main }}
@@ -162,14 +213,14 @@ export function WebsitePreviewTool() {
 
         <fieldset>
           <legend className={legend}>Style</legend>
-          <div className="flex flex-wrap gap-2">
+          <div className="grid grid-cols-3 gap-2">
             {keys<PreviewStyle>(previewStyles).map((id) => (
               <button
                 key={id}
                 type="button"
                 aria-pressed={design.style === id}
                 onClick={() => update({ style: id })}
-                className={chip(design.style === id)}
+                className={`${option(design.style === id)} min-h-11 px-2`}
               >
                 {previewStyles[id]}
               </button>
@@ -259,5 +310,43 @@ export function WebsitePreviewTool() {
         </div>
       </div>
     </div>
+
+      <div id="samples" className="mt-20 border-t border-line pt-16 sm:mt-24 sm:pt-20">
+        <h2 className="max-w-2xl font-display text-4xl font-bold leading-[1.04] tracking-[-0.035em] text-ink text-balance sm:text-5xl">
+          Start from a design you love.
+        </h2>
+        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
+          Nine ideas in styles people share and save. Pick one and it opens with your business name. These are samples with made-up names, not client projects.
+        </p>
+        <ul className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          {sampleDesigns.map((item) => (
+            <li key={item.id} className="group relative">
+              <div className="transition-transform duration-200 group-hover:-translate-y-1.5">
+                <DesktopFrame sample design={item} />
+              </div>
+              <div className="mt-4 flex items-start justify-between gap-4">
+                <div>
+                  <h3 className="font-display text-lg font-bold text-ink">
+                    {previewStyles[item.style]} for {businessTypes[item.type].short.toLowerCase()}
+                  </h3>
+                  <p className="mt-0.5 text-sm text-muted">{item.note}</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => applySample(item.id)}
+                  className="inline-flex h-10 shrink-0 items-center rounded-full border border-ink/20 bg-white px-4 text-sm font-semibold text-ink transition-colors duration-150 after:absolute after:inset-0 after:content-[''] group-hover:border-ink group-hover:bg-ink group-hover:text-white"
+                >
+                  Use this
+                  <span className="sr-only">
+                    {" "}
+                    design: {previewStyles[item.style]} for {businessTypes[item.type].short.toLowerCase()}
+                  </span>
+                </button>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </>
   );
 }

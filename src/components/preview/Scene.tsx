@@ -136,6 +136,82 @@ export function Scene({ type, palette }: { type: BusinessType; palette: Palette 
         <circle cx="296" cy="162" r="10" fill={pop} />
       </>
     ),
+    fashion: (
+      <>
+        <ellipse cx="200" cy="292" rx="150" ry="12" fill={dark} opacity=".2" />
+        <path d="M150 54 84 88 56 156l46 20 14-26v130h168V150l14 26 46-20-28-68-66-34c-10 24-90 24-100 0z" fill={main} />
+        <path d="M150 54c10 24 90 24 100 0l-12-6c-12 14-64 14-76 0z" fill={dark} />
+        <path d="M116 150v130h18V120zM284 150v130h-18V120z" fill={dark} opacity=".25" />
+        <circle cx="200" cy="172" r="40" fill={pop} />
+        <path d="M206 142l-28 36h20l-6 26 30-38h-20z" fill={w} />
+      </>
+    ),
+    jewellery: (
+      <>
+        <ellipse cx="200" cy="292" rx="120" ry="11" fill={dark} opacity=".18" />
+        <circle cx="200" cy="204" r="76" fill="none" stroke={pop} strokeWidth="18" />
+        <path d="M138 162a76 76 0 0 1 60-34" fill="none" stroke={w} strokeWidth="5" strokeLinecap="round" opacity=".8" />
+        <path d="M168 122h64l-10 20h-44z" fill={dark} />
+        <path d="M156 42h88l32 34-76 66-76-66z" fill={w} />
+        <path d="M156 42l-32 34h48zM244 42l32 34h-48z" fill={main} opacity=".55" />
+        <path d="M172 76h56l-28 66z" fill={main} opacity=".8" />
+        <path d="M200 42l-28 34h56z" fill={main} opacity=".3" />
+        <path d="M84 62v28M70 76h28M322 130v24M310 142h24M98 166v16M90 174h16" stroke={main} strokeWidth="6" strokeLinecap="round" />
+      </>
+    ),
+    photography: (
+      <>
+        <ellipse cx="200" cy="288" rx="160" ry="12" fill={dark} opacity=".2" />
+        <path d="M148 88l16-32h72l16 32z" fill={dark} />
+        <rect x="62" y="86" width="276" height="190" rx="26" fill={main} />
+        <rect x="62" y="128" width="276" height="20" fill={dark} opacity=".35" />
+        <rect x="88" y="70" width="44" height="18" rx="6" fill={pop} />
+        <circle cx="200" cy="186" r="74" fill={dark} />
+        <circle cx="200" cy="186" r="56" fill={pop} />
+        <circle cx="200" cy="186" r="42" fill={dark} />
+        <circle cx="200" cy="186" r="22" fill={main} />
+        <circle cx="184" cy="168" r="9" fill={w} />
+        <circle cx="304" cy="112" r="9" fill={w} />
+      </>
+    ),
+    property: (
+      <>
+        <ellipse cx="200" cy="290" rx="172" ry="12" fill={dark} opacity=".18" />
+        <circle cx="322" cy="70" r="26" fill={pop} />
+        <rect x="88" y="142" width="148" height="146" fill={w} />
+        <rect x="236" y="176" width="96" height="112" fill={main} />
+        <path d="M66 148 162 62l96 86z" fill={dark} />
+        <rect x="228" y="166" width="114" height="14" rx="4" fill={dark} />
+        <rect x="108" y="172" width="44" height="44" rx="4" fill={pop} />
+        <path d="M130 172v44M108 194h44" stroke={w} strokeWidth="4" />
+        <rect x="176" y="208" width="42" height="80" rx="4" fill={main} />
+        <circle cx="210" cy="250" r="4" fill={w} />
+        <rect x="254" y="200" width="60" height="40" rx="4" fill={soft} />
+        <path d="M52 288v-40" stroke={dark} strokeWidth="7" strokeLinecap="round" />
+        <circle cx="52" cy="226" r="28" fill="#4c8f4a" />
+      </>
+    ),
+    startup: (
+      <>
+        <ellipse cx="200" cy="294" rx="140" ry="10" fill={dark} opacity=".2" />
+        <rect x="134" y="26" width="132" height="262" rx="24" fill={dark} />
+        <rect x="143" y="36" width="114" height="242" rx="16" fill={w} />
+        <rect x="156" y="54" width="52" height="10" rx="5" fill={dark} />
+        <rect x="156" y="78" width="88" height="74" rx="12" fill={main} />
+        <path d="M166 136l18-20 16 12 32-34" stroke={w} strokeWidth="6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        {[166, 198, 230].map((y, i) => (
+          <g key={y}>
+            <circle cx="166" cy={y + 10} r="9" fill={i === 1 ? pop : main} />
+            <rect x="184" y={y + 5} width={i === 1 ? 44 : 58} height="10" rx="5" fill={soft} />
+          </g>
+        ))}
+        <rect x="236" y="96" width="112" height="58" rx="14" fill={pop} />
+        <rect x="252" y="112" width="64" height="9" rx="4.5" fill={dark} />
+        <rect x="252" y="129" width="42" height="9" rx="4.5" fill={dark} opacity=".5" />
+        <rect x="46" y="176" width="104" height="58" rx="14" fill={main} />
+        <path d="M74 205l14 14 28-28" stroke={w} strokeWidth="8" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      </>
+    ),
   };
 
   return (

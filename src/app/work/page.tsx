@@ -13,6 +13,7 @@ import { ContactCTA } from "@/components/home/ContactCTA";
 import { WorkHeroAside } from "@/components/page-heroes/WorkHeroAside";
 import { WorkPageSchema } from "@/components/schema/WorkPageSchema";
 import { FAQSection } from "@/components/services/FAQSection";
+import { PreviewPromo } from "@/components/preview/PreviewPromo";
 import { workFaqs } from "@/data/faqs";
 import { BreadcrumbSchema } from "@/components/schema/BreadcrumbSchema";
 
@@ -78,6 +79,7 @@ export default function WorkPage() {
         </Container>
       </section>
 
+      <PreviewPromo />
       <FAQSection faqs={workFaqs} description="About the projects shown here." />
       <ContactCTA />
     </>

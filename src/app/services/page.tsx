@@ -12,6 +12,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 import { ServiceCard } from "@/components/services/ServiceCard";
 import { FAQSection } from "@/components/services/FAQSection";
+import { PreviewPromo } from "@/components/preview/PreviewPromo";
 import { ContactCTA } from "@/components/home/ContactCTA";
 import { CalculatorPromo } from "@/components/home/CalculatorPromo";
 import { ServicesHeroAside } from "@/components/page-heroes/ServicesHeroAside";
@@ -152,6 +153,8 @@ export default function ServicesPage() {
           ))}
         </ul>
       </Section>
+
+      <PreviewPromo />
 
       <Section tone="white" labelledBy="compare-heading">
         <SectionHeading

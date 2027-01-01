@@ -2,6 +2,7 @@
 
 export const businessTypes = {
   salon: {
+    short: "Salon",
     label: "Salon & beauty",
     headline: "Look good. Feel like yourself.",
     text: "Hair, skin and bridal looks by people who listen first.",
@@ -10,6 +11,7 @@ export const businessTypes = {
     band: "Choose a time that suits you",
   },
   clinic: {
+    short: "Clinic",
     label: "Clinic & doctor",
     headline: "Care that takes time for you.",
     text: "See the doctor without the long wait. Book your time online.",
@@ -18,6 +20,7 @@ export const businessTypes = {
     band: "Pick a day and we will confirm your time",
   },
   restaurant: {
+    short: "Restaurant",
     label: "Restaurant & cafe",
     headline: "Good food, made fresh today.",
     text: "Family recipes, warm service and a table waiting for you.",
@@ -26,6 +29,7 @@ export const businessTypes = {
     band: "Save your table for tonight",
   },
   store: {
+    short: "Shop",
     label: "Shop & online store",
     headline: "Find something you will love.",
     text: "New arrivals every week, with easy ordering from your phone.",
@@ -34,6 +38,7 @@ export const businessTypes = {
     band: "Order online and track it to your door",
   },
   gym: {
+    short: "Gym",
     label: "Gym & fitness",
     headline: "Get stronger every week.",
     text: "Friendly trainers, clear plans and a place you want to come back to.",
@@ -42,6 +47,7 @@ export const businessTypes = {
     band: "Try your first class with us",
   },
   hotel: {
+    short: "Hotel",
     label: "Hotel & travel",
     headline: "Stay close to everything.",
     text: "Comfortable rooms, easy check-in and better prices when you book direct.",
@@ -50,6 +56,7 @@ export const businessTypes = {
     band: "Choose your dates and book direct",
   },
   events: {
+    short: "Events",
     label: "Events & weddings",
     headline: "Your day, planned with care.",
     text: "Weddings, birthdays and company events, from first idea to last guest.",
@@ -58,12 +65,58 @@ export const businessTypes = {
     band: "Tell us your date and we will check it",
   },
   coaching: {
+    short: "Coaching",
     label: "Coaching & education",
     headline: "Learn it well. Use it for life.",
     text: "Small batches, patient teachers and progress you can see.",
     cta: "Join a demo class",
     services: ["Courses", "Small batches", "Study support"],
     band: "Attend a demo class before you decide",
+  },
+  fashion: {
+    short: "Fashion",
+    label: "Fashion & streetwear",
+    headline: "Wear what feels like you.",
+    text: "Small collections, strong fits and fabric that lasts.",
+    cta: "Shop the drop",
+    services: ["New drop", "Oversized tees", "Sneakers"],
+    band: "Be first to see the next drop",
+  },
+  jewellery: {
+    short: "Jewellery",
+    label: "Jewellery",
+    headline: "Made to be passed down.",
+    text: "Gold, diamond and bridal pieces for the days you remember.",
+    cta: "View collection",
+    services: ["Bridal sets", "Everyday gold", "Custom design"],
+    band: "Visit the store or book a video call",
+  },
+  photography: {
+    short: "Photography",
+    label: "Photography & film",
+    headline: "Moments you can feel again.",
+    text: "Weddings, portraits and films, told the way they happened.",
+    cta: "Check my date",
+    services: ["Weddings", "Portraits", "Short films"],
+    band: "Tell me your date and your story",
+  },
+  property: {
+    short: "Property",
+    label: "Real estate & interiors",
+    headline: "Find the home that fits.",
+    text: "Clear prices, real photos and site visits that suit your day.",
+    cta: "See homes",
+    services: ["Buy", "Rent", "New projects"],
+    band: "Book a site visit this week",
+  },
+  startup: {
+    short: "App & tech",
+    label: "App & tech startup",
+    headline: "Less busywork. More done.",
+    text: "One simple app for everything your team does in a day.",
+    cta: "Start free",
+    services: ["Smart tasks", "Live reports", "Team chat"],
+    band: "Try it with your team today",
   },
 } as const;
 
@@ -74,9 +127,17 @@ export const palettes = {
   sunset: { label: "Orange", main: "#bf4312", dark: "#471a08", soft: "#fdeadf", pop: "#ffc45c" },
   violet: { label: "Purple", main: "#6b3fd4", dark: "#27135a", soft: "#eee8fc", pop: "#ff9fb2" },
   gold: { label: "Gold", main: "#86600f", dark: "#2e210a", soft: "#f7efdc", pop: "#d9a441" },
+  mono: { label: "Black", main: "#1b1b1d", dark: "#0c0c0e", soft: "#efeeea", pop: "#ff6a3d" },
 } as const;
 
-export const previewStyles = { modern: "Modern", bold: "Bold", elegant: "Elegant" } as const;
+export const previewStyles = {
+  modern: "Modern",
+  bento: "Bento",
+  glow: "Glow",
+  magazine: "Magazine",
+  bold: "Bold",
+  elegant: "Elegant",
+} as const;
 
 export type BusinessType = keyof typeof businessTypes;
 export type PaletteId = keyof typeof palettes;
@@ -95,6 +156,19 @@ export const previewPath = "/website-preview";
 export const NAME_MAX = 40;
 export const CITY_MAX = 30;
 export const defaultDesign: PreviewDesign = { name: "", city: "", type: "salon", color: "rose", style: "modern" };
+
+/** Sample designs for the gallery. The names are made up; none of these are client projects. */
+export const sampleDesigns: (PreviewDesign & { id: string; note: string })[] = [
+  { id: "startup", name: "Taskberry", city: "", type: "startup", color: "violet", style: "glow", note: "Dark, glowing launch page" },
+  { id: "cafe", name: "Cafe Chulbuli", city: "Surat", type: "restaurant", color: "sunset", style: "bento", note: "Playful tiles that are easy to scan" },
+  { id: "fashion", name: "DROP NO.9", city: "", type: "fashion", color: "mono", style: "magazine", note: "Huge lettering, like a magazine cover" },
+  { id: "jewellery", name: "Noorvi Jewels", city: "Jaipur", type: "jewellery", color: "gold", style: "elegant", note: "Calm and premium" },
+  { id: "gym", name: "Pulse Yard", city: "", type: "gym", color: "forest", style: "bold", note: "Loud and full of energy" },
+  { id: "photo", name: "Saanjh Films", city: "Mumbai", type: "photography", color: "rose", style: "glow", note: "Cinematic, for films and weddings" },
+  { id: "property", name: "Nivaara Homes", city: "Ahmedabad", type: "property", color: "ocean", style: "bento", note: "Clear tiles for buying and renting" },
+  { id: "salon", name: "Glossroom", city: "", type: "salon", color: "rose", style: "magazine", note: "The name becomes the design" },
+  { id: "hotel", name: "Casa Neem", city: "Goa", type: "hotel", color: "forest", style: "modern", note: "Fresh, friendly and quick to book" },
+];
 
 /**
  * The design is kept in the part of the address after "#". Browsers never send that part to a

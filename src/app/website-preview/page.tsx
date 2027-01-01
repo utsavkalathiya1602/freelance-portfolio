@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
-import { previewPath } from "@/data/website-preview";
+import { ArrowDown } from "lucide-react";
+import { previewPath, sampleDesigns } from "@/data/website-preview";
+import { DesktopFrame, PhoneFrame } from "@/components/preview/SiteMock";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -12,7 +14,7 @@ import { BreadcrumbSchema } from "@/components/schema/BreadcrumbSchema";
 
 const title = "Free Website Preview: See Your Business Website Now";
 const description =
-  "Type your business name and see a homepage idea on desktop and phone in seconds. Free website preview for salons, clinics, restaurants, shops and more.";
+  "Type your business name and see a homepage idea on desktop and phone in seconds. Free website preview for salons, clinics, cafes, shops and more.";
 
 const base = pageMetadata({
   title,
@@ -74,8 +76,25 @@ export default function WebsitePreviewPage() {
       <PageHeader
         eyebrow="Free tool"
         title="See your website before you pay for it."
-        description="Type your business name, pick a colour and a style, and see a homepage idea on a computer and a phone. No sign-up."
-      />
+        description="Type your business name, choose a style and get a homepage idea in seconds, on a computer and a phone. Free, with no sign-up."
+        accent={false}
+        aside={
+          <div className="relative pb-10 pr-8 sm:pb-12 sm:pr-12">
+            <DesktopFrame sample design={sampleDesigns[2]} />
+            <PhoneFrame design={sampleDesigns[5]} className="absolute bottom-0 right-0 w-[27%] !rounded-[1.4rem] !border-[5px]" />
+          </div>
+        }
+      >
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Button href="#preview" size="lg">
+            Design mine now
+            <ArrowDown aria-hidden="true" className="h-4 w-4" />
+          </Button>
+          <Button href="#samples" variant="outline" size="lg">
+            See sample designs
+          </Button>
+        </div>
+      </PageHeader>
       <Section id="preview" tone="white" labelledBy="preview-heading" className="!pt-10 sm:!pt-14">
         <h2 id="preview-heading" className="sr-only">
           Make your website preview

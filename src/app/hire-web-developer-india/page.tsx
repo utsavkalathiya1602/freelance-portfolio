@@ -11,6 +11,7 @@ import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 import { FAQSection } from "@/components/services/FAQSection";
+import { PreviewPromo } from "@/components/preview/PreviewPromo";
 import { ContactCTA } from "@/components/home/ContactCTA";
 import { BreadcrumbSchema } from "@/components/schema/BreadcrumbSchema";
 import { ServiceSchema } from "@/components/schema/ServiceSchema";
@@ -214,6 +215,8 @@ export default function HireWebDeveloperIndiaPage() {
           directly in your name.
         </p>
       </Section>
+
+      <PreviewPromo />
 
       <Section labelledBy="overlap-heading">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-16">

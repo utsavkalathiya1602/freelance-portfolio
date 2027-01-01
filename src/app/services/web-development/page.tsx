@@ -11,6 +11,7 @@ import { ProcessSteps } from "@/components/ui/ProcessSteps";
 import { ServiceHero } from "@/components/services/ServiceHero";
 import { OfferingGrid } from "@/components/services/OfferingGrid";
 import { FAQSection } from "@/components/services/FAQSection";
+import { PreviewPromo } from "@/components/preview/PreviewPromo";
 import { Testimonials } from "@/components/home/Testimonials";
 import { WebsiteIllustration } from "@/components/services/Illustrations";
 import { ProjectShowcaseList } from "@/components/projects/ProjectShowcaseList";
@@ -86,6 +87,8 @@ export default function WebDevelopmentPage() {
           <OfferingGrid offerings={webOfferings} accent="lime" />
         </div>
       </Section>
+
+      <PreviewPromo />
 
       <Section tone="stone" labelledBy="fit-heading">
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">

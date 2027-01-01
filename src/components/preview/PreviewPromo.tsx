@@ -1,103 +1,55 @@
-"use client";
-
-import { useState, type FormEvent } from "react";
-import { useRouter } from "next/navigation";
-import { ArrowRight } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Check } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import {
-  businessTypes,
-  defaultDesign,
-  designToHash,
-  NAME_MAX,
-  previewPath,
-  type BusinessType,
-  type PaletteId,
-  type PreviewDesign,
-} from "@/data/website-preview";
-import { DesktopFrame } from "./SiteMock";
+import { previewPath, sampleDesigns } from "@/data/website-preview";
+import { DesktopFrame, PhoneFrame } from "./SiteMock";
 
-/** A starting colour that suits each business type. */
-const startColor: Record<BusinessType, PaletteId> = {
-  salon: "rose",
-  clinic: "ocean",
-  restaurant: "sunset",
-  store: "violet",
-  gym: "ocean",
-  hotel: "gold",
-  events: "rose",
-  coaching: "forest",
-};
+const points = ["See it on a computer and a phone", "6 styles for 13 types of business", "Free, with no sign-up"];
+const sample = (id: string) => sampleDesigns.find((item) => item.id === id) ?? sampleDesigns[0];
 
-/** Homepage banner: type a business name and its website appears, then open the full tool. */
+/** Small section that introduces the website preview tool and links to its own page. */
 export function PreviewPromo() {
-  const router = useRouter();
-  const [design, setDesign] = useState<PreviewDesign>(defaultDesign);
-
-  function open(event: FormEvent) {
-    event.preventDefault();
-    router.push(`${previewPath}#${designToHash(design)}`);
-  }
-
   return (
-    <section aria-labelledby="preview-promo-heading" className="border-b border-line bg-lime py-14 sm:py-20">
+    <section aria-labelledby="preview-promo-heading" className="py-10 sm:py-14">
       <Container>
-        <div className="grid gap-10 lg:grid-cols-[1fr_1.25fr] lg:items-center lg:gap-16">
-          <div>
+        <div className="grid overflow-hidden rounded-[var(--radius-panel)] border border-line bg-white lg:grid-cols-[1fr_1.15fr]">
+          <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-12">
             <h2
               id="preview-promo-heading"
-              className="font-display text-4xl font-bold leading-[1.04] tracking-[-0.035em] text-ink text-balance sm:text-5xl"
+              className="font-display text-3xl font-bold leading-[1.06] tracking-[-0.035em] text-ink text-balance sm:text-[2.6rem]"
             >
               See your website before you pay for it.
             </h2>
-            <p className="mt-4 max-w-lg text-lg leading-relaxed text-ink/80">
-              Type your business name and watch a homepage appear. Free, no sign-up.
+            <p className="mt-4 max-w-md leading-relaxed text-muted">
+              Type your business name, choose a style and get a homepage idea in seconds. Share it with your team, or ask me to build it.
             </p>
-            <form onSubmit={open} className="mt-7 grid max-w-lg gap-3 sm:grid-cols-2">
-              <div>
-                <label htmlFor="promo-name" className="mb-1.5 block text-sm font-semibold text-ink">
-                  Business name
-                </label>
-                <input
-                  id="promo-name"
-                  type="text"
-                  autoComplete="organization"
-                  maxLength={NAME_MAX}
-                  value={design.name}
-                  onChange={(event) => setDesign({ ...design, name: event.target.value })}
-                  placeholder="Type your business name"
-                  className="h-13 w-full rounded-xl border border-ink/25 bg-white px-4 text-base text-ink placeholder:text-muted"
-                />
-              </div>
-              <div>
-                <label htmlFor="promo-type" className="mb-1.5 block text-sm font-semibold text-ink">
-                  Type of business
-                </label>
-                <select
-                  id="promo-type"
-                  value={design.type}
-                  onChange={(event) => {
-                    const type = event.target.value as BusinessType;
-                    setDesign({ ...design, type, color: startColor[type] });
-                  }}
-                  className="h-13 w-full rounded-xl border border-ink/25 bg-white px-4 text-base text-ink"
-                >
-                  {(Object.keys(businessTypes) as BusinessType[]).map((id) => (
-                    <option key={id} value={id}>
-                      {businessTypes[id].label}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <button
-                type="submit"
-                className="inline-flex h-13 items-center justify-center gap-2 rounded-full bg-ink px-6 font-semibold text-white transition-colors duration-150 hover:bg-white hover:text-ink sm:col-span-2 sm:justify-self-start"
+            <ul className="mt-6 space-y-2.5">
+              {points.map((point) => (
+                <li key={point} className="flex items-start gap-3 text-[0.95rem] text-ink">
+                  <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-lime">
+                    <Check aria-hidden="true" className="h-3 w-3" strokeWidth={3} />
+                  </span>
+                  {point}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <Link
+                href={previewPath}
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-ink px-6 font-semibold text-white transition-colors duration-150 hover:bg-lime hover:text-ink"
               >
-                Open my full preview
+                Create my free preview
                 <ArrowRight aria-hidden="true" className="h-4 w-4" />
-              </button>
-            </form>
+              </Link>
+              <Link href={`${previewPath}#samples`} className="py-2 font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
+                See sample designs
+              </Link>
+            </div>
           </div>
-          <DesktopFrame design={design} />
+          <div className="relative overflow-hidden bg-stone px-6 pb-8 pt-10 sm:px-10 sm:pb-10 lg:py-12">
+            <DesktopFrame sample design={sample("startup")} className="w-[88%]" />
+            <PhoneFrame design={sample("cafe")} className="absolute bottom-6 right-5 w-[25%] !rounded-[1.25rem] !border-4 sm:bottom-8 sm:right-9 sm:!rounded-[1.6rem] sm:!border-[5px]" />
+          </div>
         </div>
       </Container>
     </section>
