@@ -33,6 +33,7 @@ const footerLinks = [
       { label: "All services", href: "/services" },
       { label: "Clients outside India", href: "/hire-web-developer-india" },
       { label: "Cost calculator", href: "/website-cost-calculator" },
+      { label: "Free website preview", href: "/website-preview" },
     ],
   },
 ];

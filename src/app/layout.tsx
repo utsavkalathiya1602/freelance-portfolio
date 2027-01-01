@@ -7,7 +7,7 @@ import { Footer } from "@/components/layout/Footer";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { MobileQuoteBar } from "@/components/layout/MobileQuoteBar";
 import { SiteSchema } from "@/components/schema/SiteSchema";
-import { Analytics } from "@vercel/analytics/next";
+import { SiteAnalytics } from "@/components/layout/SiteAnalytics";
 import "./globals.css";
 
 // Self-hosted variable fonts (SIL Open Font License — see src/fonts).
@@ -164,7 +164,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Footer />
         <WhatsAppButton />
         <MobileQuoteBar />
-        <Analytics />
+        <SiteAnalytics />
       </body>
     </html>
   );

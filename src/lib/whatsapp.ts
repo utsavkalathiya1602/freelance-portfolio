@@ -19,6 +19,7 @@ export function whatsappMessageFor(pathname: string): string {
   if (pathname.startsWith("/services/shopify-development")) return whatsappMessages.shopify;
   if (pathname.startsWith("/services/app-development")) return whatsappMessages.appDevelopment;
   if (pathname.startsWith("/services/digital-marketing")) return whatsappMessages.digitalMarketing;
+  if (pathname.startsWith("/website-preview")) return whatsappMessages.webDevelopment;
   if (pathname.startsWith("/contact")) return whatsappMessages.contact;
 
   const workMatch = pathname.match(/^\/work\/([^/]+)/);
