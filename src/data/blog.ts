@@ -1175,6 +1175,60 @@ export const blogPosts: BlogPost[] = [
     tag: "E-Commerce",
     readingMinutes: 4,
   },
+  {
+    slug: "website-mockup-before-you-pay",
+    title: "Website Mockup: How to See Your Website Before You Pay",
+    description:
+      "What a website mockup is, how to get a free one, what to check in it, and what to agree with your developer before you pay for the full website.",
+    publishedAt: "2027-01-01",
+    tag: "Website Development",
+    readingMinutes: 4,
+  },
+  {
+    slug: "website-design-styles",
+    title: "6 Website Design Styles and Which Suits Your Business",
+    description:
+      "Modern, bento, glow, magazine, bold and elegant website styles explained with examples, so you can choose a look that fits your business and customers.",
+    publishedAt: "2027-01-01",
+    tag: "Website Development",
+    readingMinutes: 3,
+  },
+  {
+    slug: "how-to-choose-website-colors",
+    title: "How to Choose Website Colours for Your Business",
+    description:
+      "Choose website colours in five steps: start from your logo, use the 60-30-10 rule, check text contrast and test on a phone. With ideas by business type.",
+    publishedAt: "2027-01-01",
+    tag: "Website Development",
+    readingMinutes: 3,
+  },
+  {
+    slug: "salon-website-design-guide",
+    title: "Salon Website Design: Pages, Booking and Ideas",
+    description:
+      "Plan a salon or beauty parlour website: the pages you need, how to show prices and photos, booking options, local search tips and design examples.",
+    publishedAt: "2027-01-01",
+    tag: "Website Development",
+    readingMinutes: 3,
+  },
+  {
+    slug: "restaurant-website-design-guide",
+    title: "Restaurant Website Design: Menu, Orders and Ideas",
+    description:
+      "What a restaurant or cafe website needs: a phone-friendly menu, table booking, direct orders, FSSAI details, local search and design examples.",
+    publishedAt: "2027-01-01",
+    tag: "Website Development",
+    readingMinutes: 4,
+  },
+  {
+    slug: "jewellery-website-design-guide",
+    title: "Jewellery Website Design: Trust, Photos and Ideas",
+    description:
+      "Plan a jewellery website that builds trust: hallmark and diamond details, price breakup, photos, video-call visits, catalogue or online store, and ideas.",
+    publishedAt: "2027-01-01",
+    tag: "Website Development",
+    readingMinutes: 4,
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {

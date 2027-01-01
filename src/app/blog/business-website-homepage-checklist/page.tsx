@@ -129,6 +129,8 @@ export default function Article() {
       <p>
         To make sure every visitor can use your homepage, run through the{" "}
         <Link href="/blog/website-accessibility-checklist-small-business">website accessibility checklist</Link>.
+        For colours that are easy to read, see{" "}
+        <Link href="/blog/how-to-choose-website-colors">how to choose website colours</Link>.
       </p>
     </ArticleLayout>
   );

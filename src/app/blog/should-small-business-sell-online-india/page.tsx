@@ -128,6 +128,10 @@ export default function Article() {
                 </Link>
                 .
               </p>
+      <p>
+        Selling jewellery? Read the{" "}
+        <Link href="/blog/jewellery-website-design-guide">jewellery website guide</Link> before you choose between a catalogue and a store.
+      </p>
     </ArticleLayout>
   );
 }

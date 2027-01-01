@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
-import { ArrowDown } from "lucide-react";
+import Link from "next/link";
+import { ArrowDown, ArrowRight } from "lucide-react";
+import { getBlogPost } from "@/data/blog";
 import { previewPath, sampleDesigns } from "@/data/website-preview";
 import { DesktopFrame, PhoneFrame } from "@/components/preview/SiteMock";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -45,6 +47,15 @@ const steps = [
   { title: "Share it", text: "Send the link to your partner, family or team. They see exactly the same design.", tone: "bg-peach" },
   { title: "Get it built", text: "Send it to me on WhatsApp. I reply with questions, a clear scope and a written price.", tone: "bg-lavender" },
 ];
+
+const guides = [
+  "website-design-styles",
+  "how-to-choose-website-colors",
+  "website-mockup-before-you-pay",
+  "salon-website-design-guide",
+  "restaurant-website-design-guide",
+  "jewellery-website-design-guide",
+].map((slug) => getBlogPost(slug)!);
 
 const faqs = [
   {
@@ -120,6 +131,27 @@ export default function WebsitePreviewPage() {
             See real websites I&apos;ve built
           </Button>
         </div>
+      </Section>
+
+      <Section tone="stone" labelledBy="guides-heading">
+        <SectionHeading eyebrow="Guides" id="guides-heading" title="Choose your design with confidence." />
+        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {guides.map((guide) => (
+            <li key={guide.slug}>
+              <Link
+                href={`/blog/${guide.slug}`}
+                className="group flex h-full flex-col rounded-[var(--radius-card)] border border-ink/10 bg-white p-6 transition-shadow duration-200 hover:shadow-[0_18px_40px_-24px_rgba(23,23,23,0.45)]"
+              >
+                <span className="font-display text-lg font-bold leading-snug tracking-[-0.02em] text-ink">{guide.title}</span>
+                <span className="mt-3 text-sm leading-relaxed text-muted">{guide.description}</span>
+                <span className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-semibold text-ink">
+                  Read guide
+                  <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" />
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </Section>
 
       <FAQSection faqs={faqs} description="Common questions about the free website preview." />

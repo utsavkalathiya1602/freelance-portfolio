@@ -169,6 +169,11 @@ export default function Article() {
       <h2 id="checklist">Launch checklist</h2>
       <ArticleChecklist title="Business website checklist" items={checklist} />
 
+      <p>
+        Still choosing the look? See <Link href="/blog/website-design-styles">six website design styles</Link> and{" "}
+        <Link href="/blog/how-to-choose-website-colors">how to choose website colours</Link>.
+      </p>
+
       <ArticleFAQ faqs={faqs} />
     </ArticleLayout>
   );

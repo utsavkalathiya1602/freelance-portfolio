@@ -158,6 +158,11 @@ export default function Article() {
       <h2 id="checklist">The full checklist</h2>
       <ArticleChecklist title="15 questions to ask before hiring" items={checklistItems} />
 
+      <p>
+        Want to see a design before you decide? Read{" "}
+        <Link href="/blog/website-mockup-before-you-pay">how a website mockup works</Link>.
+      </p>
+
       <ArticleFAQ faqs={faqs} />
 
       <p>

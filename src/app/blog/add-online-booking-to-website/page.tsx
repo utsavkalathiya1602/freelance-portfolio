@@ -164,7 +164,9 @@ export default function Article() {
       <p>
         Reminders on WhatsApp are easy to automate. See{" "}
         <Link href="/blog/whatsapp-automation-small-business">WhatsApp automation for small businesses</Link>. Running a clinic? See the{" "}
-        <Link href="/blog/clinic-website-guide">clinic website guide</Link>.
+        <Link href="/blog/clinic-website-guide">clinic website guide</Link>. Running a salon or
+        restaurant? See the <Link href="/blog/salon-website-design-guide">salon website guide</Link> and the{" "}
+        <Link href="/blog/restaurant-website-design-guide">restaurant website guide</Link>.
       </p>
 
       <h2 id="checklist">Test checklist</h2>

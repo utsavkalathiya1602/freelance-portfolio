@@ -75,7 +75,10 @@ export function WebsitePreviewTool() {
   useEffect(() => {
     const read = () => {
       const shared = hashToDesign(window.location.hash);
-      if (shared) setDesign(shared);
+      if (!shared) return;
+      setDesign(shared);
+      // The link is about the design, so start there instead of at the top of the page.
+      document.getElementById("preview")?.scrollIntoView();
     };
     const frame = requestAnimationFrame(read);
     window.addEventListener("hashchange", read);

@@ -163,6 +163,7 @@ export default function Article() {
         <Link href="/blog/digital-marketing-trends-2027">digital marketing trends for 2027</Link>. Ready to improve your
         site? See the <Link href="/services/web-development">Website Development service</Link> or the{" "}
         <Link href="/blog/website-redesign-vs-new-website">redesign vs new website guide</Link>.
+        To choose a look, compare <Link href="/blog/website-design-styles">six website design styles</Link>.
       </p>
     </ArticleLayout>
   );
