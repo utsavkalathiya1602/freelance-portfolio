@@ -1,11 +1,12 @@
 import type { CSSProperties, ReactNode } from "react";
 import { businessTypes, palettes, type Palette, type PreviewDesign } from "@/data/website-preview";
+import type { PhotoName } from "@/data/preview-photos";
 import { previewSites, type PreviewSite } from "@/data/preview-sites";
-import { Art } from "./Art";
-import { Scene } from "./Scene";
+import { AppScreen } from "./AppScreen";
+import { Photo } from "./Photo";
 import { SiteScroller } from "./SiteScroller";
 import { SiteSections } from "./SiteSections";
-import { displayFont, pictureTile, pill, serifFont, siteTheme } from "./siteTheme";
+import { displayFont, pill, serifFont, siteTheme } from "./siteTheme";
 
 type LayoutProps = {
   design: PreviewDesign;
@@ -40,37 +41,48 @@ function NavLinks({ site }: { site: PreviewSite }) {
     ));
 }
 
+/** The main picture: a photo, or the product screen for apps. */
+function HeroPicture({ site, palette, phone, view }: { site: PreviewSite; palette: Palette; phone: boolean; view?: "home" | "tasks" }) {
+  return site.hero.photo ? <Photo name={site.hero.photo} /> : <AppScreen palette={palette} view={view} phone={phone} />;
+}
+
+/** Every photo used further down the page. */
+function sectionPhotos(site: PreviewSite): PhotoName[] {
+  return site.sections.flatMap((section) => ("items" in section ? section.items : [section])).flatMap((item) => ("photo" in item && item.photo ? [item.photo] : []));
+}
+
 /** Modern, Bold and Elegant. The first screen changes with the business: see SiteHero. */
 function ClassicLayout({ design, palette, phone, name, place, site, children }: LayoutProps) {
   const content = businessTypes[design.type];
   const { hero } = site;
   const bold = design.style === "bold";
   const elegant = design.style === "elegant";
-  const panel = hero.layout === "panel";
-  const poster = hero.layout === "poster";
-  const center = hero.layout === "center";
-  const stacked = phone || center || poster;
+  const cover = hero.layout === "cover";
+  const card = hero.layout === "card";
+  const app = hero.layout === "app";
+  const edge = hero.layout === "edge" && !phone;
+  const middle = app || (cover && hero.align === "center");
+  const low = cover && hero.align === "bottom";
   const ink = bold ? "#ffffff" : palette.dark;
-  const button = { ...pill, borderRadius: elegant ? 0 : bold ? "0.5em" : "99em" };
+  const radius = elegant ? "0" : bold ? "0.4em" : "1.2em";
+  const button = { ...pill, borderRadius: elegant ? 0 : bold ? "0.35em" : "99em" };
   const filled = { ...button, background: bold ? palette.pop : palette.main, color: bold ? palette.dark : "#ffffff" };
-  const heroFilled = panel ? { ...button, background: palette.pop, color: palette.dark } : filled;
-  const corner = elegant ? "0" : bold ? "1em" : "2.2em";
-  const pictureRadius = hero.shape === "arch" ? "50em 50em 0 0" : hero.shape === "circle" ? "50%" : corner;
-  const heroPalette = bold ? { ...palette, main: palette.pop, pop: palette.soft } : panel ? { ...palette, main: palette.pop, pop: palette.soft } : palette;
+  // On a dark photo the main button is white or the bright colour, as the brand colour can be too dark to see.
+  const coverButton = bold ? filled : { ...button, background: "#ffffff", color: palette.dark };
 
   const words = (
-    <div className="min-w-0" style={{ textAlign: center ? "center" : "left" }}>
+    <div className="min-w-0" style={{ textAlign: middle ? "center" : "left", maxWidth: cover && !middle ? "44em" : undefined, marginInline: middle ? "auto" : undefined }}>
       {place ? (
-        <div className="truncate" style={{ color: bold || panel ? palette.pop : palette.main, fontWeight: 700, marginBottom: "0.7em" }}>
+        <div className="truncate" style={{ color: cover ? "#ffffff" : bold ? palette.pop : palette.main, fontWeight: 600, marginBottom: "0.8em" }}>
           {place}
         </div>
       ) : null}
       <div
         style={{
-          fontSize: phone ? "2.35em" : poster ? "7em" : center ? "4.7em" : "4.1em",
-          lineHeight: poster ? 0.98 : 1.04,
-          fontWeight: elegant ? 400 : 800,
-          letterSpacing: "-0.035em",
+          fontSize: phone ? "2.5em" : low ? "5.4em" : card ? "3.5em" : "4.5em",
+          lineHeight: 1.06,
+          fontWeight: elegant ? 400 : 700,
+          letterSpacing: elegant ? "-0.015em" : "-0.03em",
           textTransform: bold ? "uppercase" : undefined,
           textWrap: "balance",
           fontFamily: elegant ? undefined : displayFont,
@@ -78,71 +90,23 @@ function ClassicLayout({ design, palette, phone, name, place, site, children }: 
       >
         {content.headline}
       </div>
-      <div
-        className={poster && !phone ? "flex items-end justify-between" : ""}
-        style={{ gap: "3em", marginTop: phone ? "0.9em" : "1.3em" }}
-      >
-        <div style={{ fontSize: phone ? "1.1em" : "1.3em", maxWidth: "30em", marginInline: center ? "auto" : undefined, opacity: 0.85 }}>{content.text}</div>
-        <div className="flex flex-wrap" style={{ gap: "0.8em", marginTop: poster && !phone ? 0 : "1.6em", justifyContent: center ? "center" : undefined }}>
-          <span data-go={site.start ?? "contact"} style={heroFilled}>{content.cta}</span>
-          <span style={{ ...button, boxShadow: "inset 0 0 0 0.1em currentColor" }}>WhatsApp us</span>
-        </div>
+      <div style={{ fontSize: phone ? "1.1em" : "1.25em", maxWidth: "30em", marginInline: middle ? "auto" : undefined, marginTop: "1em", opacity: cover ? 0.95 : 0.82 }}>{content.text}</div>
+      <div className="flex flex-wrap" style={{ gap: "0.8em", marginTop: "1.7em", justifyContent: middle ? "center" : undefined }}>
+        <span data-go={site.start ?? "contact"} style={cover ? coverButton : filled}>{content.cta}</span>
+        <span style={{ ...button, boxShadow: "inset 0 0 0 0.1em currentColor" }}>{app ? "Watch a demo" : "WhatsApp us"}</span>
       </div>
-    </div>
-  );
-
-  const picture = hero.arts ? (
-    <div className="grid w-full grid-cols-3" style={{ gap: phone ? "0.6em" : "1em", alignItems: "end" }}>
-      {hero.arts.map((art, index) => {
-        const tile = pictureTile(index, palette);
-        return (
-          <div
-            key={art}
-            style={{
-              background: tile.background,
-              borderRadius: elegant ? 0 : "1.6em",
-              padding: phone ? "0.5em" : "0.8em",
-              height: phone ? ["8em", "10em", "7em"][index] : ["16em", "21em", "13em"][index],
-            }}
-          >
-            <Art name={art} palette={tile.palette} />
-          </div>
-        );
-      })}
-    </div>
-  ) : (
-    <div
-      className="w-full"
-      style={{
-        background: bold ? palette.main : panel ? "rgba(255,255,255,.12)" : palette.soft,
-        borderRadius: pictureRadius,
-        padding: hero.shape === "circle" ? "3.5em 4em" : "1em 1.5em 0.6em",
-        height: phone ? (hero.shape === "circle" ? "20em" : "15em") : poster ? "22em" : center ? "21em" : "28em",
-        width: hero.shape === "circle" ? (phone ? "20em" : "28em") : undefined,
-        marginInline: "auto",
-      }}
-    >
-      <Scene type={design.type} palette={heroPalette} />
     </div>
   );
 
   const bar = hero.bar ? (
     <div
       className={phone ? "grid" : "flex items-stretch"}
-      style={{
-        background: "#ffffff",
-        color: palette.dark,
-        borderRadius: elegant ? 0 : bold ? "0.6em" : "1.3em",
-        padding: "0.7em",
-        gap: "0.6em",
-        boxShadow: "0 1.4em 3.4em -1.6em rgba(0,0,0,.45)",
-        border: `0.08em solid ${palette.dark}22`,
-      }}
+      style={{ background: "#ffffff", color: palette.dark, borderRadius: radius, padding: "0.8em", gap: "0.4em", boxShadow: "0 1.6em 3.6em -1.8em rgba(0,0,0,.45)", border: "0.08em solid rgba(0,0,0,.1)" }}
     >
-      {hero.bar.map((label) => (
-        <span key={label} className="flex-1" style={{ padding: "0.5em 1.2em", borderRight: phone ? undefined : `0.08em solid ${palette.dark}22`, textAlign: "left" }}>
-          <span className="block" style={{ fontWeight: 700 }}>{label}</span>
-          <span className="block" style={{ opacity: 0.75 }}>Choose</span>
+      {hero.bar.map((label, index) => (
+        <span key={label} className="flex-1" style={{ padding: "0.5em 1.2em", borderLeft: phone || !index ? undefined : "0.08em solid rgba(0,0,0,.12)", borderTop: phone && index ? "0.08em solid rgba(0,0,0,.12)" : undefined, textAlign: "left" }}>
+          <span className="block" style={{ fontSize: "0.92em", opacity: 0.75 }}>{label}</span>
+          <span className="block" style={{ fontWeight: 600 }}>Choose</span>
         </span>
       ))}
       <span data-go={site.start ?? "contact"} className="inline-flex items-center justify-center" style={{ ...button, background: palette.main, color: "#ffffff" }}>
@@ -151,54 +115,96 @@ function ClassicLayout({ design, palette, phone, name, place, site, children }: 
     </div>
   ) : null;
 
+  const header = (
+    <div className="relative flex items-center justify-between" style={{ padding: phone ? "1.1em var(--side)" : "1.4em var(--side)", gap: "1.5em", borderBottom: cover ? "0.08em solid rgba(255,255,255,.25)" : `0.08em solid color-mix(in srgb, ${ink} 14%, transparent)` }}>
+      <span className="min-w-0 flex-1 truncate" style={{ fontSize: "1.5em", fontWeight: elegant ? 400 : 700, letterSpacing: elegant ? "0" : "-0.02em" }}>
+        {name}
+      </span>
+      {phone ? (
+        <MenuIcon color={cover ? "#ffffff" : ink} />
+      ) : (
+        <span className="flex shrink-0 items-center" style={{ gap: "2em", fontWeight: 500 }}>
+          <NavLinks site={site} />
+          <span data-go={site.start ?? "contact"} style={{ ...(cover ? coverButton : filled), padding: "0.65em 1.3em" }}>{content.cta}</span>
+        </span>
+      )}
+    </div>
+  );
+
+  const facts = hero.facts ? (
+    <div className="grid" style={{ gridTemplateColumns: `repeat(${phone ? 2 : hero.facts.length}, minmax(0, 1fr))`, gap: phone ? "0.7em 1.2em" : "2em", padding: phone ? "1.3em var(--side)" : "1.5em var(--side)", borderBottom: `0.08em solid color-mix(in srgb, ${ink} 14%, transparent)`, fontWeight: 600, fontSize: phone ? "1em" : "1.1em" }}>
+      {hero.facts.map((fact) => (
+        <span key={fact} style={{ textAlign: phone ? "left" : "center" }}>{fact}</span>
+      ))}
+    </div>
+  ) : null;
+
+  const shade = middle
+    ? "linear-gradient(rgba(0,0,0,.62), rgba(0,0,0,.48) 45%, rgba(0,0,0,.6))"
+    : low
+      ? "linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.08) 32%, rgba(0,0,0,.28) 52%, rgba(0,0,0,.82))"
+      : "linear-gradient(rgba(0,0,0,.45), transparent 30%), linear-gradient(90deg, rgba(0,0,0,.8), rgba(0,0,0,.45) 55%, rgba(0,0,0,.12))";
+
   return (
     <div style={{ background: bold ? palette.dark : "#ffffff", color: ink, fontFamily: elegant ? serifFont : undefined }}>
-      <div
-        className="flex items-center justify-between"
-        style={{ padding: "1.3em var(--side)", gap: "1.5em", borderBottom: elegant ? `1px solid ${palette.soft}` : undefined }}
-      >
-        <span className="min-w-0 flex-1 truncate" style={{ fontSize: "1.5em", fontWeight: elegant ? 400 : 800, letterSpacing: "-0.02em" }}>
-          {name}
-        </span>
-        {phone ? (
-          <MenuIcon color={ink} />
-        ) : (
-          <span className="flex shrink-0 items-center" style={{ gap: "2em" }}>
-            <NavLinks site={site} />
-            <span data-go={site.start ?? "contact"} style={filled}>{content.cta}</span>
-          </span>
-        )}
+      <div className="truncate text-center" style={{ background: bold ? palette.pop : palette.dark, color: bold ? palette.dark : "#ffffff", padding: "0.55em 1.4em", fontSize: phone ? "0.95em" : "0.92em", fontWeight: 500 }}>
+        {content.band}
       </div>
 
-      <div style={{ padding: `${phone ? "1.2em" : "1.8em"} var(--side) ${phone ? "2.2em" : "4em"}` }}>
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: stacked ? "minmax(0,1fr)" : hero.arts ? "minmax(0,1fr) minmax(0,1.15fr)" : "minmax(0,1.05fr) minmax(0,1fr)",
-            gap: phone ? "1.7em" : center || poster ? "2.4em" : "3.4em",
-            alignItems: "center",
-            ...(panel
-              ? { background: bold ? palette.main : palette.dark, color: "#ffffff", borderRadius: corner, padding: phone ? "1.6em 1.3em" : "3em 3.2em" }
-              : {}),
-          }}
-        >
-          {words}
-          {center ? bar : null}
-          {picture}
-        </div>
-        {bar && !center ? <div style={{ marginTop: phone ? "1.4em" : "2em" }}>{bar}</div> : null}
-        {hero.facts ? (
-          <div className="flex flex-wrap" style={{ gap: phone ? "0.5em 1.4em" : "0.8em 3em", marginTop: phone ? "1.5em" : "2em" }}>
-            {hero.facts.map((fact) => (
-              <span key={fact} className="inline-flex items-center" style={{ gap: "0.6em", fontWeight: 700, fontSize: phone ? "1em" : "1.15em" }}>
-                <span style={{ width: "0.6em", height: "0.6em", borderRadius: elegant ? 0 : "50%", background: bold ? palette.pop : palette.main }} />
-                {fact}
-              </span>
-            ))}
+      {cover ? (
+        <>
+          <div className="relative flex flex-col" style={{ color: "#ffffff", minHeight: phone ? "39em" : "46em", background: "#141414" }}>
+            <div className="absolute inset-0">
+              <HeroPicture site={site} palette={palette} phone={phone} />
+            </div>
+            <div className="absolute inset-0" style={{ background: phone && !middle ? "linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.15) 30%, rgba(0,0,0,.35) 50%, rgba(0,0,0,.85))" : shade }} />
+            {header}
+            <div className="relative flex flex-1 flex-col" style={{ justifyContent: low || (phone && !middle) ? "flex-end" : "center", padding: `${phone ? "2.4em" : "4em"} var(--side) ${bar && !phone ? "7em" : phone ? "2.4em" : "4em"}` }}>{words}</div>
           </div>
-        ) : null}
-      </div>
+          {bar ? <div className="relative" style={{ padding: "0 var(--side)", marginTop: phone ? "-1em" : "-3em" }}>{bar}</div> : null}
+        </>
+      ) : card ? (
+        <>
+          {header}
+          <div className={phone ? "" : "relative flex items-center"} style={{ minHeight: phone ? undefined : "40em" }}>
+            <div className={phone ? "" : "absolute inset-0"} style={{ height: phone ? "19em" : undefined }}>
+              <HeroPicture site={site} palette={palette} phone={phone} />
+            </div>
+            <div className="relative" style={{ background: bold ? palette.dark : "#ffffff", borderRadius: phone ? 0 : radius, padding: phone ? "1.8em var(--side)" : "3.2em", width: phone ? undefined : "35em", marginLeft: phone ? undefined : "var(--side)", boxShadow: phone ? undefined : "0 2em 4em -2em rgba(0,0,0,.4)" }}>{words}</div>
+          </div>
+          {bar ? <div className="relative" style={{ padding: "0 var(--side)", marginTop: phone ? "0.4em" : "-2.4em" }}>{bar}</div> : null}
+        </>
+      ) : app ? (
+        <>
+          {header}
+          <div style={{ padding: `${phone ? "2.6em" : "4.6em"} var(--side) 0`, background: bold ? undefined : `linear-gradient(#ffffff, ${palette.soft})` }}>
+            {words}
+            <div style={{ marginTop: phone ? "2.2em" : "3.4em", paddingBottom: phone ? "2em" : "4em" }}>
+              <HeroPicture site={site} palette={palette} phone={phone} />
+            </div>
+          </div>
+        </>
+      ) : (
+        <>
+          {header}
+          <div
+            className="grid"
+            style={{
+              gridTemplateColumns: phone ? "minmax(0,1fr)" : edge ? "minmax(0,1fr) minmax(0,1.05fr)" : "minmax(0,1fr) minmax(0,1.1fr)",
+              alignItems: edge ? "stretch" : "center",
+              gap: phone ? 0 : edge ? 0 : "4.5em",
+              padding: phone || edge ? 0 : "3em var(--side)",
+            }}
+          >
+            <div className="flex flex-col justify-center" style={{ order: phone ? 2 : 1, padding: phone ? "1.8em var(--side) 2.2em" : edge ? "4em 4em 4em var(--side)" : 0 }}>{words}</div>
+            <div style={{ order: phone ? 1 : 2, height: phone ? "20em" : edge ? "44em" : "37em", borderRadius: phone || edge ? 0 : radius, overflow: "hidden" }}>
+              <HeroPicture site={site} palette={palette} phone={phone} />
+            </div>
+          </div>
+        </>
+      )}
 
+      {facts}
       {children}
     </div>
   );
@@ -263,26 +269,17 @@ function GlowLayout({ design, palette, phone, name, place, site, children }: Lay
         </div>
       </div>
 
-      <div className={phone ? "grid" : "grid grid-cols-[1fr_1.5fr_1fr] items-center"} style={{ gap: "1.2em", marginTop: phone ? "2em" : "2.4em" }}>
-        {phone ? null : (
-          <div className="grid" style={{ gap: "1.2em" }}>
-            {[content.services[0], content.services[1]].map((service) => (
-              <span key={service} style={{ ...glass, borderRadius: "1.4em", padding: "1.5em", fontSize: "1.1em", fontWeight: 700 }}>
+      <div className={site.hero.photo ? "relative overflow-hidden" : ""} style={{ borderRadius: phone ? "1.4em" : "2em", height: site.hero.photo ? (phone ? "20em" : "31em") : undefined, marginTop: phone ? "2em" : "3em", border: site.hero.photo ? "0.08em solid rgba(255,255,255,.2)" : undefined, boxShadow: `0 1em 6em -1em ${palette.main}` }}>
+        <HeroPicture site={site} palette={palette} phone={phone} />
+        {site.hero.photo ? (
+          <div className="absolute inset-x-0 bottom-0 flex" style={{ gap: phone ? "0.5em" : "1em", padding: phone ? "3em 0.8em 0.8em" : "6em 1.4em 1.4em", background: "linear-gradient(transparent, rgba(0,0,0,.75))" }}>
+            {content.services.slice(0, phone ? 2 : 3).map((service) => (
+              <span key={service} className="flex-1 truncate text-center" style={{ background: "rgba(0,0,0,.5)", border: "0.08em solid rgba(255,255,255,.28)", borderRadius: "1em", padding: phone ? "0.7em 0.6em" : "0.9em 1.4em", fontWeight: 600 }}>
                 {service}
               </span>
             ))}
           </div>
-        )}
-        <div style={{ ...glass, borderRadius: "2em", padding: "1em", height: phone ? "15em" : "22em", boxShadow: `0 1em 5em ${palette.main}` }}>
-          <Scene type={design.type} palette={{ ...palette, main: palette.pop, pop: "#ffffff", dark: palette.main === "#1b1b1d" ? "#4a4a50" : palette.main }} />
-        </div>
-        <div className="grid" style={{ gap: "1.2em" }}>
-          {(phone ? content.services : [content.services[2], content.band]).map((service) => (
-            <span key={service} style={{ ...glass, borderRadius: "1.4em", padding: phone ? "1em 1.2em" : "1.5em", fontSize: "1.1em", fontWeight: 700 }}>
-              {service}
-            </span>
-          ))}
-        </div>
+        ) : null}
       </div>
     </div>
     {children}
@@ -294,11 +291,8 @@ function GlowLayout({ design, palette, phone, name, place, site, children }: Lay
 function BentoLayout({ design, palette, phone, name, place, site, children }: LayoutProps) {
   const content = businessTypes[design.type];
   const tile: CSSProperties = { borderRadius: phone ? "1.5em" : "2em", padding: phone ? "1.4em" : "2em", overflow: "hidden" };
-  const small = [
-    { background: palette.pop, color: palette.dark },
-    { background: palette.dark, color: "#ffffff" },
-    { background: "#ffffff", color: palette.dark },
-  ];
+  // The last photos, so the tiles do not repeat the section right below them.
+  const photos = sectionPhotos(site).slice(-3);
 
   return (
     <div style={{ background: palette.soft, color: palette.dark, padding: phone ? "0.8em" : "1.6em max(1.6em, calc(var(--side) - 2.4em))" }}>
@@ -334,15 +328,24 @@ function BentoLayout({ design, palette, phone, name, place, site, children }: La
             <span style={{ ...pill, background: palette.soft }}>WhatsApp us</span>
           </div>
         </div>
-        <div className={phone ? "" : "col-span-5"} style={{ ...tile, background: palette.main, height: phone ? "15em" : undefined }}>
-          <Scene type={design.type} palette={{ ...palette, main: palette.pop, pop: palette.soft }} />
+        <div className={phone ? "" : "col-span-5"} style={{ ...tile, position: "relative", background: palette.main, padding: site.hero.photo ? 0 : phone ? "1.2em" : "2em 0 0 2em", height: phone && site.hero.photo ? "19em" : undefined }}>
+          <div className={site.hero.photo ? "absolute inset-0" : ""}>
+            {site.hero.photo ? <Photo name={site.hero.photo} /> : <AppScreen palette={palette} view="tasks" phone={phone} />}
+          </div>
         </div>
 
         <div className={phone ? "grid grid-cols-2" : "col-span-full grid grid-cols-4"} style={{ gap: phone ? "0.7em" : "1.1em" }}>
           {content.services.map((service, index) => (
-            <div key={service} className="flex flex-col justify-between" style={{ ...tile, ...small[index], minHeight: phone ? "8em" : "16em", gap: "1em" }}>
-              <span style={{ width: "2.4em", height: "2.4em", borderRadius: index === 1 ? "99em" : "0.7em", background: index === 1 ? palette.pop : palette.main }} />
-              <span style={{ fontSize: phone ? "1.15em" : "1.5em", fontWeight: 800, lineHeight: 1.1, letterSpacing: "-0.02em" }}>{service}</span>
+            <div key={service} className="relative flex items-end" style={{ ...tile, background: photos[index] ? "#141414" : "#ffffff", color: photos[index] ? "#ffffff" : palette.dark, minHeight: phone ? "10em" : "17em" }}>
+              {photos[index] ? (
+                <>
+                  <div className="absolute inset-0">
+                    <Photo name={photos[index]} />
+                  </div>
+                  <div className="absolute inset-0" style={{ background: "linear-gradient(transparent 30%, rgba(0,0,0,.78))" }} />
+                </>
+              ) : null}
+              <span className="relative" style={{ fontSize: phone ? "1.15em" : "1.5em", fontWeight: 700, lineHeight: 1.15, letterSpacing: "-0.02em" }}>{service}</span>
             </div>
           ))}
           <div className="flex items-end" style={{ ...tile, background: palette.main, color: "#ffffff" }}>
@@ -383,8 +386,8 @@ function MagazineLayout({ design, palette, phone, name, place, site, children }:
         {name}
       </div>
       <div className={phone ? "grid" : "grid grid-cols-[1.7fr_1fr]"} style={{ gap: phone ? "1.5em" : "2.4em" }}>
-        <div style={{ background: palette.main, height: phone ? "18em" : "31em", padding: "1.5em" }}>
-          <Scene type={design.type} palette={{ ...palette, main: palette.pop, pop: palette.soft }} />
+        <div style={{ height: site.hero.photo ? (phone ? "20em" : "34em") : undefined }}>
+          <HeroPicture site={site} palette={palette} phone={phone} view="tasks" />
         </div>
         <div className="flex flex-col justify-between" style={{ gap: "1.4em" }}>
           <div>
@@ -479,24 +482,38 @@ export function SiteMock({
           <SiteSections sections={extent === "top" ? site.sections.slice(0, 1) : site.sections} palette={palette} theme={theme} phone={phone} />
           {extent === "top" ? null : (
             <div
-              className={phone ? "grid" : "flex items-center justify-between"}
               style={{
                 background: footer.background,
                 color: footer.color,
-                gap: "1em 2em",
-                padding: theme.tiles ? (phone ? "1.6em 1.3em" : "2.2em 3em") : `${phone ? "1.8em" : "2.4em"} var(--side)`,
+                padding: theme.tiles ? (phone ? "1.8em 1.3em" : "3em") : `${phone ? "2.4em" : "3.6em"} var(--side) ${phone ? "1.6em" : "2em"}`,
                 // Room for the bar at the bottom of the full-screen view.
                 ...(extent === "page" ? { paddingBottom: "6.5em" } : {}),
                 ...(theme.tiles ? { borderRadius: phone ? "1.5em" : "2em", marginTop: phone ? "0.7em" : "1.1em" } : {}),
               }}
             >
-              <span className="min-w-0 truncate" style={{ fontSize: "1.4em", fontWeight: 800, letterSpacing: "-0.02em" }}>
-                {name}
-              </span>
-              <span className="flex flex-wrap" style={{ gap: "0.4em 1.6em" }}>
-                <NavLinks site={site} />
-              </span>
-              <span style={{ opacity: 0.8 }}>{city || "Your city"}</span>
+              <div className="grid" style={{ gap: phone ? "1.8em" : "3em", gridTemplateColumns: phone ? "minmax(0,1fr)" : "minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)" }}>
+                <div className="min-w-0">
+                  <div className="truncate" style={{ fontSize: "1.5em", fontWeight: 700, letterSpacing: "-0.02em" }}>{name}</div>
+                  <div style={{ opacity: 0.8, marginTop: "0.5em", maxWidth: "24em" }}>{businessTypes[design.type].text}</div>
+                </div>
+                <div className="grid content-start" style={{ gap: "0.5em", fontWeight: 500 }}>
+                  <NavLinks site={site} />
+                </div>
+                <div className="grid content-start" style={{ gap: "0.5em", opacity: 0.85 }}>
+                  <span>Your phone number</span>
+                  <span>Your email</span>
+                  <span>{city || "Your city"}</span>
+                </div>
+                <div className="grid content-start" style={{ gap: "0.5em", opacity: 0.85 }}>
+                  <span>Instagram</span>
+                  <span>Facebook</span>
+                  <span>Google Maps</span>
+                </div>
+              </div>
+              <div className={phone ? "grid" : "flex justify-between"} style={{ gap: "0.4em 2em", marginTop: phone ? "1.8em" : "2.8em", paddingTop: "1.2em", borderTop: "0.08em solid color-mix(in srgb, currentColor 22%, transparent)", opacity: 0.8, fontSize: "0.95em" }}>
+                <span className="truncate">© {name}</span>
+                <span>Privacy and terms</span>
+              </div>
             </div>
           )}
         </Layout>

@@ -1,8 +1,9 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { Palette } from "@/data/website-preview";
 import type { SiteSection } from "@/data/preview-sites";
-import { Art } from "./Art";
-import { pictureTile, pill, type SiteTheme, type Surface } from "./siteTheme";
+import { AppScreen } from "./AppScreen";
+import { Photo } from "./Photo";
+import { pill, type SiteTheme, type Surface } from "./siteTheme";
 
 type BlockProps = { palette: Palette; theme: SiteTheme; surface: Surface; phone: boolean };
 
@@ -10,35 +11,17 @@ const columns = (count: number): CSSProperties => ({ display: "grid", gridTempla
 const soft: CSSProperties = { opacity: 0.8 };
 const hairline = "0.08em solid color-mix(in srgb, currentColor 22%, transparent)";
 
-/** A flat figure used where the owner's own photo will go. */
-function Person({ palette, index }: { palette: Palette; index: number }) {
-  const tile = pictureTile(index, palette);
+function Tick() {
   return (
-    <svg viewBox="0 0 120 120" className="block h-full w-full" aria-hidden="true" focusable="false" style={{ background: tile.background }}>
-      <path d="M18 124c0-32 18-44 42-44s42 12 42 44z" fill={tile.palette.main} />
-      <path d="M50 70h20v16c-4 8-16 8-20 0z" fill="#d79c75" />
-      <ellipse cx="60" cy="52" rx="20" ry="24" fill="#e9b48f" />
-      {index % 2 ? (
-        <path d="M34 76c-14-74 66-74 52 0-8-4-8-24-14-34-8 8-20 10-30 10 0 8 0 20-8 24z" fill={tile.palette.dark} />
-      ) : (
-        <path d="M38 50c-4-34 48-34 44 0-4-4-6-10-8-14-8 6-18 6-28 4-4 2-6 6-8 10z" fill={tile.palette.dark} />
-      )}
-    </svg>
-  );
-}
-
-function Tick({ palette }: { palette: Palette }) {
-  return (
-    <svg viewBox="0 0 20 20" className="block shrink-0" style={{ width: "1.5em", height: "1.5em" }} aria-hidden="true" focusable="false">
-      <circle cx="10" cy="10" r="10" fill={palette.pop} />
-      <path d="M5.5 10.5l3 3 6-7" stroke={palette.dark} strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    <svg viewBox="0 0 20 20" className="block shrink-0" style={{ width: "1.35em", height: "1.35em" }} aria-hidden="true" focusable="false">
+      <path d="M3.5 10.5l4.2 4.2 8.8-9.4" stroke="currentColor" strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
 
 function SectionBody({ section, palette, theme, surface, phone }: BlockProps & { section: SiteSection }): ReactNode {
   const card: CSSProperties = { background: surface.card, borderRadius: theme.radius };
-  const button: CSSProperties = { ...pill, borderRadius: theme.radius === "0" ? 0 : pill.borderRadius, ...surface.button };
+  const button: CSSProperties = { ...pill, borderRadius: theme.buttonRadius, ...surface.button };
 
   switch (section.kind) {
     case "cards": {
@@ -46,20 +29,13 @@ function SectionBody({ section, palette, theme, surface, phone }: BlockProps & {
       const count = phone ? (section.columns === 4 ? 2 : 1) : section.columns;
       return (
         <div style={{ ...columns(count), gap: phone ? "1.1em" : "1.6em" }}>
-          {section.items.map((item, index) => {
-            const tile = pictureTile(index + (index >= section.columns ? 1 : 0), palette, surface.card);
+          {section.items.map((item) => {
+            const height = phone ? (count === 2 ? "11.5em" : "15em") : section.columns === 4 ? (priceOnly ? "19em" : "15em") : "19em";
             return (
               <div key={item.title}>
-                {item.art ? (
-                  <div
-                    style={{
-                      background: tile.background,
-                      borderRadius: theme.radius,
-                      padding: "1.4em",
-                      height: phone ? (count === 2 ? "9.5em" : "13em") : section.columns === 4 ? (priceOnly ? "15em" : "12em") : "17em",
-                    }}
-                  >
-                    <Art name={item.art} palette={tile.palette} />
+                {item.photo ? (
+                  <div className="overflow-hidden" style={{ borderRadius: theme.radius, height }}>
+                    <Photo name={item.photo} />
                   </div>
                 ) : null}
                 <div className={priceOnly && !phone ? "flex items-baseline justify-between" : ""} style={{ marginTop: "0.9em", gap: "1em" }}>
@@ -131,7 +107,7 @@ function SectionBody({ section, palette, theme, surface, phone }: BlockProps & {
                 <div className="grid" style={{ gap: "0.7em", marginTop: "1.3em" }}>
                   {plan.points.map((point) => (
                     <span key={point} className="flex items-center" style={{ gap: "0.7em" }}>
-                      <Tick palette={palette} />
+                      <Tick />
                       {point}
                     </span>
                   ))}
@@ -150,10 +126,12 @@ function SectionBody({ section, palette, theme, surface, phone }: BlockProps & {
       return (
         <div style={{ ...columns(3), gap: phone ? "0.8em" : "1.8em" }}>
           {section.items.map((item, index) => (
-            <div key={index} className="text-center">
-              <div className="mx-auto overflow-hidden" style={{ width: phone ? "6em" : "13em", height: phone ? "6em" : "13em", borderRadius: theme.radius === "0" ? 0 : "50%" }}>
-                <Person palette={palette} index={index} />
-              </div>
+            <div key={index}>
+              {item.photo ? (
+                <div className="overflow-hidden" style={{ height: phone ? "9em" : "24em", borderRadius: theme.radius }}>
+                  <Photo name={item.photo} />
+                </div>
+              ) : null}
               <div style={{ fontWeight: 700, fontSize: phone ? "0.95em" : "1.25em", marginTop: "0.8em", lineHeight: 1.2 }}>{item.title}</div>
               <div style={{ ...soft, fontSize: phone ? "0.9em" : "1em" }}>{item.text}</div>
             </div>
@@ -184,30 +162,21 @@ function SectionBody({ section, palette, theme, surface, phone }: BlockProps & {
     case "mosaic":
       return (
         <div style={{ ...columns(phone ? 2 : 4), gap: phone ? "0.7em" : "1em", gridAutoRows: phone ? "10em" : "15em" }}>
-          {section.items.map((item, index) => {
-            const tile = pictureTile(index === 0 ? 2 : index, palette, surface.card);
-            return (
-              <div
-                key={item.title}
-                className="relative overflow-hidden"
-                style={{
-                  background: tile.background,
-                  borderRadius: theme.radius,
-                  padding: index === 0 ? "2em 2em 3.4em" : "1.2em 1.2em 2.8em",
-                  gridColumn: index === 0 ? "span 2" : undefined,
-                  gridRow: index === 0 && !phone ? "span 2" : undefined,
-                }}
+          {section.items.map((item, index) => (
+            <div
+              key={item.title}
+              className="relative overflow-hidden"
+              style={{ borderRadius: theme.radius, gridColumn: index === 0 ? "span 2" : undefined, gridRow: index === 0 && !phone ? "span 2" : undefined }}
+            >
+              <Photo name={item.photo} />
+              <span
+                className="absolute inset-x-0 bottom-0 truncate"
+                style={{ padding: phone ? "2.4em 0.9em 0.7em" : "3em 1.2em 1em", color: "#ffffff", background: "linear-gradient(transparent, rgba(0,0,0,.72))", fontWeight: 600, fontSize: index === 0 && !phone ? "1.25em" : "1em", textAlign: "left" }}
               >
-                <Art name={item.art} palette={tile.palette} />
-                <span
-                  className="absolute truncate"
-                  style={{ left: "0.8em", bottom: "0.8em", maxWidth: "calc(100% - 1.6em)", background: "#ffffff", color: palette.dark, borderRadius: theme.radius === "0" ? 0 : "99em", padding: "0.25em 0.9em", fontWeight: 700, fontSize: "0.92em" }}
-                >
-                  {item.title}
-                </span>
-              </div>
-            );
-          })}
+                {item.title}
+              </span>
+            </div>
+          ))}
         </div>
       );
 
@@ -216,7 +185,7 @@ function SectionBody({ section, palette, theme, surface, phone }: BlockProps & {
         <div className="grid" style={{ gap: "1em", textAlign: "left" }}>
           {section.points.map((point) => (
             <div key={point} className="flex items-center" style={{ gap: "0.9em", fontSize: "1.15em", fontWeight: 600 }}>
-              <Tick palette={palette} />
+              <Tick />
               {point}
             </div>
           ))}
@@ -228,7 +197,7 @@ function SectionBody({ section, palette, theme, surface, phone }: BlockProps & {
         <div style={{ ...columns(phone ? 2 : section.items.length), gap: phone ? "0.8em" : "1.3em" }}>
           {section.items.map((item) => (
             <div key={item.title} style={{ ...card, padding: phone ? "1.1em" : "1.6em", textAlign: "left" }}>
-              <Tick palette={palette} />
+              <Tick />
               <div style={{ fontWeight: 700, fontSize: "1.15em", marginTop: "0.8em", lineHeight: 1.25 }}>{item.title}</div>
               <div style={{ ...soft, marginTop: "0.2em" }}>{item.text}</div>
             </div>
@@ -255,8 +224,8 @@ function SectionBody({ section, palette, theme, surface, phone }: BlockProps & {
             <div key={text} style={{ ...card, padding: "1.7em" }}>
               <div style={{ fontSize: "1.3em", lineHeight: 1.4, fontFamily: theme.heading.fontFamily }}>“{text}”</div>
               <div className="flex items-center" style={{ gap: "0.8em", marginTop: "1.3em" }}>
-                <span className="overflow-hidden" style={{ width: "2.8em", height: "2.8em", borderRadius: "50%" }}>
-                  <Person palette={palette} index={index} />
+                <span className="grid place-items-center" style={{ ...surface.button, width: "2.6em", height: "2.6em", borderRadius: "50%", fontWeight: 700 }}>
+                  {["A", "R", "S"][index]}
                 </span>
                 <span style={{ fontWeight: 700 }}>Customer name</span>
               </div>
@@ -267,7 +236,7 @@ function SectionBody({ section, palette, theme, surface, phone }: BlockProps & {
 
     case "contact":
       return (
-        <div style={{ display: "grid", gridTemplateColumns: phone ? "minmax(0,1fr)" : "minmax(0,1fr) minmax(0,1.25fr)", gap: phone ? "1.8em" : "4em", textAlign: "left" }}>
+        <div style={{ display: "grid", gridTemplateColumns: phone ? "minmax(0,1fr)" : "minmax(0,1fr) minmax(0,1.25fr)", gap: phone ? "1.8em" : "4em", alignItems: "start", textAlign: "left" }}>
           <div className="grid content-start" style={{ gap: "1.2em" }}>
             {section.info.map((item) => (
               <div key={item.title} style={{ borderTop: hairline, paddingTop: "1em" }}>
@@ -284,7 +253,7 @@ function SectionBody({ section, palette, theme, surface, phone }: BlockProps & {
                 </div>
               ))}
             </div>
-            <div className="text-center" style={{ ...pill, borderRadius: theme.radius === "0" ? 0 : pill.borderRadius, background: palette.main, color: "#ffffff", marginTop: "1.1em", padding: "1em 1.5em" }}>
+            <div className="text-center" style={{ ...pill, borderRadius: theme.buttonRadius, background: palette.main, color: "#ffffff", marginTop: "1.1em", padding: "1em 1.5em" }}>
               {section.button}
             </div>
           </div>
@@ -299,7 +268,6 @@ export function SiteSections({ sections, palette, theme, phone }: { sections: Si
     const surface = theme.surface(section.tone);
     const withArt = section.kind === "split";
     const centered = theme.centered && !withArt && section.kind !== "contact";
-    const tile = withArt ? pictureTile(!section.tone || section.tone === "page" ? 0 : section.tone === "dark" || (section.tone === "soft" && theme.tiles) ? 2 : 1, palette, surface.card) : null;
     const body = <SectionBody section={section} palette={palette} theme={theme} surface={surface} phone={phone} />;
     const head = (
       <div style={{ marginBottom: phone ? "1.5em" : withArt ? "1.8em" : "2.4em", textAlign: centered ? "center" : "left" }}>
@@ -322,14 +290,14 @@ export function SiteSections({ sections, palette, theme, phone }: { sections: Si
           ...(theme.ruled ? { borderTop: `0.1em solid ${palette.dark}` } : {}),
         }}
       >
-        {withArt && tile && section.kind === "split" ? (
+        {withArt && section.kind === "split" ? (
           <div style={{ display: "grid", gridTemplateColumns: phone ? "minmax(0,1fr)" : "minmax(0,1fr) minmax(0,1fr)", gap: phone ? "1.6em" : "5em", alignItems: "center" }}>
             <div style={{ order: phone || section.flip ? 2 : 1 }}>
               {head}
               {body}
             </div>
-            <div style={{ order: phone || section.flip ? 1 : 2, background: tile.background, borderRadius: theme.radius, padding: "2em", height: phone ? "16em" : "27em" }}>
-              <Art name={section.art} palette={tile.palette} />
+            <div style={{ order: phone || section.flip ? 1 : 2, height: section.photo ? (phone ? "18em" : "31em") : undefined, borderRadius: theme.radius, overflow: section.photo ? "hidden" : undefined }}>
+              {section.photo ? <Photo name={section.photo} /> : <AppScreen palette={palette} view={section.screen} phone={phone} />}
             </div>
           </div>
         ) : (

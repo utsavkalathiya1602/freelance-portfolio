@@ -38,7 +38,7 @@ export function SiteScroller({
       tabIndex={0}
       data-site-view=""
       onClick={(event) => goToSection(event, ref.current)}
-      className={`overflow-y-auto overflow-x-hidden [scrollbar-width:thin] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink ${className}`}
+      className={`overflow-y-auto overflow-x-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink ${className}`}
     >
       {children}
     </div>

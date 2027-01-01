@@ -64,7 +64,7 @@ const faqs = [
   },
   {
     question: "Will my real website look exactly like this?",
-    answer: "No, this is a starting idea with sample text and drawings. The prices and details in it are only examples. The real website is designed around your photos, services, prices and customers, and it can look quite different if you want.",
+    answer: "No, this is a starting idea with sample text and stock photos. The prices and details in it are only examples. The real website is designed around your photos, services, prices and customers, and it can look quite different if you want.",
   },
   {
     question: "Do you save the business name I type?",

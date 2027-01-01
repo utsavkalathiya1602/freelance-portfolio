@@ -1,4 +1,4 @@
-import type { ArtName } from "@/components/preview/Art";
+import type { PhotoName } from "@/data/preview-photos";
 import type { BusinessType } from "@/data/website-preview";
 
 /**
@@ -6,7 +6,7 @@ import type { BusinessType } from "@/data/website-preview";
  * All of it is sample text. Reviews, names and contact details stay as clear placeholders.
  */
 
-type Item = { title: string; text?: string; meta?: string; art?: ArtName };
+type Item = { title: string; text?: string; meta?: string; photo?: PhotoName };
 
 type SectionContent =
   /** Picture cards, such as products, rooms or courses. */
@@ -18,9 +18,9 @@ type SectionContent =
   | { kind: "people"; items: Item[] }
   | { kind: "steps"; items: Item[] }
   /** Gallery with one large picture. */
-  | { kind: "mosaic"; items: { title: string; art: ArtName }[] }
+  | { kind: "mosaic"; items: { title: string; photo: PhotoName }[] }
   /** Picture on one side, points on the other. */
-  | { kind: "split"; art: ArtName; points: string[]; flip?: boolean }
+  | { kind: "split"; photo?: PhotoName; /** App screen in place of a photo. */ screen?: "tasks" | "report"; points: string[]; flip?: boolean }
   /** Short facts in a row. */
   | { kind: "perks"; items: Item[] }
   | { kind: "faq"; items: Item[] }
@@ -38,14 +38,16 @@ export type SiteSection = SectionContent & {
 };
 
 export type SiteHero = {
-  layout: "split" | "center" | "poster" | "panel" | "wall";
-  shape?: "soft" | "arch" | "circle";
-  /** Booking or search bar under the headline. */
+  /** cover: photo behind the text. split: photo beside the text. edge: photo fills one half. card: text box on a wide photo. app: product screen. */
+  layout: "cover" | "split" | "edge" | "card" | "app";
+  /** Where the text sits on a cover photo. */
+  align?: "left" | "center" | "bottom";
+  /** Not set only for the app layout. */
+  photo?: PhotoName;
+  /** Booking or search bar on the first screen. */
   bar?: string[];
   /** Short facts under the first screen. */
   facts?: string[];
-  /** Pictures for the "wall" layout. */
-  arts?: [ArtName, ArtName, ArtName];
 };
 
 export type PreviewSite = {
@@ -61,7 +63,7 @@ const phone: Item = { title: "Call", text: "Your phone number" };
 
 export const previewSites: Record<BusinessType, PreviewSite> = {
   salon: {
-    hero: { layout: "split", shape: "arch" },
+    hero: { layout: "edge", photo: "salon-hero" },
     sections: [
       {
         id: "prices",
@@ -82,11 +84,11 @@ export const previewSites: Record<BusinessType, PreviewSite> = {
         kind: "mosaic",
         title: "Looks we love",
         items: [
-          { title: "Colour and styling", art: "dryer" },
-          { title: "Makeup", art: "lipstick" },
-          { title: "Nail art", art: "polish" },
-          { title: "Hair care", art: "comb" },
-          { title: "Skin care", art: "cream" },
+          { title: "Colour and styling", photo: "salon-colour" },
+          { title: "Makeup", photo: "salon-makeup" },
+          { title: "Evening looks", photo: "salon-evening" },
+          { title: "Grooming", photo: "salon-grooming" },
+          { title: "Bridal hair", photo: "salon-bridal-hair" },
         ],
       },
       {
@@ -96,7 +98,7 @@ export const previewSites: Record<BusinessType, PreviewSite> = {
         title: "Your bridal day, planned calmly",
         text: "One team for your trial, functions and wedding day.",
         tone: "dark",
-        art: "veil",
+        photo: "salon-bridal",
         flip: true,
         points: ["Trial look before the date", "Hair, makeup and draping together", "We come to your home or venue"],
       },
@@ -105,9 +107,9 @@ export const previewSites: Record<BusinessType, PreviewSite> = {
         kind: "people",
         title: "Meet your stylists",
         items: [
-          { title: "Your stylist", text: "Cuts and colour" },
-          { title: "Your stylist", text: "Skin and facials" },
-          { title: "Your stylist", text: "Bridal makeup" },
+          { title: "Your stylist", text: "Cuts and colour", photo: "salon-cut" },
+          { title: "Your stylist", text: "Blow dry and styling", photo: "salon-dry" },
+          { title: "Your stylist", text: "Fades and beard", photo: "salon-clipper" },
         ],
       },
       {
@@ -124,7 +126,7 @@ export const previewSites: Record<BusinessType, PreviewSite> = {
   },
 
   clinic: {
-    hero: { layout: "split", shape: "soft", facts: ["Same-day appointments", "Short waiting time", "Reports on your phone"] },
+    hero: { layout: "split", photo: "clinic-hero", facts: ["Same-day appointments", "Short waiting time", "Reports on your phone"] },
     sections: [
       {
         id: "treatments",
@@ -133,10 +135,10 @@ export const previewSites: Record<BusinessType, PreviewSite> = {
         columns: 4,
         title: "How we can help",
         items: [
-          { title: "General check-up", text: "For fever, pain and everyday worries.", art: "stethoscope" },
-          { title: "Heart and sugar", text: "Regular tests and clear advice.", art: "heart" },
-          { title: "Child care", text: "Growth checks and vaccines.", art: "drop" },
-          { title: "Lab tests", text: "Samples taken at the clinic.", art: "flask" },
+          { title: "General check-up", text: "For fever, pain and everyday worries.", photo: "clinic-checkup" },
+          { title: "Heart and sugar", text: "Regular tests and clear advice.", photo: "clinic-heart" },
+          { title: "Child care", text: "Growth checks and vaccines.", photo: "clinic-vaccine" },
+          { title: "Dental care", text: "Cleaning, fillings and check-ups.", photo: "clinic-lab" },
         ],
       },
       {
@@ -146,7 +148,7 @@ export const previewSites: Record<BusinessType, PreviewSite> = {
         title: "Meet Dr. Your Name",
         text: "Qualification, specialty and registration number go here.",
         tone: "soft",
-        art: "doctor",
+        photo: "clinic-doctor",
         points: ["Explains every step in simple words", "Speaks your language", "Available on your clinic days"],
       },
       {
@@ -191,7 +193,7 @@ export const previewSites: Record<BusinessType, PreviewSite> = {
   },
 
   restaurant: {
-    hero: { layout: "split", shape: "circle" },
+    hero: { layout: "cover", align: "center", photo: "food-hero" },
     sections: [
       {
         id: "specials",
@@ -199,9 +201,9 @@ export const previewSites: Record<BusinessType, PreviewSite> = {
         columns: 3,
         title: "Today from our kitchen",
         items: [
-          { title: "Chef's bowl", text: "Warm, filling and full of colour.", meta: "320", art: "bowl" },
-          { title: "Wood-fired pizza", text: "Thin base, fresh cheese and basil.", meta: "380", art: "pizza" },
-          { title: "Slow coffee", text: "Roasted in small batches.", meta: "160", art: "cup" },
+          { title: "Chef's bowl", text: "Warm, filling and full of colour.", meta: "320", photo: "food-bowl" },
+          { title: "Wood-fired pizza", text: "Thin base, fresh cheese and basil.", meta: "380", photo: "food-pizza" },
+          { title: "Slow coffee", text: "Roasted in small batches.", meta: "160", photo: "food-coffee" },
         ],
       },
       {
@@ -223,7 +225,7 @@ export const previewSites: Record<BusinessType, PreviewSite> = {
         title: "Recipes from our home to your table",
         text: "Your story goes here: who cooks, where the recipes come from and what makes the place special.",
         tone: "dark",
-        art: "pot",
+        photo: "food-chef",
         points: ["Spices ground every morning", "Vegetables from the local market", "Jain options on request"],
       },
       {
@@ -231,11 +233,11 @@ export const previewSites: Record<BusinessType, PreviewSite> = {
         kind: "mosaic",
         title: "A look inside",
         items: [
-          { title: "The dining room", art: "table" },
-          { title: "Fresh plates", art: "bowl" },
-          { title: "Coffee bar", art: "cup" },
-          { title: "Desserts", art: "cake" },
-          { title: "Pizza nights", art: "pizza" },
+          { title: "The dining room", photo: "food-room" },
+          { title: "Fresh plates", photo: "food-plate" },
+          { title: "Coffee bar", photo: "food-pour" },
+          { title: "Desserts", photo: "food-dessert" },
+          { title: "Pizza nights", photo: "food-wood" },
         ],
       },
       {
@@ -252,7 +254,7 @@ export const previewSites: Record<BusinessType, PreviewSite> = {
   },
 
   store: {
-    hero: { layout: "panel" },
+    hero: { layout: "card", photo: "store-hero" },
     start: "best",
     sections: [
       {
@@ -273,14 +275,14 @@ export const previewSites: Record<BusinessType, PreviewSite> = {
         columns: 4,
         title: "Best sellers",
         items: [
-          { title: "Everyday bag", meta: "1,299", art: "bag" },
-          { title: "Table lamp", meta: "1,849", art: "lamp" },
-          { title: "Indoor plant", meta: "499", art: "plant" },
-          { title: "Coffee set", meta: "899", art: "cup" },
-          { title: "Scented candle", meta: "349", art: "candle" },
-          { title: "Skin cream", meta: "599", art: "cream" },
-          { title: "Gift box", meta: "1,499", art: "gift" },
-          { title: "Wall clock", meta: "999", art: "clock" },
+          { title: "Everyday bag", meta: "1,299", photo: "store-bag" },
+          { title: "Table lamp", meta: "1,849", photo: "store-lamp" },
+          { title: "Indoor plant", meta: "499", photo: "store-plant" },
+          { title: "Coffee mug", meta: "349", photo: "store-mug" },
+          { title: "Candle holder", meta: "349", photo: "store-candle" },
+          { title: "Classic watch", meta: "2,499", photo: "store-watch" },
+          { title: "Gift box", meta: "1,499", photo: "store-gift" },
+          { title: "Desk clock", meta: "999", photo: "store-clock" },
         ],
       },
       {
@@ -290,7 +292,7 @@ export const previewSites: Record<BusinessType, PreviewSite> = {
         title: "Gifts, packed and ready",
         text: "Choose a box, add a note and send it straight to their door.",
         tone: "accent",
-        art: "gift",
+        photo: "store-gifts",
         flip: true,
         points: ["Free handwritten note", "Delivery on the day you choose", "Bulk orders for offices"],
       },
@@ -308,7 +310,7 @@ export const previewSites: Record<BusinessType, PreviewSite> = {
   },
 
   gym: {
-    hero: { layout: "poster", facts: ["Strength", "Cardio", "Yoga", "Boxing"] },
+    hero: { layout: "cover", align: "left", photo: "gym-hero", facts: ["Strength", "Cardio", "Yoga", "Boxing"] },
     sections: [
       {
         id: "training",
@@ -316,9 +318,9 @@ export const previewSites: Record<BusinessType, PreviewSite> = {
         columns: 3,
         title: "Choose how you train",
         items: [
-          { title: "Strength", text: "Free weights, racks and a plan that grows with you.", art: "dumbbell" },
-          { title: "Cardio", text: "Short, hard sessions that leave you smiling.", art: "bike" },
-          { title: "Yoga and mobility", text: "Move better and recover faster.", art: "yoga" },
+          { title: "Strength", text: "Free weights, racks and a plan that grows with you.", photo: "gym-strength" },
+          { title: "Cardio", text: "Short, hard sessions that leave you smiling.", photo: "gym-cardio" },
+          { title: "Yoga and mobility", text: "Move better and recover faster.", photo: "gym-yoga" },
         ],
       },
       {
@@ -348,9 +350,9 @@ export const previewSites: Record<BusinessType, PreviewSite> = {
         title: "Coaches who know your name",
         tone: "soft",
         items: [
-          { title: "Your trainer", text: "Strength" },
-          { title: "Your trainer", text: "Boxing and HIIT" },
-          { title: "Your trainer", text: "Yoga" },
+          { title: "Your trainer", text: "Strength", photo: "gym-trainer" },
+          { title: "Your trainer", text: "Full body and HIIT", photo: "gym-pullup" },
+          { title: "Your trainer", text: "Yoga", photo: "gym-calm" },
         ],
       },
       {
@@ -366,7 +368,7 @@ export const previewSites: Record<BusinessType, PreviewSite> = {
   },
 
   hotel: {
-    hero: { layout: "split", shape: "soft", bar: ["Check in", "Check out", "Guests"] },
+    hero: { layout: "cover", align: "center", photo: "hotel-hero", bar: ["Check in", "Check out", "Guests"] },
     sections: [
       {
         id: "rooms",
@@ -375,9 +377,9 @@ export const previewSites: Record<BusinessType, PreviewSite> = {
         columns: 3,
         title: "Rooms made for good sleep",
         items: [
-          { title: "Garden room", text: "Queen bed, garden view, breakfast.", meta: "3,200 a night", art: "bed" },
-          { title: "Family suite", text: "Two rooms, space for four.", meta: "5,400 a night", art: "sofa" },
-          { title: "Pool villa", text: "Private pool and a quiet terrace.", meta: "8,900 a night", art: "pool" },
+          { title: "Garden room", text: "Queen bed, garden view, breakfast.", meta: "3,200 a night", photo: "hotel-room" },
+          { title: "Family suite", text: "Two rooms, space for four.", meta: "5,400 a night", photo: "hotel-suite" },
+          { title: "Pool villa", text: "Private pool and a quiet terrace.", meta: "8,900 a night", photo: "hotel-pool" },
         ],
       },
       {
@@ -398,11 +400,11 @@ export const previewSites: Record<BusinessType, PreviewSite> = {
         kind: "mosaic",
         title: "Step outside",
         items: [
-          { title: "The beach, 5 minutes away", art: "beach" },
-          { title: "Hill walks", art: "hills" },
-          { title: "Local cafes", art: "cup" },
-          { title: "Old town", art: "tower" },
-          { title: "Garden trails", art: "plant" },
+          { title: "The beach, 5 minutes away", photo: "hotel-beach" },
+          { title: "Hill walks", photo: "hotel-hills" },
+          { title: "Local cafes", photo: "hotel-cafe" },
+          { title: "Old town", photo: "hotel-town" },
+          { title: "Palm beach", photo: "hotel-palms" },
         ],
       },
       { id: "reviews", kind: "quote", title: "From our guests", tone: "dark" },
@@ -420,7 +422,7 @@ export const previewSites: Record<BusinessType, PreviewSite> = {
   },
 
   events: {
-    hero: { layout: "wall", arts: ["mandap", "balloon", "stage"] },
+    hero: { layout: "cover", align: "bottom", photo: "event-hero" },
     sections: [
       {
         id: "events",
@@ -429,9 +431,9 @@ export const previewSites: Record<BusinessType, PreviewSite> = {
         columns: 3,
         title: "What are we celebrating?",
         items: [
-          { title: "Weddings", text: "Every function, one team.", art: "mandap" },
-          { title: "Birthdays", text: "Themes they will talk about.", art: "balloon" },
-          { title: "Company events", text: "Stage, sound and guest care.", art: "stage" },
+          { title: "Weddings", text: "Every function, one team.", photo: "event-wedding" },
+          { title: "Birthdays", text: "Themes they will talk about.", photo: "event-birthday" },
+          { title: "Company events", text: "Stage, sound and guest care.", photo: "event-stage" },
         ],
       },
       {
@@ -440,11 +442,11 @@ export const previewSites: Record<BusinessType, PreviewSite> = {
         kind: "mosaic",
         title: "Scenes from our events",
         items: [
-          { title: "Evening wedding", art: "couple" },
-          { title: "Flower stage", art: "mandap" },
-          { title: "Cake table", art: "cake" },
-          { title: "Live music", art: "stage" },
-          { title: "Dinner setup", art: "table" },
+          { title: "Evening wedding", photo: "event-evening" },
+          { title: "Fresh flowers", photo: "event-flowers" },
+          { title: "Cake table", photo: "event-cake" },
+          { title: "Live music", photo: "event-music" },
+          { title: "Dinner setup", photo: "event-table" },
         ],
       },
       {
@@ -484,7 +486,7 @@ export const previewSites: Record<BusinessType, PreviewSite> = {
   },
 
   coaching: {
-    hero: { layout: "panel", facts: ["Small batches", "Weekly tests", "Doubt time every day"] },
+    hero: { layout: "edge", photo: "study-hero", facts: ["Small batches", "Weekly tests", "Doubt time every day"] },
     sections: [
       {
         id: "courses",
@@ -493,9 +495,9 @@ export const previewSites: Record<BusinessType, PreviewSite> = {
         columns: 3,
         title: "Find the right course",
         items: [
-          { title: "School tuition", text: "Maths, science and English.", meta: "Class 8 to 10", art: "book" },
-          { title: "Science stream", text: "Physics, chemistry and maths.", meta: "Class 11 and 12", art: "flask" },
-          { title: "Spoken English", text: "Speak with confidence.", meta: "3 months", art: "chat" },
+          { title: "School tuition", text: "Maths, science and English.", meta: "Class 8 to 10", photo: "study-pencils" },
+          { title: "Science stream", text: "Physics, chemistry and maths.", meta: "Class 11 and 12", photo: "study-science" },
+          { title: "Spoken English", text: "Speak with confidence.", meta: "3 months", photo: "study-book" },
         ],
       },
       {
@@ -504,7 +506,7 @@ export const previewSites: Record<BusinessType, PreviewSite> = {
         title: "We teach until it is clear",
         text: "Every chapter follows the same simple plan.",
         tone: "soft",
-        art: "board",
+        photo: "study-notes",
         flip: true,
         points: ["Learn the idea with examples", "Practise in class with help", "Test, review and fix mistakes"],
       },
@@ -523,9 +525,9 @@ export const previewSites: Record<BusinessType, PreviewSite> = {
         title: "Teachers you can talk to",
         tone: "soft",
         items: [
-          { title: "Your teacher", text: "Mathematics" },
-          { title: "Your teacher", text: "Physics" },
-          { title: "Your teacher", text: "English" },
+          { title: "Your teacher", text: "Mathematics", photo: "study-maths" },
+          { title: "Your teacher", text: "Physics", photo: "study-board" },
+          { title: "Your teacher", text: "English", photo: "study-read" },
         ],
       },
       {
@@ -551,7 +553,7 @@ export const previewSites: Record<BusinessType, PreviewSite> = {
   },
 
   fashion: {
-    hero: { layout: "poster", facts: ["New drop", "Limited pieces", "Free size exchange"] },
+    hero: { layout: "cover", align: "bottom", photo: "wear-hero" },
     start: "drop",
     sections: [
       {
@@ -561,10 +563,10 @@ export const previewSites: Record<BusinessType, PreviewSite> = {
         columns: 4,
         title: "The new drop",
         items: [
-          { title: "Box tee", meta: "1,199", art: "tee" },
-          { title: "Street jacket", meta: "3,499", art: "jacket" },
-          { title: "Court sneaker", meta: "4,299", art: "shoe" },
-          { title: "Six-panel cap", meta: "799", art: "cap" },
+          { title: "White tee", meta: "1,199", photo: "wear-tee" },
+          { title: "Denim jacket", meta: "3,499", photo: "wear-jacket" },
+          { title: "Canvas sneaker", meta: "4,299", photo: "wear-shoe" },
+          { title: "Six-panel cap", meta: "799", photo: "wear-cap" },
         ],
       },
       {
@@ -574,20 +576,20 @@ export const previewSites: Record<BusinessType, PreviewSite> = {
         title: "Lookbook",
         tone: "dark",
         items: [
-          { title: "Night shift", art: "jacket" },
-          { title: "Off duty", art: "tee" },
-          { title: "On foot", art: "shoe" },
-          { title: "Head up", art: "cap" },
-          { title: "Carry all", art: "bag" },
+          { title: "Night shift", photo: "wear-night" },
+          { title: "Off duty", photo: "wear-day" },
+          { title: "On foot", photo: "wear-foot" },
+          { title: "Head up", photo: "wear-beanie" },
+          { title: "Carry all", photo: "wear-bag" },
         ],
       },
       {
         id: "fabric",
         nav: "Fabric",
         kind: "split",
-        title: "Heavy cotton. Clean cut.",
+        title: "Good cotton. Clean cut.",
         text: "Made in small numbers, so we can check every piece.",
-        art: "tee",
+        photo: "wear-shirt",
         points: ["240 GSM combed cotton", "Pre-shrunk and colour-fast", "Relaxed fit for everyone"],
       },
       {
@@ -615,7 +617,7 @@ export const previewSites: Record<BusinessType, PreviewSite> = {
   },
 
   jewellery: {
-    hero: { layout: "center" },
+    hero: { layout: "edge", photo: "gold-hero" },
     start: "collections",
     sections: [
       {
@@ -625,10 +627,10 @@ export const previewSites: Record<BusinessType, PreviewSite> = {
         columns: 4,
         title: "Collections",
         items: [
-          { title: "Rings", text: "For promises and every day.", art: "ring" },
-          { title: "Necklaces", text: "Light chains to bridal sets.", art: "necklace" },
-          { title: "Earrings", text: "Studs, drops and jhumkas.", art: "earring" },
-          { title: "Bangles", text: "Made to your size.", art: "bangle" },
+          { title: "Rings", text: "For promises and every day.", photo: "gold-ring" },
+          { title: "Necklaces", text: "Light chains to bridal sets.", photo: "gold-necklace" },
+          { title: "Bridal sets", text: "Statement pieces in gold.", photo: "gold-set" },
+          { title: "Bangles", text: "Made to your size.", photo: "gold-bangle" },
         ],
       },
       {
@@ -678,7 +680,7 @@ export const previewSites: Record<BusinessType, PreviewSite> = {
   },
 
   photography: {
-    hero: { layout: "wall", arts: ["couple", "hills", "portrait"] },
+    hero: { layout: "cover", align: "bottom", photo: "photo-hero" },
     sections: [
       {
         id: "work",
@@ -687,11 +689,11 @@ export const previewSites: Record<BusinessType, PreviewSite> = {
         title: "Selected work",
         tone: "dark",
         items: [
-          { title: "Two days by the sea", art: "couple" },
-          { title: "Portraits", art: "portrait" },
-          { title: "Travel stories", art: "hills" },
-          { title: "Short films", art: "film" },
-          { title: "Families", art: "house" },
+          { title: "Two days by the sea", photo: "photo-sea" },
+          { title: "Portraits", photo: "photo-portrait" },
+          { title: "Travel stories", photo: "photo-travel" },
+          { title: "Short films", photo: "photo-film" },
+          { title: "Friends", photo: "photo-friends" },
         ],
       },
       {
@@ -712,7 +714,7 @@ export const previewSites: Record<BusinessType, PreviewSite> = {
         title: "Quiet on the day. Honest in the photos.",
         text: "Your story goes here: how you started and how you like to work.",
         tone: "soft",
-        art: "camera",
+        photo: "photo-about",
         points: ["No stiff poses", "Natural colours", "Backups of every file"],
       },
       {
@@ -739,7 +741,7 @@ export const previewSites: Record<BusinessType, PreviewSite> = {
   },
 
   property: {
-    hero: { layout: "center", bar: ["Location", "Type of home", "Budget"] },
+    hero: { layout: "card", photo: "home-hero", bar: ["Location", "Type of home", "Budget"] },
     start: "homes",
     sections: [
       {
@@ -749,9 +751,9 @@ export const previewSites: Record<BusinessType, PreviewSite> = {
         columns: 3,
         title: "Homes ready to visit",
         items: [
-          { title: "Lake View Apartments", text: "3 bed, 2 bath, 1,450 sq ft", meta: "78 lakh", art: "tower" },
-          { title: "Garden Villa", text: "4 bed, 4 bath, 2,800 sq ft", meta: "1.9 crore", art: "villa" },
-          { title: "City Studio", text: "1 bed, 1 bath, 540 sq ft", meta: "26 lakh", art: "house" },
+          { title: "Lake View Apartments", text: "3 bed, 2 bath, 1,450 sq ft", meta: "78 lakh", photo: "home-tower" },
+          { title: "Garden Villa", text: "4 bed, 4 bath, 2,800 sq ft", meta: "1.9 crore", photo: "home-villa" },
+          { title: "City Studio", text: "1 bed, 1 bath, 540 sq ft", meta: "26 lakh", photo: "home-studio" },
         ],
       },
       {
@@ -761,11 +763,11 @@ export const previewSites: Record<BusinessType, PreviewSite> = {
         title: "Explore by area",
         tone: "soft",
         items: [
-          { title: "Riverside", art: "tower" },
-          { title: "Green belt", art: "villa" },
-          { title: "Old city", art: "house" },
-          { title: "Hill road", art: "hills" },
-          { title: "New township", art: "tower" },
+          { title: "Riverside", photo: "home-river" },
+          { title: "Green belt", photo: "home-green" },
+          { title: "Old city", photo: "home-old" },
+          { title: "Hill road", photo: "home-hill" },
+          { title: "New township", photo: "home-new" },
         ],
       },
       {
@@ -773,7 +775,7 @@ export const previewSites: Record<BusinessType, PreviewSite> = {
         kind: "split",
         title: "From first visit to your keys",
         text: "One person helps you through the whole purchase.",
-        art: "key",
+        photo: "home-living",
         flip: true,
         points: ["Papers checked before you pay", "Help with your home loan", "Visits on evenings and Sundays"],
       },
@@ -801,7 +803,7 @@ export const previewSites: Record<BusinessType, PreviewSite> = {
   },
 
   startup: {
-    hero: { layout: "center" },
+    hero: { layout: "app" },
     sections: [
       {
         id: "tasks",
@@ -809,7 +811,7 @@ export const previewSites: Record<BusinessType, PreviewSite> = {
         kind: "split",
         title: "Every task in one clear list",
         text: "See what is next, who has it and when it is due.",
-        art: "check",
+        screen: "tasks",
         points: ["Sorts your day for you", "Reminders that make sense", "Works without internet"],
       },
       {
@@ -818,7 +820,7 @@ export const previewSites: Record<BusinessType, PreviewSite> = {
         title: "Numbers you can read in a minute",
         text: "Live reports without a single spreadsheet.",
         tone: "soft",
-        art: "chart",
+        screen: "report",
         flip: true,
         points: ["Updates on its own", "Share with one link", "Export when you need it"],
       },

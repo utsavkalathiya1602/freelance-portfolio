@@ -53,7 +53,7 @@ const faqs = [
   {
     question: "Is the website preview tool free?",
     answer:
-      "Yes. You can make and share as many previews as you like without signing up. It gives you a homepage idea with sample text and drawings, not a finished website.",
+      "Yes. You can make and share as many previews as you like without signing up. It gives you a homepage idea with sample text and stock photos, not a finished website.",
   },
   {
     question: "Is a mockup the same as a website?",

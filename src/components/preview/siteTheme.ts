@@ -11,6 +11,8 @@ export type Surface = { background: string; color: string; card: string; button:
 
 export type SiteTheme = {
   radius: string;
+  /** Corners of buttons. */
+  buttonRadius: string;
   centered: boolean;
   /** Each section is a rounded tile (Bento). */
   tiles: boolean;
@@ -27,15 +29,18 @@ export function siteTheme(style: PreviewDesign["style"], palette: Palette): Site
   const darkButton = { background: dark, color: "#ffffff" };
   const onDark: Surface = { background: dark, color: "#ffffff", card: "rgba(255,255,255,.1)", button: popButton };
   const onMain: Surface = { background: main, color: "#ffffff", card: "rgba(255,255,255,.15)", button: { background: "#ffffff", color: dark } };
+  // A light tint. Real sites keep most of the page close to white.
+  const tint = `color-mix(in srgb, ${soft} 55%, #ffffff)`;
   const onPop: Surface = { background: pop, color: dark, card: "rgba(255,255,255,.45)", button: darkButton };
-  const onWhite: Surface = { background: "#ffffff", color: dark, card: soft, button: mainButton };
-  const onSoft: Surface = { background: soft, color: dark, card: "#ffffff", button: mainButton };
-  const heading: CSSProperties = { fontWeight: 800, letterSpacing: "-0.035em", lineHeight: 1.08, fontFamily: displayFont, textWrap: "balance" };
+  const onWhite: Surface = { background: "#ffffff", color: dark, card: tint, button: mainButton };
+  const onSoft: Surface = { background: tint, color: dark, card: "#ffffff", button: mainButton };
+  const heading: CSSProperties = { fontWeight: 700, letterSpacing: "-0.03em", lineHeight: 1.1, fontFamily: displayFont, textWrap: "balance" };
 
   switch (style) {
     case "bold":
       return {
-        radius: "0.5em",
+        radius: "0.4em",
+        buttonRadius: "0.35em",
         centered: false,
         tiles: false,
         ruled: false,
@@ -44,7 +49,7 @@ export function siteTheme(style: PreviewDesign["style"], palette: Palette): Site
           tone === "soft"
             ? { ...onDark, background: `color-mix(in srgb, ${dark} 90%, #ffffff)` }
             : tone === "dark"
-              ? onPop
+              ? { ...onDark, background: "#0b0b0d" }
               : tone === "accent"
                 ? { ...onMain, button: popButton }
                 : onDark,
@@ -52,6 +57,7 @@ export function siteTheme(style: PreviewDesign["style"], palette: Palette): Site
     case "elegant":
       return {
         radius: "0",
+        buttonRadius: "0",
         centered: true,
         tiles: false,
         ruled: false,
@@ -62,6 +68,7 @@ export function siteTheme(style: PreviewDesign["style"], palette: Palette): Site
       const glow = (background: string): Surface => ({ background, color: "#ffffff", card: "rgba(255,255,255,.09)", button: popButton });
       return {
         radius: "1.4em",
+        buttonRadius: "99em",
         centered: true,
         tiles: false,
         ruled: false,
@@ -81,15 +88,17 @@ export function siteTheme(style: PreviewDesign["style"], palette: Palette): Site
     case "bento":
       return {
         radius: "1.5em",
+        buttonRadius: "99em",
         centered: false,
         tiles: true,
         ruled: false,
         heading,
-        surface: (tone) => (tone === "soft" ? onPop : tone === "dark" ? onDark : tone === "accent" ? onMain : onWhite),
+        surface: (tone) => (tone === "dark" ? onDark : tone === "accent" ? onMain : onWhite),
       };
     case "magazine":
       return {
         radius: "0",
+        buttonRadius: "0",
         centered: false,
         tiles: false,
         ruled: true,
@@ -105,26 +114,13 @@ export function siteTheme(style: PreviewDesign["style"], palette: Palette): Site
       };
     default:
       return {
-        radius: "1.3em",
+        radius: "1.2em",
+        buttonRadius: "99em",
         centered: false,
         tiles: false,
         ruled: false,
         heading,
         surface: (tone) => (tone === "soft" ? onSoft : tone === "dark" ? onDark : tone === "accent" ? onMain : onWhite),
       };
-  }
-}
-
-/** Ground and drawing colours for a picture tile. Tiles change colour along a row. */
-export function pictureTile(index: number, palette: Palette, card?: string): { background: string; palette: Palette } {
-  // The black palette needs a grey, or its details disappear on black.
-  const dark = palette.main === "#1b1b1d" ? "#5c5c64" : palette.dark;
-  switch (index % 3) {
-    case 1:
-      return { background: palette.pop, palette: { ...palette, dark, pop: "#ffffff" } };
-    case 2:
-      return { background: palette.main, palette: { ...palette, dark, main: palette.pop, pop: palette.soft } };
-    default:
-      return { background: card ?? palette.soft, palette: { ...palette, dark } };
   }
 }
